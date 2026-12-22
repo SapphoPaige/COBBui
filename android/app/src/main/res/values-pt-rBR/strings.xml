@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unknown_filename">Nome de arquivo desconhecido</string>
+    <string name="write_finished">Gravação finalizada</string>
+    <string name="success_notif_content_text">%1$s gravado com sucesso para %2$s</string>
+    <string name="write_failed">Falha na gravação</string>
+    <string name="notif_channel_job_progress_desc" comment="Notification channel description">Usado para mostrar o progresso do trabalho atual</string>
+    <string name="notif_channel_job_progress_name">Progresso da operação</string>
+    <string name="notif_channel_job_result_name">Resultado da operação</string>
+    <string name="notif_channel_job_result_desc" comment="Notification channel description">Usado para mostrar uma operação completa</string>
+    <string name="notification_write_no_notifications_text">Habilitar notificações de progresso • Gravando %1$s em %2$s</string>
+    <string name="about">Sobre</string>
+    <string name="action_required">Ação necessária</string>
+    <string name="notification_write_progress_title">Gravando imagem…</string>
+    <string name="notification_verify_progress_title">Verificando imagem…</string>
+    <string name="notification_write_tap_for_progress_text">Toque para ver o progresso • Gravando %1$s em %2$s</string>
+    <string name="notification_write_progress_content">%1$s em %2$s</string>
+    <string name="notification_verify_progress_content">%1$s contra %2$s</string>
+    <string name="permission_denied_for_usb_device">Permissão negada para dispositivo USB %1$s</string>
+    <string name="the_device_is_not_responding">O dispositivo não está respondendo</string>
+    <string name="writing_image">Escrevendo imagem</string>
+    <string name="the_usb_drive_was_unplugged">A unidade USB foi desconectada</string>
+    <string name="to_recover_unplug">Para recuperar, desconecte sua unidade USB, conecte-a novamente e conceda a permissão para acessá-la novamente.</string>
+    <string name="usb_device_reconnected_resuming">Dispositivo USB reconectado, retomando</string>
+    <string name="the_usb_device_content_does_not_match_the_image">O conteúdo do dispositivo USB não corresponde à imagem</string>
+    <string name="missing_permission_to_access_the_usb_device">Falta de permissão para acessar o dispositivo USB</string>
+    <string name="this_is_unexpected_it_s_probably_a_bug_please_report_it">Isso não era esperado, provavelmente é um bug. Por favor, relate-o!</string>
+    <string name="plug_in_the_same_usb">Conecte o mesmo dispositivo USB que você usou antes!</string>
+    <string name="usb_drives_are_unreliable">Unidades USB não são confiáveis e o Android não concede permissões suficientes para recuperação automática. Temos que nos contentar com o que temos!</string>
+    <string name="representation_of_the_required_steps">Representação das etapas necessárias: desconectar, reconectar, conceder permissão</string>
+    <string name="an_unknown_error_occurred">Ocorreu um erro desconhecido: %1$s</string>
+    <string name="perhaps_your_usb_port_is_dirty">Talvez sua porta USB esteja suja, seu adaptador esteja com defeito ou seu dispositivo não forneça energia elétrica suficiente. Considere usar um adaptador ou dispositivo diferente.</string>
+    <string name="how_did_this_happen">Como isso aconteceu?</string>
+    <string name="could_not_open_the_source_file">Não foi possível abrir o arquivo de origem</string>
+    <string name="the_image_is_is_larger_than_the_device">A imagem (%1$s) é maior que o dispositivo (%2$s)</string>
+    <string name="the_usb_drive_is_too_large">A unidade USB é muito grande e o COBBui Installer não a suporta.</string>
+    <string name="i_did_not_unplug_it">Eu não desconectei!</string>
+    <string name="the_usb_drive_stopped_responding">A unidade USB parou de responder</string>
+    <string name="no_thanks">Não, obrigado</string>
+    <string name="service_timeout_message">O processo de escrita parece que congelou. Por favor, tente novamente.</string>
+    <string name="worker_null_device_error" comment="Error message displayed when users get a mysterious NullPointerException while starting a new write. The original translation tries to give the user a general idea of the issue without being too technical.">Uma tentativa de escrita foi inicada mas infelizmente algumas informações foram perdidas no caminho. Por favor tente novamente.</string>
+</resources>

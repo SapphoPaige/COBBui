@@ -1,0 +1,49 @@
+# Build products
+/build/
+/build-native/
+/out/
+# The string tables, written by tools/i18n.py from res/strings whenever a
+# build needs them (Makefile, I18N_SRC). Committed, their offsets moved with
+# every string added, and every pull request that touched a string
+# conflicted with every other.
+/src/i18n_tables.c
+
+# Redistributed binaries: the libretro cores and the device runtime libraries.
+# All of it is fetched by mk/fetch-vendor.sh, so none of it belongs in the
+# history. The emulator binary is Diatom's, built in diatom/ (its own Makefile)
+# and taken from DIATOM_ELF at payload time.
+/vendor/
+
+# ScreenScraper credentials: the developer pair the build compiles in, and the
+# account check-ss logs in with. Read by the Makefile and tools/ss-check.c.
+/.screenscraper.env
+
+# Python
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+._*
+
+# Copied in from design/fonts at deploy and payload time so the browser can ask
+# for /web/menu.ttf and /web/title.ttf - one copy in the repo, two on the card.
+/res/web/menu.ttf
+/res/web/title.ttf
+
+# Retired things kept for reference, out of the repository
+/attic/
+
+# The menu music lab's MP3s and data, made by tools/bgm-tracks.py lab (45 MB),
+# and the File Transfer page's pieces, made by tools/mockportal.py: made again
+# beside a lab when it needs them, never committed.
+/design/mock/audio/
+/design/mock/menu-music.js
+/design/mock/portal.js
+
+# Design labs: a page built on the mock kit to pick one design, thrown away
+# once DESIGN.md has the pick. Only the kit in design/mock is kept.
+/design/mock/*lab*.html
+
+# Design specs and plans stay on my computer, not in the repo
+docs/superpowers/

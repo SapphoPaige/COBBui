@@ -1,0 +1,2096 @@
+# MENU > Controls (src/controls.c): every button and what it does, a page a
+# place, and in a game the in-game menu's Controls pages for the system being
+# played. The button column is the button as printed on the handheld (A,
+# START, L1/R1, MENU+VOL), never translated; the d-pad's directions and the
+# volume keys are words, and are. The value column says what the button does.
+# A row's button and value share about 800 units at 49 px: keep values about
+# as short as English's.
+
+[controls.heading]
+note = The heading of every Controls page: %s is the page's name (below) or a system's name (Game Boy Advance). Title size, beside the page count "2 / 5": keep it short.
+en = Controls: %s
+zh-Hans = 按键说明：%s
+es = Controles: %s
+pt-BR = Controles: %s
+fr = Commandes : %s
+de = Steuerung: %s
+ja = 操作方法：%s
+it = Comandi: %s
+vi = Điều khiển: %s
+ko = 조작법: %s
+
+[controls.page.moving]
+note = The first page's name, in "Controls: Moving": the buttons that move you around the home and a shelf.
+en = Moving
+zh-Hans = 移动
+es = Moverse
+pt-BR = Mover-se
+fr = Bouger
+de = Bewegen
+ja = 移動
+it = Movimento
+vi = Di chuyển
+ko = 이동
+
+[controls.page.shelf]
+note = A page's name, in "Controls: On the shelf": a system's list of games. tight
+en = On the shelf
+zh-Hans = 游戏列表
+es = En la lista
+pt-BR = Na lista
+fr = Liste
+de = Spieleliste
+ja = ゲーム一覧
+it = Nell'elenco
+vi = Trong danh sách
+ko = 게임 목록
+
+[controls.page.game]
+note = A page's name, in "Controls: In a game": the hotkeys while a game runs.
+en = In a game
+zh-Hans = 游戏中
+es = En juego
+pt-BR = No jogo
+fr = En jeu
+de = Im Spiel
+ja = ゲーム中
+it = In gioco
+vi = Trong trò chơi
+ko = 게임 중
+
+[controls.page.hotkeys]
+note = A Controls page's name, in "Controls: Hotkeys": SELECT held with a shoulder, in a game (quick save and load, the speed). Beside the page count: keep it short. review: fr Combos, as Raccourcis did not fit beside the count.
+en = Hotkeys
+zh-Hans = 快捷键
+es = Atajos
+pt-BR = Atalhos
+fr = Combos
+de = Schnelltasten
+ja = ホットキー
+it = Scorciatoie
+vi = Phím tắt
+ko = 단축키
+
+[controls.page.mp4]
+note = A page's name, in "Controls: In MP4": MP4 is the media player's name, never translated.
+en = In MP4
+zh-Hans = MP4 中
+es = En MP4
+pt-BR = No MP4
+fr = MP4
+de = In MP4
+ja = MP4
+it = In MP4
+vi = Trong MP4
+ko = MP4
+
+[controls.page.anywhere]
+note = A page's name, in "Controls: Anywhere": what works on every screen. tight: es and pt-BR say "General". review: pt-BR "Geral"
+en = Anywhere
+zh-Hans = 任意界面
+es = General
+pt-BR = Geral
+fr = Partout
+de = Überall
+ja = 共通
+it = Ovunque
+vi = Mọi nơi
+ko = 공통
+
+# Moving
+
+[controls.key.left_right]
+note = The button column: the d-pad's left and right, as a pair with a slash and no spaces. tight: MP4's row beside it is long. review: pt-BR "Esq./Dir."
+en = Left/Right
+zh-Hans = 左/右
+es = Izq./Der.
+pt-BR = Esq./Dir.
+fr = Gauche/Droite
+de = Links/Rechts
+ja = 左/右
+it = Sx/Dx
+vi = Trái/Phải
+ko = 좌/우
+
+[controls.move]
+note = What Left/Right do on the home and a shelf.
+en = Move
+zh-Hans = 移动
+es = Mover
+pt-BR = Mover
+fr = Se déplacer
+de = Bewegen
+ja = 移動
+it = Sposta
+vi = Di chuyển
+ko = 이동
+
+[controls.key.up_down]
+note = The button column: the d-pad's up and down.
+en = Up/Down
+zh-Hans = 上/下
+es = Arriba/Abajo
+pt-BR = Cima/Baixo
+fr = Haut/Bas
+de = Oben/Unten
+ja = 上/下
+it = Su/Giù
+vi = Lên/Xuống
+ko = 상/하
+
+[controls.jump_letter]
+note = What Up/Down do on a shelf: jump to the next letter of the games' names. On the home too: the next letter of the systems' names, or 3 systems when MENU > System Order is release date.
+en = Letter, or 3 systems
+zh-Hans = 字母，或 3 个系统
+es = Letra, o 3 sistemas
+pt-BR = Letra, ou 3 sistemas
+fr = Lettre, ou 3 systèmes
+de = Buchstabe oder 3
+ja = 頭文字か3システム
+it = Lettera, o 3 sistemi
+vi = Chữ cái, hoặc 3 hệ máy
+ko = 글자별·시스템 3개 이동
+
+[controls.jump_systems]
+note = What L1/R1 do: 3 systems at a time on the home, a screenful of games on a shelf.
+en = 3 systems, a screenful
+zh-Hans = 3 个系统，或一整屏
+es = 3 sistemas, 1 pantalla
+pt-BR = 3 sistemas, uma tela
+fr = 3 systèmes, un écran
+de = 3 Systeme, eine Seite
+ja = 3 システム、1 画面分
+it = 3 sistemi, una schermata
+vi = 3 hệ máy, một trang
+ko = 시스템 3개·한 화면 이동
+
+[controls.songs]
+note = What L2/R2 do: the previous or next song of the music playing.
+en = Previous/next song
+zh-Hans = 上一首/下一首
+es = Cambiar canción
+pt-BR = Trocar música
+fr = Changer de morceau
+de = Titel wechseln
+ja = 前/次の曲
+it = Cambia brano
+vi = Bài trước/sau
+ko = 이전/다음 곡
+
+# On the shelf
+
+[controls.open_play]
+note = What A does on the home and a shelf: open a system, play a game.
+en = Open or play
+zh-Hans = 打开或开始
+es = Abrir o jugar
+pt-BR = Abrir ou jogar
+fr = Ouvrir ou jouer
+de = Öffnen oder spielen
+ja = 開く/プレイ
+it = Apri o gioca
+vi = Mở hoặc chơi
+ko = 열기·재생
+
+[controls.back]
+note = What B does.
+en = Back
+zh-Hans = 返回
+es = Volver
+pt-BR = Voltar
+fr = Retour
+de = Zurück
+ja = 戻る
+it = Indietro
+vi = Quay lại
+ko = 뒤로
+
+[controls.details]
+note = What X does on a shelf.
+en = Game details
+zh-Hans = 游戏详情
+es = Detalles del juego
+pt-BR = Detalhes do jogo
+fr = Détails du jeu
+de = Spieldetails
+ja = ゲームの詳細
+it = Dettagli del gioco
+vi = Chi tiết trò chơi
+ko = 게임 정보
+
+[controls.fresh]
+note = What Y does on a shelf: start the game from its beginning, not from where it was left (its own saves stay).
+en = From the start
+zh-Hans = 从头开始
+es = Desde el inicio
+pt-BR = Do início
+fr = Depuis le début
+de = Von vorn
+ja = 最初から
+it = Dall'inizio
+vi = Chơi từ đầu
+ko = 처음부터
+
+[controls.view]
+note = MENU > Controls, START's value on the shelf page: on the home START steps MENU > Home Screen (Spotlight, Gallery, Grid), on a shelf MENU > View (Covers, Grid, List). The two MENU rows' names (sysmenu.home_screen, sysmenu.view), the home's first, as "Open or play" puts the home's job first; fr and de say the home as controls.home does, as the row's names do not fit.
+en = Home Screen or View
+zh-Hans = 主屏幕样式或视图
+es = Pantalla de inicio o vista
+pt-BR = Tela inicial ou exibição
+fr = Accueil ou affichage
+de = Startseite oder Ansicht
+ja = ホーム画面/表示
+it = Schermata Home o vista
+vi = Màn hình chính hoặc Kiểu xem
+ko = 홈 화면·보기
+
+[controls.favorite]
+note = What Y does on a shelf: mark the game a favorite.
+en = Favorite
+zh-Hans = 收藏
+es = Favorito
+pt-BR = Favorito
+fr = Favori
+de = Favorit
+ja = お気に入り
+it = Preferito
+vi = Yêu thích
+ko = 즐겨찾기
+
+[controls.battery]
+note = What L2+R2 do on the Pixel 2: show the battery's level on its side lights.
+en = Battery level
+zh-Hans = 电量
+es = Nivel de batería
+pt-BR = Nível da bateria
+fr = Niveau de batterie
+de = Akkustand
+ja = バッテリー残量
+it = Livello batteria
+vi = Mức pin
+ko = 배터리 잔량
+
+# In a game
+
+[controls.ingame_menu]
+note = What MENU does in a game: it opens the in-game menu (Continue, Save, Load...). tight
+en = In-game menu
+zh-Hans = 游戏内菜单
+es = Menú del juego
+pt-BR = Menu do jogo
+fr = Menu du jeu
+de = Spielmenü
+ja = ゲーム内メニュー
+it = Menu di gioco
+vi = Menu trò chơi
+ko = 게임 내 메뉴
+
+[controls.mp4_menu]
+note = What SELECT does in a game: MP4, the media player, is in the in-game menu.
+en = MP4 in menu
+zh-Hans = 菜单中的 MP4
+es = MP4 en el menú
+pt-BR = MP4 no menu
+fr = MP4 dans le menu
+de = MP4 im Menü
+ja = メニューの MP4
+it = MP4 nel menu
+vi = MP4 trong menu
+ko = 메뉴에서 MP4 열기
+
+[controls.turbo_row]
+note = What X/Y/L2/R2 do in a game: turbo (held, the button repeats) of A, B, L1 and R1. The * marks the note under it.
+en = Turbo A/B/L1/R1 *
+zh-Hans = A/B/L1/R1 连发 *
+es = Turbo A/B/L1/R1 *
+pt-BR = Turbo A/B/L1/R1 *
+fr = Turbo A/B/L1/R1 *
+de = Turbo A/B/L1/R1 *
+ja = A/B/L1/R1 連射 *
+it = Turbo A/B/L1/R1 *
+vi = Turbo A/B/L1/R1 *
+ko = A/B/L1/R1 연사 *
+
+[controls.save_off]
+note = What POWER does: save the game and turn the handheld off.
+en = Save and turn off
+zh-Hans = 保存并关机
+es = Guardar y apagar
+pt-BR = Salvar e desligar
+fr = Sauvegarde et arrêt
+de = Speichern und aus
+ja = セーブして電源オフ
+it = Salva e spegni
+vi = Lưu và tắt máy
+ko = 저장 후 전원 끄기
+
+[controls.save_off_hold]
+note = What POWER does when MENU > Power Button is Hold: held for 1 second, it saves the game and turns the handheld off.
+en = Hold: save and turn off
+zh-Hans = 长按：保存并关机
+es = Mantén: guarda y apaga
+pt-BR = Segurar: salvar e desligar
+fr = Maintien : sauve et éteint
+de = Halten: speichern und aus
+ja = 長押し：セーブ・電源オフ
+it = Tieni: salva e spegni
+vi = Giữ: lưu và tắt máy
+ko = 길게: 저장 후 전원 끄기
+
+[controls.note_some]
+note = The footnote under the turbo row, the width of the panel: cut after about 30 characters.
+en = * for some systems
+zh-Hans = * 仅部分系统
+es = * en algunos sistemas
+pt-BR = * em alguns sistemas
+fr = * sur certains systèmes
+de = * bei manchen Systemen
+ja = * 一部のシステムのみ
+it = * per alcuni sistemi
+vi = * với một số hệ máy
+ko = * 일부 시스템만 지원
+
+# Hotkeys: SELECT held and a shoulder, in a game
+
+[controls.quick_save]
+note = What SELECT+R1 does in a game: saves a state to the quick slot (the in-game menu's Quick Slot row). As gamemenu.save's word.
+en = Quick save
+zh-Hans = 快速存档
+es = Guardado rápido
+pt-BR = Salvar rápido
+fr = Sauvegarde rapide
+de = Schnell speichern
+ja = クイックセーブ
+it = Salvataggio rapido
+vi = Lưu nhanh
+ko = 빠른 저장
+
+[controls.quick_load]
+note = What SELECT+L1 does in a game: loads the state in the quick slot. As gamemenu.load's word.
+en = Quick load
+zh-Hans = 快速读档
+es = Carga rápida
+pt-BR = Carregar rápido
+fr = Chargement rapide
+de = Schnell laden
+ja = クイックロード
+it = Caricamento rapido
+vi = Tải nhanh
+ko = 빠른 불러오기
+
+[controls.faster]
+note = What SELECT+R2 does in a game: the game runs faster, a step a press (1.5x, 2x, 3x, Max).
+en = Faster
+zh-Hans = 加速
+es = Más rápido
+pt-BR = Mais rápido
+fr = Plus vite
+de = Schneller
+ja = 速くする
+it = Più veloce
+vi = Nhanh hơn
+ko = 빠르게
+
+[controls.slower]
+note = What SELECT+L2 does in a game: the game runs slower, a step a press, back to normal speed.
+en = Slower
+zh-Hans = 减速
+es = Más lento
+pt-BR = Mais lento
+fr = Moins vite
+de = Langsamer
+ja = 遅くする
+it = Più lento
+vi = Chậm hơn
+ko = 느리게
+
+[controls.note_select]
+note = The note under the hotkeys: a press of SELECT with no shoulder after it still reaches the game as its SELECT. The width of the panel: about 30 characters.
+en = SELECT alone stays the game's
+zh-Hans = 单按 SELECT 仍是游戏按键
+es = SELECT solo es del juego
+pt-BR = SELECT sozinho é do jogo
+fr = SELECT seul reste au jeu
+de = SELECT allein gehört dem Spiel
+ja = SELECT だけならゲームの操作
+it = SELECT da solo resta al gioco
+vi = SELECT riêng vẫn dành cho trò chơi
+ko = SELECT만 누르면 게임 입력
+
+# In MP4
+
+[controls.play_pause]
+note = What A does in MP4.
+en = Play or pause
+zh-Hans = 播放或暂停
+es = Reproducir o pausar
+pt-BR = Tocar ou pausar
+fr = Lecture ou pause
+de = Abspielen oder Pause
+ja = 再生/一時停止
+it = Riproduci o pausa
+vi = Phát hoặc tạm dừng
+ko = 재생·일시 정지
+
+[controls.track]
+note = What L1/R1 do in MP4: the previous or next track, or a book's chapter.
+en = Track or chapter
+zh-Hans = 曲目或章节
+es = Pista o capítulo
+pt-BR = Faixa ou capítulo
+fr = Piste ou chapitre
+de = Titel oder Kapitel
+ja = 曲/章
+it = Traccia o capitolo
+vi = Bài hoặc chương
+ko = 트랙·챕터
+
+[controls.seek]
+note = What Left/Right do in MP4: seek back or forward, faster while held. tight: beside Left/Right, es, pt-BR and fr say only "forward or back". review: pt-BR
+en = Seek, faster held
+zh-Hans = 快退快进，按住加速
+es = Adelantar o atrasar
+pt-BR = Avançar ou voltar
+fr = Avance/retour
+de = Spulen
+ja = 巻き戻し/早送り
+it = Avanti o indietro
+vi = Tua, giữ để nhanh hơn
+ko = 탐색·길게 누르면 빠르게
+
+[controls.mode]
+note = What Y does in MP4: the play mode (repeat, shuffle) on music, a book's speed, or a video's Repeat (Off, One, All; the word of MP4's menu row sysmenu.mp4_repeat).
+en = Mode, speed or repeat
+zh-Hans = 模式、速度或重复播放
+es = Modo, velocidad o repetir
+pt-BR = Modo, velocidade ou repetir
+fr = Mode, vitesse ou répétition
+de = Modus, Tempo, Wiederholen
+ja = モード、速度、リピート
+it = Modalità, velocità o ripeti
+vi = Chế độ, tốc độ, lặp lại
+ko = 모드·속도·반복
+
+[controls.lock]
+note = What X does in MP4: lock every button until SELECT and START are held.
+en = Lock till SELECT+START
+zh-Hans = 锁定至 SELECT+START
+es = Bloqueo (SELECT+START)
+pt-BR = Trava até SELECT+START
+fr = Verrou (SELECT+START)
+de = Sperre bis SELECT+START
+ja = SELECT+START までロック
+it = Blocca fino a SELECT+START
+vi = Khóa đến SELECT+START
+ko = 잠금·SELECT+START로 해제
+
+# Anywhere
+
+[controls.settings]
+note = What MENU does outside a game.
+en = Settings
+zh-Hans = 设置
+es = Configuración
+pt-BR = Configurações
+fr = Paramètres
+de = Einstellungen
+ja = 設定
+it = Impostazioni
+vi = Cài đặt
+ko = 설정
+
+[controls.key.volume]
+note = The button column: the two volume keys, as words (they have no printed name).
+en = Volume rocker
+zh-Hans = 音量键
+es = Volumen
+pt-BR = Volume
+fr = Volume
+de = Lautstärke
+ja = 音量ボタン
+it = Tasti volume
+vi = Nút âm lượng
+ko = 음량 버튼
+
+[controls.sound]
+note = What the volume keys do.
+en = Sound
+zh-Hans = 声音
+es = Sonido
+pt-BR = Som
+fr = Son
+de = Ton
+ja = 音量
+it = Audio
+vi = Âm lượng
+ko = 소리
+
+[controls.brightness]
+note = What F1/F2 (MENU+VOL on the Pixel 2) do.
+en = Brightness
+zh-Hans = 亮度
+es = Brillo
+pt-BR = Brilho
+fr = Luminosité
+de = Helligkeit
+ja = 明るさ
+it = Luminosità
+vi = Độ sáng
+ko = 밝기
+
+[controls.turn_off]
+note = What POWER does outside a game.
+en = Turn off
+zh-Hans = 关机
+es = Apagar
+pt-BR = Desligar
+fr = Éteindre
+de = Ausschalten
+ja = 電源オフ
+it = Spegni
+vi = Tắt máy
+ko = 전원 끄기
+
+# In a game: a system's buttons as its core names them. A name printed on
+# the system's own pad (Start, Select, Mode, C, II) is not here and is never
+# translated; these are the words. A value is at most about 22 characters.
+
+[controls.turn_off_hold]
+note = What POWER does outside a game when MENU > Power Button is Hold: held for 1 second, it turns the handheld off.
+en = Hold: turn off
+zh-Hans = 长按：关机
+es = Mantén: apaga
+pt-BR = Segurar: desligar
+fr = Maintien : éteindre
+de = Halten: ausschalten
+ja = 長押し：電源オフ
+it = Tieni: spegni
+vi = Giữ: tắt máy
+ko = 길게: 전원 끄기
+
+[controls.turbo]
+note = A button that repeats while held: %s is the button the game sees (A, Button 1). Two such rows are said as one when they share a word: "Turbo A/B".
+en = Turbo %s
+zh-Hans = %s 连发
+es = Turbo %s
+pt-BR = Turbo %s
+fr = Turbo %s
+de = Turbo %s
+ja = %s 連射
+it = Turbo %s
+vi = Turbo %s
+ko = %s 연사
+
+[controls.nothing]
+note = What a button does when it is set to nothing: the game gets no button from it. A button's value on the Controls tab (the value column beside the button), and the last of its list of choices. Short, a value.
+en = Nothing
+zh-Hans = 无
+es = Nada
+pt-BR = Nada
+fr = Rien
+de = Nichts
+ja = なし
+it = Niente
+vi = Không làm gì
+ko = 없음
+
+[controls.fire]
+note = A joystick's button (Atari 2600), and a phone's OK/Fire key (J2ME).
+en = Fire
+zh-Hans = 开火
+es = Disparo
+pt-BR = Disparo
+fr = Tir
+de = Feuer
+ja = 発射
+it = Fuoco
+vi = Bắn
+ko = 발사
+
+[controls.left_switch_a]
+note = Atari 2600: the left difficulty switch set to A.
+en = Left switch A
+zh-Hans = 左难度开关 A
+es = Interruptor izq. A
+pt-BR = Chave esq. A
+fr = Interrupteur g. A
+de = Linker Schalter A
+ja = 左スイッチ A
+it = Interruttore sin. A
+vi = Công tắc trái A
+ko = 왼쪽 스위치 A
+
+[controls.right_switch_a]
+note = Atari 2600: the right difficulty switch set to A.
+en = Right switch A
+zh-Hans = 右难度开关 A
+es = Interruptor der. A
+pt-BR = Chave dir. A
+fr = Interrupteur d. A
+de = Rechter Schalter A
+ja = 右スイッチ A
+it = Interruttore des. A
+vi = Công tắc phải A
+ko = 오른쪽 스위치 A
+
+[controls.left_switch_b]
+note = Atari 2600: the left difficulty switch set to B.
+en = Left switch B
+zh-Hans = 左难度开关 B
+es = Interruptor izq. B
+pt-BR = Chave esq. B
+fr = Interrupteur g. B
+de = Linker Schalter B
+ja = 左スイッチ B
+it = Interruttore sin. B
+vi = Công tắc trái B
+ko = 왼쪽 스위치 B
+
+[controls.right_switch_b]
+note = Atari 2600: the right difficulty switch set to B.
+en = Right switch B
+zh-Hans = 右难度开关 B
+es = Interruptor der. B
+pt-BR = Chave dir. B
+fr = Interrupteur d. B
+de = Rechter Schalter B
+ja = 右スイッチ B
+it = Interruttore des. B
+vi = Công tắc phải B
+ko = 오른쪽 스위치 B
+
+[controls.game_button]
+note = Game & Watch: the game's own button.
+en = Game button
+zh-Hans = 游戏按钮
+es = Botón del juego
+pt-BR = Botão do jogo
+fr = Bouton du jeu
+de = Spieltaste
+ja = ゲームボタン
+it = Pulsante del gioco
+vi = Nút trò chơi
+ko = 게임 버튼
+
+[controls.help]
+note = Game & Watch: the game's help.
+en = Help
+zh-Hans = 帮助
+es = Ayuda
+pt-BR = Ajuda
+fr = Aide
+de = Hilfe
+ja = ヘルプ
+it = Aiuto
+vi = Trợ giúp
+ko = 도움말
+
+[controls.game_menu]
+note = Game & Watch: the game's menu (Game A, Game B, the time).
+en = Game menu
+zh-Hans = 游戏菜单
+es = Menú del juego
+pt-BR = Menu do jogo
+fr = Menu du jeu
+de = Spielmenü
+ja = ゲームメニュー
+it = Menu del gioco
+vi = Chọn chế độ
+ko = 게임 메뉴
+
+[controls.fire_n]
+note = Atari 5200: a numbered fire button; %s is its number (1, 2).
+en = Fire %s
+zh-Hans = 开火 %s
+es = Disparo %s
+pt-BR = Disparo %s
+fr = Tir %s
+de = Feuer %s
+ja = 発射 %s
+it = Fuoco %s
+vi = Bắn %s
+ko = 발사 %s
+
+[controls.keypad]
+note = Atari 5200: a key of the controller's keypad; %s is the key (0, 1, #, *).
+en = Keypad %s
+zh-Hans = 数字键 %s
+es = Teclado %s
+pt-BR = Teclado %s
+fr = Pavé %s
+de = Tastenfeld %s
+ja = キーパッド %s
+it = Tastierino %s
+vi = Phím %s
+ko = 키패드 %s
+
+[controls.show_keypad]
+note = Atari 5200: shows the on-screen keypad.
+en = Show keypad
+zh-Hans = 显示数字键
+es = Mostrar teclado
+pt-BR = Mostrar teclado
+fr = Afficher le pavé
+de = Tastenfeld zeigen
+ja = キーパッドを表示
+it = Mostra tastierino
+vi = Hiện bàn phím số
+ko = 키패드 표시
+
+[controls.button]
+note = A numbered or lettered button of a system (Vectrex, MSX, arcades, PICO-8); %s is its number or letter (1, 6, X, O).
+en = Button %s
+zh-Hans = 按钮 %s
+es = Botón %s
+pt-BR = Botão %s
+fr = Bouton %s
+de = Taste %s
+ja = ボタン %s
+it = Pulsante %s
+vi = Nút %s
+ko = 버튼 %s
+
+[controls.disk_side]
+note = Famicom Disk System: turn the disk over.
+en = Disk side
+zh-Hans = 磁盘换面
+es = Cambiar lado
+pt-BR = Virar disco
+fr = Face du disque
+de = Disk wenden
+ja = ディスク面切り替え
+it = Gira il disco
+vi = Lật mặt đĩa
+ko = 디스크 면
+
+[controls.eject_disk]
+note = Famicom Disk System.
+en = Eject disk
+zh-Hans = 弹出磁盘
+es = Expulsar disco
+pt-BR = Ejetar disco
+fr = Éjecter le disque
+de = Disk auswerfen
+ja = ディスクを取り出す
+it = Espelli disco
+vi = Đẩy đĩa ra
+ko = 디스크 꺼내기
+
+[controls.left_difficulty]
+note = Atari 7800: the left difficulty switch.
+en = Left difficulty
+zh-Hans = 左难度开关
+es = Dificultad izq.
+pt-BR = Dificuldade esq.
+fr = Difficulté gauche
+de = Schwierigkeit links
+ja = 左難易度
+it = Difficoltà sin.
+vi = Độ khó trái
+ko = 왼쪽 난이도
+
+[controls.right_difficulty]
+note = Atari 7800: the right difficulty switch.
+en = Right difficulty
+zh-Hans = 右难度开关
+es = Dificultad der.
+pt-BR = Dificuldade dir.
+fr = Difficulté droite
+de = Schwierigkeit rechts
+ja = 右難易度
+it = Difficoltà des.
+vi = Độ khó phải
+ko = 오른쪽 난이도
+
+[controls.turn_screen]
+note = Lynx and WonderSwan: turn the picture for a game played on its side.
+en = Turn the screen
+zh-Hans = 旋转画面
+es = Girar la pantalla
+pt-BR = Girar a tela
+fr = Tourner l'écran
+de = Bild drehen
+ja = 画面を回転
+it = Ruota lo schermo
+vi = Xoay màn hình
+ko = 화면 회전
+
+[controls.play]
+note = 3DO: its P button, which is play and pause. P stays.
+en = P (play)
+zh-Hans = P（播放）
+es = P (reproducir)
+pt-BR = P (tocar)
+fr = P (lecture)
+de = P (Wiedergabe)
+ja = P（再生）
+it = P (riproduci)
+vi = P (phát)
+ko = P (재생)
+
+[controls.stop]
+note = 3DO: its X button, which is stop. X stays.
+en = X (stop)
+zh-Hans = X（停止）
+es = X (detener)
+pt-BR = X (parar)
+fr = X (arrêt)
+de = X (Stopp)
+ja = X（停止）
+it = X (ferma)
+vi = X (dừng)
+ko = X (정지)
+
+[controls.right_pad_up]
+note = Virtual Boy: up on its right-hand d-pad.
+en = Right pad up
+zh-Hans = 右方向键上
+es = Cruceta der. arriba
+pt-BR = Direcional dir. cima
+fr = Croix droite haut
+de = Rechtes Pad oben
+ja = 右十字キー上
+it = Pad destro su
+vi = Pad phải: lên
+ko = 오른쪽 패드 위
+
+[controls.right_pad_left]
+note = Virtual Boy: left on its right-hand d-pad.
+en = Right pad left
+zh-Hans = 右方向键左
+es = Cruceta der. izq.
+pt-BR = Direcional dir. esq.
+fr = Croix droite gauche
+de = Rechtes Pad links
+ja = 右十字キー左
+it = Pad destro sinistra
+vi = Pad phải: trái
+ko = 오른쪽 패드 왼쪽
+
+[controls.y_left]
+note = WonderSwan: the left one of its Y buttons, a second d-pad.
+en = Y pad left
+zh-Hans = Y 左
+es = Pad Y izquierda
+pt-BR = Pad Y esquerda
+fr = Pad Y gauche
+de = Y-Pad links
+ja = Y 左
+it = Pad Y sinistra
+vi = Pad Y: trái
+ko = Y 패드 왼쪽
+
+[controls.y_right]
+note = WonderSwan: the right one of its Y buttons.
+en = Y pad right
+zh-Hans = Y 右
+es = Pad Y derecha
+pt-BR = Pad Y direita
+fr = Pad Y droite
+de = Y-Pad rechts
+ja = Y 右
+it = Pad Y destra
+vi = Pad Y: phải
+ko = Y 패드 오른쪽
+
+[controls.y_down]
+note = WonderSwan: the lower one of its Y buttons.
+en = Y pad down
+zh-Hans = Y 下
+es = Pad Y abajo
+pt-BR = Pad Y baixo
+fr = Pad Y bas
+de = Y-Pad unten
+ja = Y 下
+it = Pad Y giù
+vi = Pad Y: xuống
+ko = Y 패드 아래
+
+[controls.y_up]
+note = WonderSwan: the upper one of its Y buttons.
+en = Y pad up
+zh-Hans = Y 上
+es = Pad Y arriba
+pt-BR = Pad Y cima
+fr = Pad Y haut
+de = Y-Pad oben
+ja = Y 上
+it = Pad Y su
+vi = Pad Y: lên
+ko = Y 패드 위
+
+[controls.trigger]
+note = Dreamcast: an analog trigger; %s is L or R. Two are said as one, "L/R trigger", by the word they share.
+en = %s trigger
+zh-Hans = %s 扳机
+es = Gatillo %s
+pt-BR = Gatilho %s
+fr = Gâchette %s
+de = Trigger %s
+ja = %s トリガー
+it = Grilletto %s
+vi = Cò %s
+ko = %s 트리거
+
+[controls.coin]
+note = Arcades: put in a coin (a credit).
+en = Coin
+zh-Hans = 投币
+es = Moneda
+pt-BR = Ficha
+fr = Pièce
+de = Münze
+ja = コイン投入
+it = Moneta
+vi = Bỏ xu
+ko = 동전
+
+[controls.right_soft]
+note = J2ME: a phone's right soft key, under the screen.
+en = Right soft key
+zh-Hans = 右软键
+es = Tecla derecha
+pt-BR = Tecla direita
+fr = Touche écran droite
+de = Rechter Softkey
+ja = 右ソフトキー
+it = Tasto selezione destro
+vi = Phím mềm phải
+ko = 오른쪽 소프트키
+
+[controls.left_soft]
+note = J2ME: a phone's left soft key, under the screen.
+en = Left soft key
+zh-Hans = 左软键
+es = Tecla izquierda
+pt-BR = Tecla esquerda
+fr = Touche écran gauche
+de = Linker Softkey
+ja = 左ソフトキー
+it = Tasto selezione sinistro
+vi = Phím mềm trái
+ko = 왼쪽 소프트키
+
+[controls.click]
+note = ScummVM: a mouse click.
+en = Click
+zh-Hans = 点击
+es = Clic
+pt-BR = Clique
+fr = Clic
+de = Klick
+ja = クリック
+it = Clic
+vi = Nhấp chuột
+ko = 클릭
+
+[controls.right_click]
+note = ScummVM: a right mouse click.
+en = Right-click
+zh-Hans = 右键点击
+es = Clic derecho
+pt-BR = Clique direito
+fr = Clic droit
+de = Rechtsklick
+ja = 右クリック
+it = Clic destro
+vi = Nhấp chuột phải
+ko = 오른쪽 클릭
+
+[controls.space]
+note = ScummVM: the keyboard's space bar.
+en = Space
+zh-Hans = 空格
+es = Espacio
+pt-BR = Espaço
+fr = Espace
+de = Leertaste
+ja = スペース
+it = Spazio
+vi = Phím cách
+ko = 스페이스
+
+[controls.skip_esc]
+note = ScummVM: Esc, which skips a scene. Esc is the key's name.
+en = Skip (Esc)
+zh-Hans = 跳过（Esc）
+es = Omitir (Esc)
+pt-BR = Pular (Esc)
+fr = Passer (Échap)
+de = Überspringen (Esc)
+ja = スキップ（Esc）
+it = Salta (Esc)
+vi = Bỏ qua (Esc)
+ko = 건너뛰기 (Esc)
+
+[controls.return]
+note = ScummVM: the keyboard's Return (Enter) key.
+en = Return
+zh-Hans = 回车
+es = Intro
+pt-BR = Enter
+fr = Entrée
+de = Eingabe
+ja = Enter
+it = Invio
+vi = Enter
+ko = Enter
+
+[controls.slow_pointer]
+note = ScummVM: moves the pointer slower while held.
+en = Slow pointer
+zh-Hans = 慢速指针
+es = Puntero lento
+pt-BR = Ponteiro lento
+fr = Pointeur lent
+de = Zeiger langsam
+ja = ポインター低速
+it = Puntatore lento
+vi = Con trỏ chậm
+ko = 포인터 느리게
+
+[controls.scummvm_menu]
+note = ScummVM: its own menu. ScummVM is a name.
+en = ScummVM menu
+zh-Hans = ScummVM 菜单
+es = Menú de ScummVM
+pt-BR = Menu do ScummVM
+fr = Menu ScummVM
+de = ScummVM-Menü
+ja = ScummVM メニュー
+it = Menu di ScummVM
+vi = Menu ScummVM
+ko = ScummVM 메뉴
+
+[controls.keyboard]
+note = ScummVM: the on-screen keyboard.
+en = Keyboard
+zh-Hans = 键盘
+es = Teclado
+pt-BR = Teclado
+fr = Clavier
+de = Tastatur
+ja = キーボード
+it = Tastiera
+vi = Bàn phím
+ko = 키보드
+
+[controls.shake]
+note = Pokémon mini: shakes the handheld, as the real one is shaken.
+en = Shake
+zh-Hans = 摇晃
+es = Sacudir
+pt-BR = Sacudir
+fr = Secouer
+de = Schütteln
+ja = 振る
+it = Scuoti
+vi = Lắc máy
+ko = 흔들기
+
+[controls.home]
+note = What MENU+START, held a second, does where zyhome runs (the Pixel 2, the Brick, the R36S): whatever runs is made to end and the home screen comes back (tools/zyhome.c). Its name in Hotkeys, and a Controls row's value beside the wide MENU+START. Short; the name a computer gives quitting a program that will not end by itself.
+en = Force Quit
+zh-Hans = 强制退出
+es = Forzar salida
+pt-BR = Forçar saída
+fr = Forcer à quitter
+de = Sofort beenden
+ja = 強制終了
+it = Uscita forzata
+vi = Buộc thoát
+ko = 강제 종료
+
+[controls.home_hold]
+note = A Controls row's value beside the wide MENU+START, where MENU+START force quits (tools/zyhome.c): both held a second, a quick press does nothing, so the value says to hold them, as controls.save_off_hold does for POWER. The Brick Pro's own HOME key, a press, keeps controls.home.
+en = Hold: force quit
+zh-Hans = 长按：强制退出
+es = Mantén: forzar salida
+pt-BR = Segurar: forçar saída
+fr = Maintien : arrêt forcé
+de = Halten: sofort beenden
+ja = 長押し：強制終了
+it = Tieni: uscita forzata
+vi = Giữ: buộc thoát
+ko = 길게: 강제 종료
+
+[controls.power]
+note = Pokémon mini: its power button.
+en = Power
+zh-Hans = 电源
+es = Encendido
+pt-BR = Liga/desliga
+fr = Marche/arrêt
+de = Ein/Aus
+ja = 電源
+it = Accensione
+vi = Nguồn
+ko = 전원
+
+[controls.arrows]
+note = PICO-8's d-pad: its four arrow buttons (left, right, up, down).
+en = Arrows
+zh-Hans = 箭头键
+es = Flechas
+pt-BR = Setas
+fr = Flèches
+de = Pfeiltasten
+ja = 方向キー
+it = Frecce
+vi = Phím mũi tên
+ko = 방향키
+
+[controls.pause_menu]
+note = What START does on the PICO-8: opens its pause menu.
+en = Pause menu
+zh-Hans = 暂停菜单
+es = Menú de pausa
+pt-BR = Menu de pausa
+fr = Menu pause
+de = Pausenmenü
+ja = ポーズメニュー
+it = Menu di pausa
+vi = Menu tạm dừng
+ko = 일시 정지 메뉴
+
+# In a game: the page a system adds
+
+[controls.attack]
+note = OpenBOR, a beat-'em-up engine: the button that attacks.
+en = Attack
+zh-Hans = 攻击
+es = Ataque
+pt-BR = Ataque
+fr = Attaque
+de = Angriff
+ja = 攻撃
+it = Attacco
+vi = Tấn công
+ko = 공격
+
+[controls.attack_n]
+note = OpenBOR: its other attack buttons, %s their number (2, 3, 4): "Attack 2". Two of them pair as "Attack 3/4".
+en = Attack %s
+zh-Hans = 攻击 %s
+es = Ataque %s
+pt-BR = Ataque %s
+fr = Attaque %s
+de = Angriff %s
+ja = 攻撃 %s
+it = Attacco %s
+vi = Tấn công %s
+ko = 공격 %s
+
+[controls.jump]
+note = OpenBOR: the button that jumps.
+en = Jump
+zh-Hans = 跳跃
+es = Salto
+pt-BR = Pulo
+fr = Saut
+de = Sprung
+ja = ジャンプ
+it = Salto
+vi = Nhảy
+ko = 점프
+
+[controls.special]
+note = OpenBOR: the special move, a fighter's strongest attack.
+en = Special
+zh-Hans = 必杀技
+es = Especial
+pt-BR = Especial
+fr = Spécial
+de = Spezial
+ja = 必殺技
+it = Speciale
+vi = Chiêu đặc biệt
+ko = 특수 동작
+
+[controls.pause]
+note = OpenBOR: START pauses the game and opens OpenBOR's own menu.
+en = Pause
+zh-Hans = 暂停
+es = Pausa
+pt-BR = Pausa
+fr = Pause
+de = Pause
+ja = ポーズ
+it = Pausa
+vi = Tạm dừng
+ko = 일시 정지
+
+[controls.screenshot]
+note = OpenBOR: SELECT saves a picture of the screen.
+en = Screenshot
+zh-Hans = 截图
+es = Captura
+pt-BR = Captura
+fr = Capture
+de = Bildschirmfoto
+ja = スクショ
+it = Screenshot
+vi = Chụp màn hình
+ko = 스크린샷
+
+[controls.menu_port]
+note = What MENU does in OpenBOR or a port, each a program of its own: the in-game menu, with no hotkeys. Also what START does in Doom: Doom's own menu.
+en = Menu
+zh-Hans = 菜单
+es = Menú
+pt-BR = Menu
+fr = Menu
+de = Menü
+ja = メニュー
+it = Menu
+vi = Menu
+ko = 메뉴
+
+[controls.quit_off]
+note = What POWER does in OpenBOR or a port: the game ends and the handheld turns off (no save state to resume).
+en = Quit and turn off
+zh-Hans = 退出并关机
+es = Salir y apagar
+pt-BR = Sair e desligar
+fr = Quitter, éteindre
+de = Beenden und aus
+ja = 終了して電源オフ
+it = Esci e spegni
+vi = Thoát và tắt máy
+ko = 종료 후 전원 끄기
+
+[controls.quit_off_hold]
+note = What POWER does in OpenBOR or a port when MENU > Power Button is Hold: held for 1 second, the game ends and the handheld turns off.
+en = Hold: quit and turn off
+zh-Hans = 长按：退出并关机
+es = Mantén: sal y apaga
+pt-BR = Segurar: sair e desligar
+fr = Maintien : quitter, éteindre
+de = Halten: beenden und aus
+ja = 長押し：終了して電源オフ
+it = Tieni: esci e spegni
+vi = Giữ: thoát và tắt máy
+ko = 길게: 종료 후 전원 끄기
+
+[controls.c_buttons]
+note = Nintendo 64: the page of its C buttons, in "Controls: C buttons". tight: French's heading has room for "C" only
+en = C buttons
+zh-Hans = C 键
+es = Botones C
+pt-BR = Botões C
+fr = C
+de = C-Tasten
+ja = C ボタン
+it = Pulsanti C
+vi = Nút C
+ko = C 버튼
+
+[controls.c_up]
+note = Nintendo 64: the C buttons' up one.
+en = C up
+zh-Hans = C 上
+es = C arriba
+pt-BR = C cima
+fr = C haut
+de = C oben
+ja = C 上
+it = C su
+vi = C lên
+ko = C 위
+
+[controls.c_right]
+en = C right
+zh-Hans = C 右
+es = C derecha
+pt-BR = C direita
+fr = C droite
+de = C rechts
+ja = C 右
+it = C destra
+vi = C phải
+ko = C 오른쪽
+
+[controls.c_down]
+en = C down
+zh-Hans = C 下
+es = C abajo
+pt-BR = C baixo
+fr = C bas
+de = C unten
+ja = C 下
+it = C giù
+vi = C xuống
+ko = C 아래
+
+[controls.c_left]
+en = C left
+zh-Hans = C 左
+es = C izquierda
+pt-BR = C esquerda
+fr = C gauche
+de = C links
+ja = C 左
+it = C sinistra
+vi = C trái
+ko = C 왼쪽
+
+[controls.pak_in]
+note = Under a Nintendo 64 game's C buttons: which Pak its controller holds, the row's name and its value, as the Controls tab's Pak row says them (the row is chosen there). %1$s is gamemenu.pak, %2$s the Pak, a product name never translated: "Rumble Pak" or "Controller Pak" (the N64's memory card). The width of the panel: about 30 characters with "Controller Pak".
+en = %s: %s
+zh-Hans = %s：%s
+es = %s: %s
+pt-BR = %s: %s
+fr = %s : %s
+de = %s: %s
+ja = %s：%s
+it = %s: %s
+vi = %s: %s
+ko = %s: %s
+
+[controls.two_screens]
+note = Nintendo DS: the page of its screens and stylus, in "Controls: Two screens". tight
+en = Two screens
+zh-Hans = 双屏
+es = 2 pantallas
+pt-BR = Duas telas
+fr = Écrans
+de = Bildschirme
+ja = 2 画面
+it = Due schermi
+vi = Hai màn hình
+ko = 두 화면
+
+[controls.other_screen]
+note = Nintendo DS: L2 shows the other screen.
+en = Other screen
+zh-Hans = 切换屏幕
+es = Otra pantalla
+pt-BR = Outra tela
+fr = Autre écran
+de = Anderer Bildschirm
+ja = 画面切り替え
+it = Altro schermo
+vi = Màn hình kia
+ko = 다른 화면
+
+[controls.stylus]
+note = Nintendo DS: R2 turns the stylus on and off.
+en = Stylus on/off
+zh-Hans = 触控笔开/关
+es = Mostrar/ocultar lápiz
+pt-BR = Caneta liga/desliga
+fr = Stylet oui/non
+de = Touchpen an/aus
+ja = タッチペン オン/オフ
+it = Attiva/disattiva stilo
+vi = Bật/tắt bút cảm ứng
+ko = 터치펜 켜기/끄기
+
+[controls.key.dpad]
+note = The button column: the d-pad, as words.
+en = D-pad
+zh-Hans = 方向键
+es = Cruceta
+pt-BR = Direcional
+fr = Croix
+de = Steuerkreuz
+ja = 十字キー
+it = Croce
+vi = D-pad
+ko = 방향 패드
+
+[controls.stylus_moves]
+note = Nintendo DS: the d-pad moves the stylus while it is on.
+en = Moves the stylus
+zh-Hans = 移动触控笔
+es = Mueve el lápiz
+pt-BR = Move a caneta
+fr = Déplace le stylet
+de = Bewegt Touchpen
+ja = タッチペンを動かす
+it = Muove lo stilo
+vi = Di chuyển bút cảm ứng
+ko = 터치펜 이동
+
+[controls.stylus_touch]
+note = Nintendo DS: A touches the screen while the stylus is on.
+en = Touches, stylus on
+zh-Hans = 触控笔开启时点按
+es = Toca, con el lápiz
+pt-BR = Toca, com a caneta
+fr = Touche, stylet actif
+de = Tippt, Touchpen an
+ja = タッチ（ペンオン時）
+it = Tocca, stilo attivo
+vi = Chạm, khi bật bút
+ko = 터치·터치펜 켜짐
+
+# A port from the Ports shelf (src/portdoc.h): its README's controls, the
+# keys its gptokeyb keymap types, PortMaster's own buttons, and its About.
+
+[controls.keys_heading]
+note = The heading of a port's page of keys: the keyboard key each button types for it (its PortMaster keymap). %s is the port's name (Stardew Valley). Title size, beside the page count "2 / 4": keep it short.
+en = Keys: %s
+zh-Hans = 键位：%s
+es = Teclas: %s
+pt-BR = Teclas: %s
+fr = Touches : %s
+de = Tasten: %s
+ja = キー：%s
+it = Tasti: %s
+vi = Phím: %s
+ko = 키: %s
+
+[controls.about_heading]
+note = The heading of a port's last page: what to copy where before it runs, and what it is, as its PortMaster entry says. %s is the port's name. Title size: keep it short.
+en = About: %s
+zh-Hans = 关于：%s
+es = Sobre: %s
+pt-BR = Sobre: %s
+fr = À propos : %s
+de = Über: %s
+ja = 概要：%s
+it = Info: %s
+vi = Giới thiệu: %s
+ko = 정보: %s
+
+[controls.quit_game]
+note = What SELECT+START does in a port that types keys with gptokeyb: PortMaster's own way to end the game, after which the shelf comes back. tight
+en = Quit the game
+zh-Hans = 退出游戏
+es = Salir del juego
+pt-BR = Sair do jogo
+fr = Quitter le jeu
+de = Spiel beenden
+ja = ゲームを終了
+it = Esci dal gioco
+vi = Thoát trò chơi
+ko = 게임 종료
+
+[controls.key_arrows]
+note = A port's keys: the d-pad types the keyboard's four arrow keys.
+en = Arrow keys
+zh-Hans = 键盘方向键
+es = Flechas
+pt-BR = Setas
+fr = Flèches
+de = Pfeiltasten
+ja = 矢印キー
+it = Frecce
+vi = Phím mũi tên
+ko = 방향키
+
+[controls.middle_click]
+note = A port's keys: the button is the mouse's middle button.
+en = Middle-click
+zh-Hans = 中键点击
+es = Clic central
+pt-BR = Clique do meio
+fr = Clic milieu
+de = Mittelklick
+ja = 中クリック
+it = Clic centrale
+vi = Nhấp chuột giữa
+ko = 가운데 클릭
+
+[controls.arrow.up]
+note = A port's keys: the button types the keyboard's up arrow key.
+en = Up arrow
+zh-Hans = 上方向键
+es = Flecha arriba
+pt-BR = Seta acima
+fr = Flèche haut
+de = Pfeil hoch
+ja = 上矢印キー
+it = Freccia su
+vi = Mũi tên lên
+ko = 위 화살표
+
+[controls.arrow.down]
+note = A port's keys: the keyboard's down arrow key.
+en = Down arrow
+zh-Hans = 下方向键
+es = Flecha abajo
+pt-BR = Seta abaixo
+fr = Flèche bas
+de = Pfeil runter
+ja = 下矢印キー
+it = Freccia giù
+vi = Mũi tên xuống
+ko = 아래 화살표
+
+[controls.arrow.left]
+note = A port's keys: the keyboard's left arrow key.
+en = Left arrow
+zh-Hans = 左方向键
+es = Flecha izq.
+pt-BR = Seta esquerda
+fr = Flèche gauche
+de = Pfeil links
+ja = 左矢印キー
+it = Freccia sx
+vi = Mũi tên trái
+ko = 왼쪽 화살표
+
+[controls.arrow.right]
+note = A port's keys: the keyboard's right arrow key.
+en = Right arrow
+zh-Hans = 右方向键
+es = Flecha der.
+pt-BR = Seta direita
+fr = Flèche droite
+de = Pfeil rechts
+ja = 右矢印キー
+it = Freccia dx
+vi = Mũi tên phải
+ko = 오른쪽 화살표
+
+[controls.key.up]
+note = The button column, in a port's controls: the d-pad's up alone, as Up/Down is the pair.
+en = Up
+zh-Hans = 上
+es = Arriba
+pt-BR = Cima
+fr = Haut
+de = Oben
+ja = 上
+it = Su
+vi = Lên
+ko = 위
+
+[controls.key.down]
+note = The button column: the d-pad's down alone.
+en = Down
+zh-Hans = 下
+es = Abajo
+pt-BR = Baixo
+fr = Bas
+de = Unten
+ja = 下
+it = Giù
+vi = Xuống
+ko = 아래
+
+[controls.key.left]
+note = The button column: the d-pad's left alone.
+en = Left
+zh-Hans = 左
+es = Izquierda
+pt-BR = Esquerda
+fr = Gauche
+de = Links
+ja = 左
+it = Sinistra
+vi = Trái
+ko = 왼쪽
+
+[controls.key.right]
+note = The button column: the d-pad's right alone.
+en = Right
+zh-Hans = 右
+es = Derecha
+pt-BR = Direita
+fr = Droite
+de = Rechts
+ja = 右
+it = Destra
+vi = Phải
+ko = 오른쪽
+
+[controls.pm_page]
+note = PortMaster's own app: what L1/R1 do in its lists, a screenful up or down. tight
+en = Page up/down
+zh-Hans = 上/下一页
+es = Página arriba/abajo
+pt-BR = Página acima/abaixo
+fr = Page préc./suiv.
+de = Seite hoch/runter
+ja = ページ送り
+it = Pagina su/giù
+vi = Lên/xuống trang
+ko = 이전/다음 페이지
+
+[controls.pm_choose]
+note = PortMaster's own app: what A does, open the menu item or the port under the cursor.
+en = Choose
+zh-Hans = 选择
+es = Elegir
+pt-BR = Escolher
+fr = Choisir
+de = Auswählen
+ja = 決定
+it = Scegli
+vi = Chọn
+ko = 선택
+
+[controls.pm_filters]
+note = PortMaster's own app: what X does in its list of every port, open its filters (genre, ready to run...).
+en = Filters
+zh-Hans = 筛选
+es = Filtros
+pt-BR = Filtros
+fr = Filtres
+de = Filter
+ja = 絞り込み
+it = Filtri
+vi = Bộ lọc
+ko = 필터
+
+[controls.pm_uninstall]
+note = PortMaster's own app: what Y does on a port that is installed.
+en = Uninstall
+zh-Hans = 卸载
+es = Desinstalar
+pt-BR = Desinstalar
+fr = Désinstaller
+de = Deinstallieren
+ja = 削除
+it = Disinstalla
+vi = Gỡ cài đặt
+ko = 제거
+
+[controls.stick]
+note = Nintendo 64: what the d-pad is in its games, the N64 controller's analog stick (Nintendo calls it the Control Stick). The value column beside "D-pad".
+en = Control Stick
+zh-Hans = 摇杆
+es = Palanca
+pt-BR = Analógico
+fr = Stick
+de = Analogstick
+ja = 3D スティック
+it = Levetta
+vi = Cần điều khiển
+ko = 조종 스틱
+
+[controls.analog_stick]
+note = The Dreamcast and the PlayStation: what the d-pad is in a game whose D-pad as Stick is on, the controller's analog stick (popup.stick's words). The value column beside "D-pad".
+en = Analog stick
+zh-Hans = 摇杆
+es = Palanca analógica
+pt-BR = Analógico
+fr = Stick analogique
+de = Analogstick
+ja = アナログスティック
+it = Levetta analogica
+vi = Cần analog
+ko = 아날로그 스틱
+
+[controls.select_dpad]
+note = The button column: SELECT held, then the d-pad. SELECT is printed on the handheld and never translated; the d-pad is the word of controls.key.dpad.
+en = SELECT+D-pad
+zh-Hans = SELECT+方向键
+es = SELECT+Cruceta
+pt-BR = SELECT+Direcional
+fr = SELECT+Croix
+de = SELECT+Kreuz
+ja = SELECT+十字キー
+it = SELECT+Croce
+vi = SELECT+D-pad
+ko = SELECT+방향 패드
+
+[controls.n64_dpad]
+note = Nintendo 64: what SELECT+D-pad is, the N64 controller's own D-pad (the d-pad alone is its stick). The value column.
+en = N64 D-pad
+zh-Hans = N64 十字键
+es = Cruceta del N64
+pt-BR = Direcional N64
+fr = Croix de la N64
+de = N64-Steuerkreuz
+ja = N64 の十字キー
+it = Croce del N64
+vi = D-pad N64
+ko = N64 방향 패드
+
+[controls.left_button]
+note = ColecoVision: the button on the controller's left side (its yellow one). The value column.
+en = Left button
+zh-Hans = 左侧按钮
+es = Botón izquierdo
+pt-BR = Botão esquerdo
+fr = Bouton gauche
+de = Linke Taste
+ja = 左ボタン
+it = Tasto sinistro
+vi = Nút trái
+ko = 왼쪽 버튼
+
+[controls.right_button]
+note = ColecoVision: the button on the controller's right side (its red one). The value column.
+en = Right button
+zh-Hans = 右侧按钮
+es = Botón derecho
+pt-BR = Botão direito
+fr = Bouton droit
+de = Rechte Taste
+ja = 右ボタン
+it = Tasto destro
+vi = Nút phải
+ko = 오른쪽 버튼
+
+[controls.move_turn]
+note = Doom: what the d-pad does, walk forward and back (up, down) and turn (left, right). The value column.
+en = Move and turn
+zh-Hans = 移动和转向
+es = Mover y girar
+pt-BR = Andar e virar
+fr = Avancer, tourner
+de = Gehen, drehen
+ja = 移動・向きを変える
+it = Muovi e gira
+vi = Đi và xoay
+ko = 이동·회전
+
+[controls.use]
+note = Doom: the button that opens doors and presses switches. The value column.
+en = Use
+zh-Hans = 使用
+es = Usar
+pt-BR = Usar
+fr = Utiliser
+de = Benutzen
+ja = 使う
+it = Usa
+vi = Dùng
+ko = 사용
+
+[controls.strafe]
+note = Doom: held, the d-pad's left and right step sideways instead of turning. The value column.
+en = Strafe
+zh-Hans = 平移
+es = Paso lateral
+pt-BR = Passo lateral
+fr = Pas latéral
+de = Seitwärts
+ja = 横移動
+it = Passo laterale
+vi = Đi ngang
+ko = 옆으로 이동
+
+[controls.walk]
+note = Doom: held, the player walks. COBBui runs all the time (prboom.cfg's autorun, 1.0.6), and this button walks while held. The value column.
+en = Walk
+zh-Hans = 行走
+es = Caminar
+pt-BR = Andar
+fr = Marcher
+de = Gehen
+ja = 歩く
+it = Cammina
+vi = Đi bộ
+ko = 걷기
+
+[controls.strafe_left]
+note = Doom: a step sideways to the left. The value column.
+en = Strafe left
+zh-Hans = 向左平移
+es = Paso a la izquierda
+pt-BR = Passo à esquerda
+fr = Pas à gauche
+de = Seitwärts links
+ja = 左へ横移動
+it = Passo a sinistra
+vi = Bước ngang trái
+ko = 왼쪽으로 이동
+
+[controls.strafe_right]
+note = Doom: a step sideways to the right. The value column.
+en = Strafe right
+zh-Hans = 向右平移
+es = Paso a la derecha
+pt-BR = Passo à direita
+fr = Pas à droite
+de = Seitwärts rechts
+ja = 右へ横移動
+it = Passo a destra
+vi = Bước ngang phải
+ko = 오른쪽으로 이동
+
+[controls.prev_weapon]
+note = Doom: switches to the weapon before the one in hand. The value column.
+en = Previous weapon
+zh-Hans = 上一件武器
+es = Arma anterior
+pt-BR = Arma anterior
+fr = Arme précédente
+de = Vorherige Waffe
+ja = 前の武器
+it = Arma precedente
+vi = Vũ khí trước
+ko = 이전 무기
+
+[controls.next_weapon]
+note = Doom: switches to the weapon after the one in hand. The value column.
+en = Next weapon
+zh-Hans = 下一件武器
+es = Arma siguiente
+pt-BR = Próxima arma
+fr = Arme suivante
+de = Nächste Waffe
+ja = 次の武器
+it = Arma successiva
+vi = Vũ khí sau
+ko = 다음 무기
+
+[controls.map]
+note = Doom: shows and hides the map of the level (its automap). The value column.
+en = Map
+zh-Hans = 地图
+es = Mapa
+pt-BR = Mapa
+fr = Carte
+de = Karte
+ja = マップ
+it = Mappa
+vi = Bản đồ
+ko = 지도
+
+[controls.dpad_stick]
+note = PSP: R2 turns the d-pad into the PSP's analog stick and back (the PSP's games move with one or the other; the handheld has no stick). The value column beside R2.
+en = D-pad as stick
+zh-Hans = 方向键当摇杆
+es = Cruceta como palanca
+pt-BR = Direcional como analógico
+fr = Croix en stick
+de = Kreuz als Stick
+ja = 十字キーをスティックに
+it = Croce come levetta
+vi = D-pad thành cần
+ko = 방향 패드를 스틱으로
+
+# ---- the in-game menu's Controls tab (src/ctltab.c, src/ctltab_screen.c) ------
+# Its rows sit beside the handheld, in a column 580 units wide: a row's label
+# and its value share that, so keep each short.
+
+[controls.stick_toggle]
+note = A choice for a button on the Controls tab, on the four systems with D-pad as Stick (the N64, the Dreamcast, the PlayStation, the PSP): each press of the button turns the d-pad into the game's left stick, and the next press turns it back. The PSP's R2 has it from the start. A value beside the button (181 units of the 575, so 358 at most) and a row of the button's list of choices. The stick as controls.dpad_stick_title says it.
+en = Stick On/Off
+zh-Hans = 摇杆开/关
+es = Palanca sí/no
+pt-BR = Analógico sim/não
+fr = Stick oui/non
+de = Stick an/aus
+ja = スティック切替
+it = Levetta sì/no
+vi = Bật/tắt cần
+ko = 스틱 켜기/끄기
+
+[controls.stick_hold]
+note = A choice for a button on the Controls tab, beside controls.stick_toggle: while the button is held the d-pad is the game's left stick, and when it is let go it is the d-pad again (with D-pad as Stick on, the other way round). A value beside the button (358 units at most) and a row of the button's list of choices. es and pt-BR say it as controls.held_dpad does (Mantén: palanca, Segure: analógico), where the phrase did not fit.
+en = Stick While Held
+zh-Hans = 按住时摇杆
+es = Mantén: palanca
+pt-BR = Segure: analógico
+fr = Stick si maintenu
+de = Stick beim Halten
+ja = 押す間スティック
+it = Levetta se tenuto
+vi = Cần khi giữ
+ko = 누르는 동안 스틱
+
+[controls.pick_gives]
+note = The foot of a button's list of choices on the Controls tab, under a rule, for the choice under the cursor: the first %s the handheld's button as printed (Y), the second the choice (Cross, Turbo B, Nothing). One line, the panel's width (about 760 units).
+en = %s gives %s.
+zh-Hans = %s 对应 %s。
+es = %s da %s.
+pt-BR = %s vira %s.
+fr = %s donne %s.
+de = %s gibt %s.
+ja = %s で %s。
+it = %s dà %s.
+vi = %s cho %s.
+ko = %s → %s
+
+[controls.pick_swap]
+note = The foot's first line on a choice another button already gives (issue #305): A takes it with a swap, and the other button (the first %s, as printed) takes what this one gave (the second %s). "A:" is the button as printed. One line, about 760 units.
+en = A: %s takes %s.
+zh-Hans = A：%s 改为 %s。
+es = A: %s pasa a %s.
+pt-BR = A: %s passa a %s.
+fr = A : %s prend %s.
+de = A: %s übernimmt %s.
+ja = A：%s は %s に。
+it = A: %s prende %s.
+vi = A: %s nhận %s.
+ko = A: %s → %s로 변경
+
+[controls.pick_both]
+note = The foot's second line on such a choice: Y gives it to both buttons. The first %s this button (Y), the second the other one or ones (B, or B/X, a pair written as the Controls pages write one), the third the choice (Cross). "Y:" is the button as printed. One line, about 760 units.
+en = Y: %s and %s give %s.
+zh-Hans = Y：%s 和 %s 都对应 %s。
+es = Y: %s y %s dan %s.
+pt-BR = Y: %s e %s viram %s.
+fr = Y : %s et %s donnent %s.
+de = Y: %s und %s geben %s.
+ja = Y：%s と %s で %s。
+it = Y: %s e %s danno %s.
+vi = Y: %s và %s cùng cho %s.
+ko = Y: %s·%s → %s
+
+[controls.key_swap]
+note = The keys at the foot of a button's list, on a choice another button gives: A's word, the choice taken with a swap. One short word beside A's glyph.
+en = Swap
+zh-Hans = 交换
+es = Cambiar
+pt-BR = Trocar
+fr = Échanger
+de = Tauschen
+ja = 入れ替え
+it = Scambia
+vi = Đổi
+ko = 교환
+
+[controls.key_both]
+note = Beside controls.key_swap: Y's word, the choice given to both buttons. One short word beside Y's glyph.
+en = Both
+zh-Hans = 两个都要
+es = Ambos
+pt-BR = Ambos
+fr = Les deux
+de = Beide
+ja = 両方
+it = Entrambi
+vi = Cả hai
+ko = 둘 다
+
+[controls.key_take]
+note = The keys at the foot of a button's list, on any other choice: A's word, the choice taken. One short word beside A's glyph.
+en = Take
+zh-Hans = 选择
+es = Elegir
+pt-BR = Escolher
+fr = Choisir
+de = Wählen
+ja = 選ぶ
+it = Scegli
+vi = Nhận
+ko = 지정
+
+[controls.dpad_stick_title]
+note = The Controls tab's row: the d-pad turned into the game's left stick, On or Off (menu.on_title, menu.off_title), for this game (the N64, the Dreamcast, the PlayStation, the PSP); the handheld beside it lights the d-pad. controls.dpad_stick as a row's name, in Title Case where English writes one. A row's label in the 580-unit column: with its value and the 36-unit gap it has 575, so beside a long Off the phrase does not fit (es "Cruceta como palanca" 537 units beside "Desactivado" 298; pt-BR, fr and it the same) and the row says the stick as popup.stick's short form does (es Palanca, pt-BR Analógico, it Levetta; ja 十字 for 十字キー). fr has no short form there (popup.stick's Stick analogique is 401 units), so its row says Mode stick (256 beside Désactivé's 236). review: es, pt-BR and it name the stick alone; the whole phrase needs a shorter Off for this row, or the label on two lines.
+en = D-pad as Stick
+zh-Hans = 方向键当摇杆
+es = Palanca
+pt-BR = Analógico
+fr = Mode stick
+de = Kreuz als Stick
+ja = 十字でスティック
+it = Levetta
+vi = D-pad thành cần
+ko = 방향 패드를 스틱으로
+
+[controls.face_buttons]
+note = The Controls tab's row on a system whose face buttons carry letters (the Dreamcast, the Saturn, the Neo Geo Pocket): sets the handheld's four face buttons, A, B, X and Y, at once, By Letter or By Place; the handheld beside it lights the four. A row's label in the 580-unit column beside its value: where the language's words for face buttons do not fit beside By Place (es "Botones frontales" 416 units beside "Por posición" 291, of 539), the four as printed on the handheld, never translated, joined by the slash pairs are (L1/R1): A/B/X/Y.
+en = Face Buttons
+zh-Hans = 正面按键
+es = A/B/X/Y
+pt-BR = A/B/X/Y
+fr = A/B/X/Y
+de = A/B/X/Y
+ja = ABXY ボタン
+it = A/B/X/Y
+vi = Nút chính
+ko = 전면 버튼
+
+[controls.by_letter]
+note = Face Buttons' value: each button of the handheld gives the game's button with its letter (A gives A). The value column beside Face Buttons.
+en = By Letter
+zh-Hans = 按字母
+es = Por letra
+pt-BR = Por letra
+fr = Par lettre
+de = Buchstabe
+ja = 文字どおり
+it = Per lettera
+vi = Theo chữ
+ko = 문자 기준
+
+[controls.by_place]
+note = Face Buttons' value: each button of the handheld gives the game's button in its place on the original pad. The value column beside Face Buttons.
+en = By Place
+zh-Hans = 按位置
+es = Por posición
+pt-BR = Por posição
+fr = Par position
+de = Position
+ja = 位置どおり
+it = Per posizione
+vi = Theo vị trí
+ko = 위치 기준
+
+[controls.faces_mixed]
+note = Face Buttons' value when the four are neither By Letter nor By Place (one was changed on its own). The value column beside Face Buttons.
+en = Mixed
+zh-Hans = 混合
+es = Mixto
+pt-BR = Misto
+fr = Mixte
+de = Gemischt
+ja = 混在
+it = Misto
+vi = Hỗn hợp
+ko = 혼합
+
+[controls.default]
+note = In a button's list of choices, at the right of the choice it gives when nothing is changed (the system's, or COBBui's for every game), while another choice is on. Lowercase where the language writes a status so. The value column beside a choice, whose name can be long (an NES's "Turbo A", an Atari 2600's "Interruptor der. A"): the shortest natural word.
+en = Default
+zh-Hans = 默认
+es = Por defecto
+pt-BR = Padrão
+fr = Par défaut
+de = Standard
+ja = 既定
+it = Predefinito
+vi = Mặc định
+ko = 기본값
+
+[controls.no_button_now]
+note = A quiet row under a button of the Controls tab whose change left one of the game's buttons on no button of the handheld: %s is that game button as its core names it (×, Start, C, Interruptor der. A). Wrapped to the 580-unit column a line a row, as gamemenu.own_buttons is: keep it to two lines.
+en = %s has no button now
+zh-Hans = %s 现在没有按键
+es = %s ya no tiene botón
+pt-BR = %s ficou sem botão
+fr = %s n'a plus de bouton
+de = %s hat keine Taste mehr
+ja = %s のボタンがありません
+it = %s resta senza pulsante
+vi = %s hiện không có nút
+ko = %s에 지정된 버튼 없음
+
+[controls.select_c_buttons]
+note = The Controls tab's SELECT row on a Nintendo 64 game, which cannot change: SELECT is the N64's C buttons (held, with A, B, X, Y). The N64's own name for them, as the C buttons page says it, written whole. The value column beside SELECT, in the 580-unit column.
+en = C buttons
+zh-Hans = C 键
+es = Botones C
+pt-BR = Botões C
+fr = Boutons C
+de = C-Tasten
+ja = C ボタン
+it = Pulsanti C
+vi = Nút C
+ko = C 버튼
+
+[controls.held_dpad]
+note = The Controls tab's SELECT row on a Dreamcast game with D-pad as Stick on: SELECT is held for the Dreamcast's own d-pad. The value column beside SELECT (181 units of the 575), so 358 at most: the d-pad by its short word where controls.key.dpad's does not fit after the verb (es cruz for Cruceta, pt-BR D-pad for Direcional).
+en = Held: D-pad
+zh-Hans = 按住：方向键
+es = Mantén: cruz
+pt-BR = Segure: D-pad
+fr = Tenir : croix
+de = Halten: Kreuz
+ja = 長押し：十字
+it = Tieni: croce
+vi = Giữ: D-pad
+ko = 누른 동안 방향키
+
+[controls.pick_heading]
+note = The heading of a button's list of choices, opened with A on its row of the Controls tab: the button as printed (Y), then the system's name (PlayStation). Title size, over a 860-unit panel.
+en = %s: %s
+zh-Hans = %s：%s
+es = %s: %s
+pt-BR = %s: %s
+fr = %s : %s
+de = %s: %s
+ja = %s：%s
+it = %s: %s
+vi = %s: %s
+ko = %s: %s

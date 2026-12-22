@@ -1,0 +1,196 @@
+# RetroAchievements over a running game (the pop-ups src/notice.h draws and
+# Diatom shows), the game info screen's Achievements value, and the sign-in.
+
+[cheevos.to_earn]
+note = The pop-up as a game's achievement set arrives, first line; the game's name is under it. %d is how many achievements there are to earn.
+en = %d to earn
+zh-Hans = %d 个成就待解锁
+es = %d por conseguir
+pt-BR = %d para conquistar
+fr = %d à débloquer
+de = %d freizuschalten
+ja = 実績 %d 個
+it = %d da ottenere
+vi = %d thành tích cần đạt
+ko = 남은 과제 %d개
+
+[cheevos.all_earned]
+note = The same pop-up when the account already has every one of them. Lowercase, as English.
+en = all %d already earned
+zh-Hans = %d 个成就已全部解锁
+es = los %d ya conseguidos
+pt-BR = todas as %d já conquistadas
+fr = les %d déjà débloqués
+de = alle %d schon erhalten
+ja = %d 個すべて解除済み
+it = tutti i %d già ottenuti
+vi = đã đạt đủ cả %d
+ko = %d개 모두 달성
+
+[cheevos.unlocked_points]
+note = The pop-up as an achievement unlocks, first line; its name is under it. %d is what it was worth.
+en.one = Unlocked · %d point
+en.other = Unlocked · %d points
+zh-Hans = 已解锁 · %d 分
+es.one = Desbloqueado · %d punto
+es.other = Desbloqueado · %d puntos
+pt-BR.one = Desbloqueada · %d ponto
+pt-BR.other = Desbloqueada · %d pontos
+fr.one = Débloqué · %d point
+fr.other = Débloqué · %d points
+de.one = Freigeschaltet · %d Punkt
+de.other = Freigeschaltet · %d Punkte
+ja = 実績解除 · %d ポイント
+it.one = Sbloccato · %d punto
+it.other = Sbloccato · %d punti
+vi = Đã mở khóa · %d điểm
+ko = 달성 · %d점
+
+[cheevos.unlocked]
+note = The same pop-up's first line for an achievement worth no points, and its second line when the achievement has no name.
+en = Unlocked
+zh-Hans = 已解锁
+es = Desbloqueado
+pt-BR = Desbloqueada
+fr = Débloqué
+de = Freigeschaltet
+ja = 実績解除
+it = Sbloccato
+vi = Đã mở khóa
+ko = 달성
+
+[cheevos.mastered]
+note = The pop-up after the last achievement of a game: every one earned. %d is the set's points. RetroAchievements calls this "mastered". review: pt-BR "Dominado" for RetroAchievements' "Mastered"; the RA community may say "Masterizado".
+en = Mastered · %d points
+zh-Hans = 已精通 · %d 分
+es = Dominado · %d puntos
+pt-BR = Dominado · %d pontos
+fr = Maîtrisé · %d points
+de = Gemeistert · %d Punkte
+ja = マスター · %d ポイント
+it = Padroneggiato · %d punti
+vi = Đã chinh phục · %d điểm
+ko = 모두 달성 · %d점
+
+[cheevos.progress]
+note = A progress pop-up's first line when the achievement has no name; a count like "74 / 100" is under it.
+en = Progress
+zh-Hans = 进度
+es = Progreso
+pt-BR = Progresso
+fr = Progression
+de = Fortschritt
+ja = 進捗
+it = Progresso
+vi = Tiến độ
+ko = 진행률
+
+[cheevos.none]
+note = The game info screen: the Achievements row's value when the game has no achievements. A value, begun with a capital.
+en = None
+zh-Hans = 无
+es = Ninguno
+pt-BR = Nenhuma
+fr = Aucun
+de = Keine
+ja = なし
+it = Nessuno
+vi = Không có
+ko = 없음
+
+[cheevos.ra_user]
+note = The keyboard's title when signing in to RetroAchievements: type the user name.
+en = RetroAchievements User
+zh-Hans = RetroAchievements 用户名
+es = Usuario de RetroAchievements
+pt-BR = Usuário do RetroAchievements
+fr = Utilisateur RetroAchievements
+de = RetroAchievements-Benutzer
+ja = RetroAchievements ユーザー名
+it = Utente RetroAchievements
+vi = Người dùng RetroAchievements
+ko = RetroAchievements 사용자
+
+[cheevos.unchecked]
+note = The game info screen and the in-game menu: the Achievements row's value for a game never played with a network, so nobody has asked RetroAchievements about it yet. A value, begun with a capital; it stands for the achievements (plural).
+en = Not checked yet
+zh-Hans = 尚未查询
+es = Sin consultar
+pt-BR = Não verificadas
+fr = Pas encore vérifiés
+de = Noch nicht geprüft
+ja = 未確認
+it = Non ancora verificati
+vi = Chưa kiểm tra
+ko = 아직 확인 안 됨
+
+[cheevos.unchecked_said]
+note = The message when A is pressed on that row: how the game gets its achievements - its first play with Wi-Fi, or MENU > Downloads' Download (radl.key_download) for every game at once - and that they then work offline. One sentence or two, balanced onto up to four lines.
+en = This game's achievements come the first time you play it with Wi-Fi, or with Download in MENU > Downloads. Then they work offline too.
+zh-Hans = 第一次连接 Wi-Fi 玩这个游戏时会获取它的成就，也可以在 MENU > 下载 中下载。之后离线也能使用。
+es = Los logros de este juego llegan la primera vez que lo juegas con Wi-Fi, o con Descargar en MENU > Descargas. Luego funcionan sin conexión.
+pt-BR = As conquistas deste jogo chegam na primeira vez que você joga com Wi-Fi, ou com Baixar em MENU > Downloads. Depois funcionam offline também.
+fr = Les succès de ce jeu arrivent la première fois que vous y jouez avec le Wi-Fi, ou avec Télécharger dans MENU > Téléchargements. Ils marchent ensuite hors ligne.
+de = Die Erfolge dieses Spiels kommen beim ersten Spielen mit WLAN oder mit Laden unter MENU > Downloads. Danach gehen sie auch offline.
+ja = このゲームの実績は、Wi-Fi に接続して初めて遊んだとき、または MENU > ダウンロード で取得されます。その後はオフラインでも使えます。
+it = Gli obiettivi di questo gioco arrivano la prima volta che ci giochi con il Wi-Fi, o con Scarica in MENU > Download. Poi funzionano anche offline.
+vi = Thành tích của trò chơi này sẽ có khi bạn chơi lần đầu với Wi-Fi, hoặc khi dùng Tải về trong MENU > Tải xuống. Sau đó chúng dùng được cả khi không có mạng.
+ko = Wi-Fi에 연결해 처음 실행하거나 MENU > 다운로드에서 받으면 도전 과제를 오프라인에서도 사용할 수 있습니다.
+
+[cheevos.not_system]
+note = The game info screen and the in-game menu: the Achievements row's value for a game of a system whose games COBBui cannot identify for RetroAchievements (the Sega CD, the Saturn: discs of systems with no reader here). It stays so whatever the network, and A on it does nothing. A value, begun with a capital; it stands for the achievements (plural).
+en = Not for this system
+zh-Hans = 此系统不支持
+es = No para este sistema
+pt-BR = Não neste sistema
+fr = Pas pour ce système
+de = Nicht für dieses System
+ja = このシステムは非対応
+it = Non per questo sistema
+vi = Hệ máy không hỗ trợ
+ko = 지원하지 않는 시스템
+
+[cheevos.not_file]
+note = The same row for a game in a kind of file COBBui cannot identify, on a system where another kind works (a PlayStation .ccd, which a .cue and .bin would not be). Begun with a capital, as the one above.
+en = Not for this file
+zh-Hans = 此文件不支持
+es = No para este archivo
+pt-BR = Não neste arquivo
+fr = Pas pour ce fichier
+de = Nicht für diese Datei
+ja = このファイルは非対応
+it = Non per questo file
+vi = Không hỗ trợ tệp này
+ko = 지원하지 않는 파일
+
+[cheevos.sent]
+note = Cobb's bubble on the shelf, first line: achievements earned offline were sent to RetroAchievements once a network was back. %d is how many.
+en.one = %d achievement sent
+en.other = %d achievements sent
+zh-Hans = 已发送 %d 个成就
+es.one = %d logro enviado
+es.other = %d logros enviados
+pt-BR.one = %d conquista enviada
+pt-BR.other = %d conquistas enviadas
+fr.one = %d succès envoyé
+fr.other = %d succès envoyés
+de.one = %d Erfolg gesendet
+de.other = %d Erfolge gesendet
+ja = 実績 %d 個を送信しました
+it.one = %d obiettivo inviato
+it.other = %d obiettivi inviati
+vi = Đã gửi %d thành tích
+ko = 도전 과제 %d개 전송됨
+
+[cheevos.sent_where]
+note = The same bubble, second line: they were earned offline and are on the RetroAchievements account now
+en = Earned offline, now on RetroAchievements
+zh-Hans = 离线解锁的成就已同步到 RetroAchievements
+es = Conseguidos sin conexión, ya en RetroAchievements
+pt-BR = Feitas offline, agora na RetroAchievements
+fr = Obtenus hors ligne, maintenant sur RetroAchievements
+de = Offline erhalten, jetzt bei RetroAchievements
+ja = オフラインの実績を RetroAchievements に送りました
+it = Ottenuti offline, ora su RetroAchievements
+vi = Đạt khi không có mạng, giờ đã lên RetroAchievements
+ko = 오프라인 달성 기록을 RetroAchievements에 전송함

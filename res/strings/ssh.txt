@@ -1,0 +1,98 @@
+# USB File Transfer's SSH row (src/sshlink.c): its value, a status begun
+# with a capital as every row's value is (DESIGN.md 4, GLOSSARY.md).
+
+[ssh.waiting]
+note = SSH is on and nobody has signed in yet
+en = Waiting
+zh-Hans = 等待中
+es = Esperando
+pt-BR = Aguardando
+fr = En attente
+de = Wartet
+ja = 待機中
+it = In attesa
+vi = Đang chờ
+ko = 대기 중
+
+[ssh.signed_in]
+note = How many are signed in over SSH right now
+en.one = %d signed in
+en.other = %d signed in
+zh-Hans = %d 人已登录
+es.one = %d conectado
+es.other = %d conectados
+pt-BR.one = %d conectado
+pt-BR.other = %d conectados
+fr.one = %d connecté
+fr.other = %d connectés
+de.one = %d angemeldet
+de.other = %d angemeldet
+ja = %d 人がサインイン中
+it.one = %d connesso
+it.other = %d connessi
+vi = %d đã đăng nhập
+ko = %d명 로그인
+
+[ssh.dev_image]
+note = A development image runs its own SSH, so this one does not start
+en = Dev image
+zh-Hans = 开发版镜像
+es = Imagen de desarrollo
+pt-BR = Imagem de desenvolvimento
+fr = Image de développement
+de = Entwickler-Image
+ja = 開発用イメージ
+it = Immagine di sviluppo
+vi = Bản phát triển
+ko = 개발용 이미지
+
+[ssh.locked]
+note = Five wrong PINs: SSH stops until the screen opens again
+en = Locked
+zh-Hans = 已锁定
+es = Bloqueado
+pt-BR = Bloqueado
+fr = Verrouillé
+de = Gesperrt
+ja = ロック中
+it = Bloccato
+vi = Đã khóa
+ko = 잠김
+
+[ssh.not_with_wifi]
+note = review: pt-BR "indisponível com Wi-Fi". SSH over the cable does not run while Wi-Fi is up
+en = Not with Wi-Fi
+zh-Hans = Wi-Fi 开启时不可用
+es = No disponible con Wi-Fi
+pt-BR = Indisponível com Wi-Fi
+fr = Indisponible avec le Wi-Fi
+de = Nicht mit WLAN
+ja = Wi-Fi 使用時は不可
+it = Non con Wi-Fi attivo
+vi = Không khi có Wi-Fi
+ko = Wi-Fi 연결 불가
+
+[ssh.needs_key]
+note = SSH over Wi-Fi takes keys only, and the card has none yet, so it does not start
+en = Needs a key
+zh-Hans = 需要密钥
+es = Falta una clave
+pt-BR = Falta uma chave
+fr = Clé requise
+de = Schlüssel fehlt
+ja = 鍵が必要
+it = Serve una chiave
+vi = Cần khóa
+ko = 키 필요
+
+[ssh.off]
+en = Off
+zh-Hans = 关闭
+es = Desactivado
+pt-BR = Desativado
+fr = Désactivé
+de = Aus
+ja = オフ
+it = Disattivo
+vi = Tắt
+ko = 꺼짐

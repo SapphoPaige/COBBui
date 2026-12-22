@@ -1,0 +1,129 @@
+# make check on every pull request and on main: the whole offline suite
+# (Makefile CHECKS, Diatom's included) on Linux, in four parts, and on macOS
+# the two checks that need a Mac itself. A failure keeps
+# build-native/check-logs as an artifact: one log a check, the failing one
+# printed in the job's output as well.
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # The suite in four parts at once, one Ubuntu runner each (make check with
+  # CHECK_SHARD=I/4, tools/check-run.py --shard), check-i18n-shots shooting a
+  # quarter of its languages and handhelds in each. Every part runs to its
+  # end whatever another does, so one push says every failure. It ran on
+  # macOS until 2026-12-03, four macos-15 runners that often waited longer
+  # in the queue than the suite takes (on main, 40 minutes queued, then
+  # cancelled); every check passes on Ubuntu now. The make line takes its
+  # part from CHECK_SHARD in the environment, so tools/merge-train.py, which
+  # runs this job's make line in Docker, runs the whole suite at once.
+  check-linux:
+    name: check ${{ matrix.shard }}/4
+    runs-on: ubuntu-24.04
+    # A part's make check took 21 to 25 minutes on its first runs
+    # (2026-12-03), its quarter of check-i18n-shots most of it, and apt-get
+    # from 23 s to almost 6 minutes (over ten on some runners, 2026-11-19)
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # BusyBox for check-wifi-watch: the watcher runs under its sh, the
+      # handheld's own shell; dtc for check-r36s-clones (each overlay's
+      # .dtbo is dtc's build of its .dts); Chrome for the portal and the
+      # play page is the runner's own (tools/readme-shots.py finds
+      # google-chrome)
+      - name: SDL2, SQLite, xz, ALSA, curl, OpenSSL, BusyBox, dtc and the GPU headers (check-diatom-ports) for the host launcher, Diatom and the checks
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq pkg-config libsdl2-dev libsdl2-image-dev libsdl2-ttf-dev \
+            libsqlite3-dev liblzma-dev zlib1g-dev libasound2-dev libcurl4-openssl-dev libssl-dev \
+            busybox device-tree-compiler libegl-dev libgles-dev libgbm-dev libdrm-dev
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - name: Pillow for the image checks
+        run: python -m pip install --require-hashes -r .github/ci-requirements.txt
+
+      - name: make check, part ${{ matrix.shard }} of 4
+        env:
+          CHECK_SHARD: ${{ matrix.shard }}/4
+        run: make check
+
+      - name: Keep the logs
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: check-logs-${{ matrix.shard }}
+          path: build-native/check-logs/
+
+  # What only a Mac can check, and nothing else: the simulator's Swift
+  # tests (SimCore draws with CoreGraphics) and tools/qemu-run.sh start's
+  # key (the script is a Mac's: hvf, hdiutil), which say they skipped on
+  # Linux; and check-libco, which runs aarch64 code and so needs this
+  # runner's Apple silicon (on the Ubuntu parts it says it skipped). A few
+  # minutes on one runner.
+  check-macos:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: make check-simulator check-qemu-image check-libco
+        run: make check-simulator check-qemu-image check-libco
+
+  # The suite's one line on a pull request, green only when every part and
+  # the Mac's checks passed (the name the single job had, so "check" still
+  # means the whole suite). Run whatever the parts did, a cancelled run too:
+  # a skipped job reads as passed to whatever looks at conclusions alone, so
+  # a part that failed, was cancelled or never ran makes this red, never
+  # absent.
+  check:
+    needs: [check-linux, check-macos]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: every part of make check passed
+        env:
+          PARTS: ${{ needs.check-linux.result }} ${{ needs.check-macos.result }}
+        run: |
+          echo "the parts: $PARTS"
+          test "$PARTS" = "success success"
+
+  # The device files the suite never compiles: the launcher's for the
+  # GKD Pixel 2 and the TrimUI Brick with their profiles, and Diatom's ports,
+  # syntax only against Ubuntu's headers (make check-device-compile), so a
+  # device nobody is holding still fails here when it stops building.
+  devices:
+    runs-on: ubuntu-24.04
+    # The compile itself takes under a minute; apt-get alone took over ten
+    # on some runners (2026-11-19), and the job was cancelled before it began
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Headers for SDL2, EGL, GLES, GBM, DRM, ALSA and SQLite
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libsdl2-dev libsdl2-image-dev libsdl2-ttf-dev \
+            libegl-dev libgles-dev libgbm-dev libdrm-dev libasound2-dev libsqlite3-dev
+
+      - name: make check-device-compile
+        run: make check-device-compile

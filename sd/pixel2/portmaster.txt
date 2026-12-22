@@ -1,0 +1,58 @@
+#!/bin/bash
+# SPDX-License-Identifier: MIT
+#
+# The GKD Pixel 2 as PortMaster's control.txt says it (res/portmaster/
+# control.txt, which sources this from ZyperOS/portmaster/device.txt, where
+# mk/payload.sh puts it).
+
+# The console's terminal, where port scripts print their messages
+CUR_TTY=/dev/tty0
+
+# The pad's name for PortMaster's helpers (get_controls' param_device)
+PM_PARAM_DEVICE="gkd-pixel2"
+
+# PortMaster's own name for it, from its device list
+# (harbourmaster/hardware.py): gkd-pixel2, 640 x 480 with no sticks
+PM_BOARD="gkd-pixel2"
+
+# SDL 2.32 passes over a display it can't become DRM master of, and
+# PortMaster's own window starts SDL while PortMaster's splash (a LOVE
+# program) still holds the display: "No available video device", and
+# PortMaster closed at once (found in QEMU, 2026-11-08). SDL takes master
+# itself when it makes its window, which PortMaster does once its splash has
+# gone. Nothing else holds the display while a port runs (plastron's splash
+# --still lets go of it after its one picture), so for a port it changes
+# nothing.
+export SDL_KMSDRM_REQUIRE_DRM_MASTER=0
+
+# PortMaster's Westonpack (weston_pkg_0.2, its westonwrap.sh), as the
+# Binding of Isaac port runs it (headless noop kiosk crusty_glx_gl4es),
+# 2026-12-03, each found in the port's log.txt and tried on a Pixel 2 in turn:
+#
+# - Away from ROCKNIX, westonwrap.sh starts its own seatd, which binds the
+#   seat to a virtual terminal; this kernel has none (CONFIG_VT is off, no
+#   /dev/tty0), so its client never went active, every /dev/input/event*
+#   was refused, and weston stopped ("failed to create compositor
+#   backend"). seatd and libseat both read SEATD_VTBOUND: a seat with no VT.
+export SEATD_VTBOUND=0
+# - Crusty's GLX wrapper calls gbm_bo_get_stride with no libgbm of its
+#   own: it takes GBM from the GL stack, which a Mali blob's libGLESv2 has
+#   and Mesa's has not ("undefined symbol: gbm_bo_get_stride"). Our Mesa's
+#   libgbm, into the game's process only: westonwrap.sh adds
+#   WRAPPED_PRELOAD_MALI to the command it runs, not to weston or seatd.
+export WRAPPED_PRELOAD_MALI=/usr/lib/libgbm.so.1
+# - Crusty then asked EGL for a context Mesa refused (EGL_BAD_MATCH); asked
+#   for GLES 2, all GL4ES needs, the game ran.
+export CRUSTY_GLES=2
+
+# What device_info.txt guesses, put right
+pm_device() {
+  DEVICE_NAME="GKD Pixel 2"
+  DEVICE_CPU="RK3326"
+  DEVICE_RAM=1
+  DISPLAY_WIDTH=640
+  DISPLAY_HEIGHT=480
+  ASPECT_X=4
+  ASPECT_Y=3
+  DISPLAY_ORIENTATION=0
+}

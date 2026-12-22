@@ -1,0 +1,39 @@
+# The R36S's kernel config: the GKD Pixel 2's (board/px2/linux.config, from
+# ROCKNIX's RK3326 config cut down to what the Pixel 2 uses) with what the
+# R36S needs and the Pixel 2 does not. scripts/build-r36s-kernel.sh merges it
+# in (the kernel's merge_config.sh) and says if a line here did not hold.
+# The same chip (RK3326, which Linux calls PX30), the same RK817 for power
+# and sound, the same Panfrost, the same ROCKNIX joypad driver (its
+# singleadc one, here with the sticks' analog mux) and generic-dsi panel
+# driver: all already in the Pixel 2's.
+
+# The panel its device tree names (rk3326-gameconsole-r3xs.dtsi):
+# "gameconsole,r36s-panel", an ST7703 whose mode and init sequence ROCKNIX's
+# panel patch adds (board/px2/patches/linux/2-rk3326-001-panel-updates.patch,
+# r36s_desc). The Pixel 2's config leaves the ST7703 driver out. The other
+# panels R36S units ship with go through generic-dsi and a device tree
+# overlay instead (docs/devices/r36s.md, "Panels").
+CONFIG_DRM_PANEL_SITRONIX_ST7703=y
+
+# No DRM client of its own: the Pixel 2's fbdev one (board/px2/linux.config),
+# whose first mode-set powers the panel from a work item at the DRM bind
+# (board/px2/patches/linux/6-px2-drm-rockchip-async-client-setup.patch), so
+# the panel's power-on (about 0.66 s on panel 4v22, mostly its init
+# sequence's fixed delays) runs beside the rest of the start. DRM's log
+# client, which this fragment took until 2026-12-03, never set a mode (no
+# console= names its console) and so showed nothing; the splash's own
+# mode-set powered the panel instead, after init: the panel lit at 1.43 to
+# 1.77 s on an R36S-V21, the Pixel 2's at 0.89 to 0.95 s.
+
+# The DC port's charger line (rk3326-gameconsole-r36s-zyperos.dts,
+# dc-charger): gpio0 PB3, the stock tree's dc_det_gpio, as mainline's
+# gpio-charger, whose online the launcher reads for the charging it shows.
+# The Pixel 2 charges through the RK817's own input and has no such line.
+CONFIG_CHARGER_GPIO=y
+
+# The clone boards' speaker amplifier (rk3326-gameconsole-eeclone.dts,
+# audio-amplifier, which a clone board's overlay turns on with its enable
+# line, the stock tree's spk-ctl-gpios): mainline's simple-audio-amplifier,
+# an aux device of the sound card that drives that line with the speaker's
+# path. The genuine R36S's tree has no such node, so nothing binds to it there.
+CONFIG_SND_SOC_SIMPLE_AMPLIFIER=y

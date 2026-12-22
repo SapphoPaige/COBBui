@@ -1,0 +1,21 @@
+# The handhelds a ZyperOS release carries, one device id a line, as
+# src/device/<id>_profile.c names it. tools/release-devices.sh reads it.
+#
+# tools/release.sh builds, names, signs and checks each one. The release workflow
+# checks each one's image is in the release's SHA256SUMS, and the Board counts
+# each one's downloads (portal/src/github.js, its list from portal's
+# tools/gen-header.mjs). ZyperOS Installer and zyperos.com
+# offer the devices the newest release has an image for.
+#
+# A device is added here with its first release, never before, and stays:
+# System Update and the installer read releases/latest, so a later release
+# without it would leave that device with nothing to find. Each device here
+# has its profile and its res/update/min-system-<id> (make
+# check-release-devices).
+pixel2
+brick
+r36s
+smartpro
+g350
+smartpros
+rg35xxsp

@@ -1,0 +1,159 @@
+# The home, the systems' screen (src/home.c): the layout's names, the words a
+# system's card may say, and the keys along the bottom. System names are not
+# here: each is written as it is.
+
+[home.spotlight]
+note = MENU > Home Screen's value: one system big, the rest in a row
+en = Spotlight
+zh-Hans = 聚焦
+es = Destacado
+pt-BR = Destaque
+fr = À la une
+de = Spotlight
+ja = スポットライト
+it = In evidenza
+vi = Tiêu điểm
+ko = 스포트라이트
+
+[home.gallery]
+note = MENU > Home Screen's value: the systems side by side
+en = Gallery
+zh-Hans = 画廊
+es = Galería
+pt-BR = Galeria
+fr = Galerie
+de = Galerie
+ja = ギャラリー
+it = Galleria
+vi = Trưng bày
+ko = 갤러리
+
+[home.grid]
+note = MENU > Home Screen's value: the systems in a grid, three rows of them
+en = Grid
+zh-Hans = 网格
+es = Cuadrícula
+pt-BR = Grade
+fr = Grille
+de = Raster
+ja = グリッド
+it = Griglia
+vi = Lưới
+ko = 격자
+
+[home.favorites]
+note = The Favorites shelf's name on the home
+en = Favorites
+zh-Hans = 收藏
+es = Favoritos
+pt-BR = Favoritos
+fr = Favoris
+de = Favoriten
+ja = お気に入り
+it = Preferiti
+vi = Yêu thích
+ko = 즐겨찾기
+
+[home.recents]
+note = The Recents shelf's name on the home: the 10 games played last (beside Favorites)
+en = Recents
+zh-Hans = 最近
+es = Recientes
+pt-BR = Recentes
+fr = Récents
+de = Zuletzt
+ja = 最近
+it = Recenti
+vi = Gần đây
+ko = 최근 게임
+
+[home.collections]
+note = The Collections group's name on the home: the player's own lists of games (after Favorites and Recents)
+en = Collections
+zh-Hans = 合集
+es = Colecciones
+pt-BR = Coleções
+fr = Collections
+de = Sammlungen
+ja = コレクション
+it = Raccolte
+vi = Bộ sưu tập
+ko = 모음
+
+[home.screenshots]
+note = The Screenshots group's name on the home: the Screenshot hotkey's pictures (after Collections). tight: a Grid tile's name under a 104-unit picture
+en = Screenshots
+zh-Hans = 截图
+es = Capturas
+pt-BR = Capturas
+fr = Captures
+de = Screenshots
+ja = スクショ
+it = Screenshot
+vi = Ảnh chụp
+ko = 스크린샷
+
+[home.system]
+note = A system's name on the home when it has none of its own
+en = System
+zh-Hans = 系统
+es = Sistema
+pt-BR = Sistema
+fr = Système
+de = System
+ja = システム
+it = Sistema
+vi = Hệ máy
+ko = 시스템
+
+[home.audio]
+note = The song at the top of the home when the file has no title
+en = Audio
+zh-Hans = 音频
+es = Audio
+pt-BR = Áudio
+fr = Audio
+de = Audio
+ja = オーディオ
+it = Audio
+vi = Âm thanh
+ko = 오디오
+
+[home.no_artwork]
+note = On a system's card with no picture
+en = No artwork
+zh-Hans = 无图片
+es = Sin imagen
+pt-BR = Sem imagem
+fr = Pas d'image
+de = Kein Bild
+ja = 画像なし
+it = Nessuna immagine
+vi = Chưa có hình
+ko = 이미지 없음
+
+[home.settings]
+note = The hint by MENU on the home: it opens MENU
+en = Settings
+zh-Hans = 设置
+es = Ajustes
+pt-BR = Configurações
+fr = Réglages
+de = Einstellungen
+ja = 設定
+it = Impostazioni
+vi = Cài đặt
+ko = 설정
+
+[home.open_games]
+note = The hint by A on the home: it opens the system's games
+en = Open games
+zh-Hans = 查看游戏
+es = Ver juegos
+pt-BR = Ver jogos
+fr = Voir les jeux
+de = Spiele öffnen
+ja = ゲームを見る
+it = Apri giochi
+vi = Mở trò chơi
+ko = 게임 열기

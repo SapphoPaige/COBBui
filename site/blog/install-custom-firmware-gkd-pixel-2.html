@@ -1,0 +1,82 @@
+title: Install ZyperOS on the GKD Pixel 2
+description: Download ZyperOS Installer for macOS, Windows or Linux. Prepare a microSD card, install ZyperOS, complete the first start and add your games.
+summary: Download the installer, prepare your card and start ZyperOS on the GKD Pixel 2.
+crumb: Install ZyperOS
+topic: guide
+published: 2026-11-07
+updated: 2026-12-16
+image: tour-home
+image_alt: The ZyperOS tutorial shows the Spotlight and Gallery home screens
+related: zyperos-guide, zyperos-add-games, zyperos-wifi-adapter
+weight: 10
+device: pixel2
+---
+<p>ZyperOS Installer downloads ZyperOS and writes it to your microSD card. It works on macOS, Windows and Linux. The GKD Pixel 2 starts from that card, so installation does not change the handheld's internal storage.</p>
+<p class="note">On another handheld? ZyperOS Installer offers the TrimUI Brick, Brick Pro, Smart Pro and Smart Pro S, the R36S, the Powkiddy RGB20S and the BatleXP G350 too: pick yours at its first step. The TrimUI handhelds need the installer, which adds the closed files they need. The R36S and the handhelds on its card have <a href="/blog/install-custom-firmware-r36s/">their own guide</a>.</p>
+
+<h2 id="installing-zyperos">Download the installer</h2>
+<p>Open the <a href="/download/">ZyperOS download page</a> and choose your computer. The page has installers for macOS, Windows and Linux.</p>
+
+<h2>Before you start</h2>
+<ul>
+  <li>Use a microSD card with enough space for your games.</li>
+  <li>Connect a card reader to your computer.</li>
+  <li>Back up any files you want to keep from the card.</li>
+  <li>Keep the original card if you want an easy return to the stock system.</li>
+</ul>
+<p class="note"><strong>Erase and install erases the selected card.</strong> Check its name and capacity before you confirm.</p>
+
+<h2>Open the installer</h2>
+<ul>
+  <li><strong>macOS:</strong> Extract the ZIP file and open ZyperOS Installer. If macOS blocks it, open <strong>System Settings &gt; Privacy &amp; Security</strong>. Select <strong>Open Anyway</strong>.</li>
+  <li><strong>Windows:</strong> Open the downloaded EXE. If Windows shows its protection message, select <strong>More info</strong>, then <strong>Run anyway</strong>. Allow administrator access when asked.</li>
+  <li><strong>Linux:</strong> Install the DEB or RPM package. Open ZyperOS Installer from your apps.</li>
+</ul>
+<p>Writing a card needs permission. macOS and Linux ask for your password. macOS can also ask for access to removable volumes.</p>
+
+<h2>Write ZyperOS to the card</h2>
+<ol>
+  <li>Put the microSD card in the reader.</li>
+  <li>Select <strong>GKD Pixel 2</strong> in ZyperOS Installer, then <strong>Next</strong>.</li>
+  <li>Select your microSD card.</li>
+  <li>Choose <strong>Erase and install</strong>.</li>
+  <li>Keep <strong>Latest release</strong> on the <strong>ZyperOS</strong> step.</li>
+  <li>Check the card's name and size on the <strong>Review</strong> step.</li>
+  <li>Tick the box to erase that card, then select <strong>Erase and install</strong>.</li>
+  <li>Wait until the installer reports completion.</li>
+</ol>
+<p>The installer checks the download against the release's checksums. It reads back the written data to check the card. It ejects the card when the work finishes.</p>
+
+<h2>Start the handheld</h2>
+<ol>
+  <li>Put the card in the Pixel 2.</li>
+  <li>Turn the handheld on.</li>
+  <li>Wait for the first setup to finish.</li>
+  <li>Follow the tutorial on the handheld.</li>
+</ol>
+<p>The first setup takes about a minute. ZyperOS prepares the remaining card space for games, music, saves and settings. Your computer sees this space as the <strong>ZYPEROS</strong> drive.</p>
+<figure class="shot small"><img src="/img/tour-home.png" alt="The ZyperOS tutorial shows the Spotlight and Gallery home screen choices"><figcaption>The first-start tutorial introduces the controls and personal settings.</figcaption></figure>
+<p>Copy games into their system folders in <code>Roms/</code>. The <a href="/blog/zyperos-add-games/">adding games guide</a> covers card readers, USB and Wi-Fi transfers. The <a href="/blog/zyperos-guide/">ZyperOS guide</a> explains everyday use.</p>
+
+<h2>Update an existing ZyperOS card</h2>
+<p>Back up important files before an update. In ZyperOS Installer, select your existing card and choose <strong>Update card</strong>. This changes the system and keeps your games, music, saves and settings.</p>
+<p>You can also use <strong>System Update</strong> on the handheld. The <a href="/blog/zyperos-wifi-adapter/">connection guide</a> explains its network options.</p>
+
+<h2>Use the card image instead</h2>
+<p>The installer is optional. Open <a href="/download/#card-image">Card image and checksums</a> on the download page for the Pixel 2 image and <code>SHA256SUMS</code>.</p>
+<ol>
+  <li>Check the image against its entry in <code>SHA256SUMS</code>.</li>
+  <li>Open your disk-image writer.</li>
+  <li>Select the Pixel 2 image.</li>
+  <li>Extract the <code>.img.xz</code> first if your writer needs an uncompressed <code>.img</code>.</li>
+  <li>Select the card and write the image.</li>
+  <li>Eject the card after the writer finishes.</li>
+</ol>
+<p>This method erases the card. Continue with <strong>Start the handheld</strong> above after writing it.</p>
+
+<h2>If setup stops</h2>
+<p>Wait a minute if the first start stops. The card records setup details in <code>zyperos-setup.txt</code> on its <strong>PX2BOOT</strong> drive. Keep that file when you request help.</p>
+<p>Windows can offer to format the card's system partitions. Choose <strong>Cancel</strong>. Those partitions contain ZyperOS and do not need formatting.</p>
+<p>To return to the stock system, turn the handheld off and insert your original card.</p>
+
+<p class="meta">My installer started with Eric Reinsmidt's TortOS Installer. <a href="/blog/thanks-eric/#the-installer">Thanks, Eric.</a></p>

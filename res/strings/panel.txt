@@ -1,0 +1,185 @@
+# The menus and the panel (src/main.c): words more than one screen says, the
+# values of MENU's rows the launcher fills in, and headings of MENU's pages.
+
+[panel.order_az]
+note = MENU > System Order's value: systems sorted by name. A named choice.
+en = A to Z
+zh-Hans = A 到 Z
+es = A a Z
+pt-BR = A a Z
+fr = A à Z
+de = A bis Z
+ja = A〜Z
+it = Dalla A alla Z
+vi = A đến Z
+ko = 이름순
+
+[panel.order_release]
+note = MENU > System Order's value: systems sorted by the year they came out. A named choice.
+en = Release Date
+zh-Hans = 发行日期
+es = Lanzamiento
+pt-BR = Lançamento
+fr = Date de sortie
+de = Jahr
+ja = 発売日
+it = Data di uscita
+vi = Ngày phát hành
+ko = 출시일순
+
+[panel.battery_bars]
+note = MENU > Battery Icon's value: the corner's battery as its mark alone. A named choice. review: zh-Hans 电量格 (the battery's bars).
+en = Bars
+zh-Hans = 电量格
+es = Barras
+pt-BR = Barras
+fr = Barres
+de = Balken
+ja = 目盛り
+it = Barre
+vi = Vạch
+ko = 막대
+
+[panel.battery_percentage]
+note = MENU > Battery Icon's value: the battery's charge written inside the battery mark ("82"). A named choice.
+en = Percentage
+zh-Hans = 百分比
+es = Porcentaje
+pt-BR = Porcentagem
+fr = Pourcentage
+de = Prozent
+ja = パーセント
+it = Percentuale
+vi = Phần trăm
+ko = 백분율
+
+[panel.battery_time]
+note = MENU > Battery Icon's value: the time left written beside the mark ("2h 15m"), the time to full on the cable. A named choice.
+en = Time Left
+zh-Hans = 剩余时间
+es = Tiempo restante
+pt-BR = Tempo restante
+fr = Temps restant
+de = Restzeit
+ja = 残り時間
+it = Tempo
+vi = Thời gian còn lại
+ko = 남은 시간
+
+[panel.battery_both]
+note = MENU > Battery Icon's value: the battery's charge inside the battery mark ("82") and the time left beside it ("2h 15m"), both at once. A named choice: both of the two values before it. review: zh-Hans 两者 (the two of them).
+en = Both
+zh-Hans = 两者
+es = Ambos
+pt-BR = Ambos
+fr = Les deux
+de = Beides
+ja = 両方
+it = Entrambi
+vi = Cả hai
+ko = 둘 다
+
+[panel.side_lights]
+note = The heading of MENU > LED Lights, the handheld's LEDs.
+en = LED Lights
+zh-Hans = LED 灯
+es = Luces LED
+pt-BR = Luzes LED
+fr = Lumières LED
+de = LED-Lichter
+ja = LEDライト
+it = Luci LED
+vi = Đèn LED
+ko = LED 조명
+
+[panel.controls]
+note = The heading of MENU > Controls; %s is the page's name ("On the shelf", "In a game").
+en = Controls: %s
+zh-Hans = 按键说明：%s
+es = Controles: %s
+pt-BR = Controles: %s
+fr = Commandes\u00a0: %s
+de = Steuerung: %s
+ja = 操作方法：%s
+it = Comandi: %s
+vi = Điều khiển: %s
+ko = 조작법: %s
+
+[panel.cancel]
+note = A yes/no panel's safe answer, under the question and the yes answer.
+en = Cancel
+zh-Hans = 取消
+es = Cancelar
+pt-BR = Cancelar
+fr = Annuler
+de = Abbrechen
+ja = キャンセル
+it = Annulla
+vi = Hủy
+ko = 취소
+
+[panel.join]
+note = Two sentences of a question on a yes/cancel panel made one paragraph: the first %s the question, the second what goes with it. Chinese and Japanese join with no space.
+en = %s %s
+zh-Hans = %s%s
+es = %s %s
+pt-BR = %s %s
+fr = %s %s
+de = %s %s
+ja = %s%s
+it = %s %s
+vi = %s %s
+ko = %s %s
+
+[panel.needs_wifi]
+note = A message when a screen needs the network and there is none.
+en = Connect to Wi-Fi first.
+zh-Hans = 请先连接 Wi-Fi。
+es = Conéctate al Wi-Fi primero.
+pt-BR = Conecte-se ao Wi-Fi primeiro.
+fr = Connectez-vous d'abord au Wi-Fi.
+de = Verbinde dich zuerst mit dem WLAN.
+ja = 先に Wi-Fi に接続してください。
+it = Connettiti prima al Wi-Fi.
+vi = Hãy kết nối Wi-Fi trước.
+ko = 먼저 Wi-Fi에 연결하세요.
+
+[panel.password]
+note = The keyboard's title when signing in (RetroAchievements, ScreenScraper), and the Wi-Fi hotspot screen's password, above it.
+en = Password
+zh-Hans = 密码
+es = Contraseña
+pt-BR = Senha
+fr = Mot de passe
+de = Passwort
+ja = パスワード
+it = Password
+vi = Mật khẩu
+ko = 비밀번호
+
+[panel.signing_in]
+note = One line on a panel while a sign-in asks the service.
+en = Signing in...
+zh-Hans = 正在登录…
+es = Iniciando sesión...
+pt-BR = Entrando...
+fr = Connexion...
+de = Wird angemeldet ...
+ja = サインイン中…
+it = Accesso in corso...
+vi = Đang đăng nhập...
+ko = 로그인 중...
+
+[panel.sign_in_failed]
+note = The message when a sign-in did not work and the service said nothing more.
+en = Sign-in failed
+zh-Hans = 登录失败
+es = No se pudo iniciar sesión
+pt-BR = Falha ao entrar
+fr = Échec de la connexion
+de = Anmeldung fehlgeschlagen
+ja = サインインに失敗しました
+it = Accesso non riuscito
+vi = Đăng nhập thất bại
+ko = 로그인 실패
+

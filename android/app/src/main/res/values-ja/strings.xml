@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unknown_filename">不明なファイル名</string>
+    <string name="write_finished">書き込み完了</string>
+    <string name="success_notif_content_text">%1$sは%2$sに正常に書き込まれました</string>
+    <string name="write_failed">書き込みに失敗しました</string>
+    <string name="notif_channel_job_progress_desc" comment="Notification channel description">現在のジョブの進行状況を表示するために使用されます</string>
+    <string name="notif_channel_job_progress_name">書き込みの進捗状況</string>
+    <string name="notif_channel_job_result_desc" comment="Notification channel description">完了した書き込み結果の表示に使用されます</string>
+    <string name="notification_verify_progress_title">イメージを確認しています…</string>
+    <string name="notification_write_no_notifications_text">%1$s から %2$s への書き込みについて、進捗状況の通知を有効にします</string>
+    <string name="notif_channel_job_result_name">書き込み結果</string>
+    <string name="action_required">要対応</string>
+    <string name="notification_write_progress_title">イメージを書き込んでいます…</string>
+    <string name="about">このアプリについて</string>
+    <string name="permission_denied_for_usb_device">USB デバイス %1$s への許可が拒否されました</string>
+    <string name="notification_write_tap_for_progress_text">タップして進捗 • %1$s を %2$s に書き込む</string>
+    <string name="notification_write_progress_content">%1$s から %2$sへ</string>
+    <string name="notification_verify_progress_content">%1$s を検証中 %2$s</string>
+    <string name="no_thanks">遠慮します</string>
+    <string name="this_is_unexpected_it_s_probably_a_bug_please_report_it">これは想定外で、恐らくはバグです。報告をお願いします！</string>
+    <string name="representation_of_the_required_steps">必要な手順の説明: プラグを抜いて、再接続して、許可を与える</string>
+    <string name="usb_device_reconnected_resuming">USB デバイスの再接続、再開</string>
+    <string name="the_device_is_not_responding">デバイスが応答していません</string>
+    <string name="the_usb_device_content_does_not_match_the_image">USB デバイスの内容がイメージと一致しません</string>
+    <string name="missing_permission_to_access_the_usb_device">USB デバイスへのアクセス許可がありません</string>
+    <string name="the_usb_drive_was_unplugged">USBドライブが取り外されました</string>
+    <string name="the_usb_drive_stopped_responding">USB ドライブが応答を停止しました</string>
+    <string name="plug_in_the_same_usb">以前使用していたものと同じ USB デバイスを接続してください!</string>
+    <string name="the_image_is_is_larger_than_the_device">イメージ (%1$s) がデバイス (%2$s) より大きい</string>
+    <string name="the_usb_drive_is_too_large">USBドライブの容量が大きすぎるため、COBBui Installerではサポートされていません。</string>
+    <string name="to_recover_unplug">回復するには、USB ドライブを取り外し、再接続して再度アクセス許可を付与します。</string>
+    <string name="i_did_not_unplug_it">外していないのに！</string>
+    <string name="perhaps_your_usb_port_is_dirty">おそらく、USB ポートが汚れているか、アダプターに欠陥があるか、またはデバイスが十分な電力を供給できない可能性があります。別のアダプターまたはデバイスを試すことを検討してください。</string>
+    <string name="usb_drives_are_unreliable">USB ドライブは信頼性が低く、Android は自動的に回復するための十分な権限を付与しません。私たちは持っているもので間に合わせなければなりません！</string>
+    <string name="an_unknown_error_occurred">不明なエラーが発生しました: %1$s</string>
+    <string name="could_not_open_the_source_file">ソースファイルを開けませんでした</string>
+    <string name="how_did_this_happen">何が起きた?</string>
+    <string name="writing_image">イメージを書き込み</string>
+    <string name="service_timeout_message">書き込みプロセスがスタックしたようです。 もう一度お試しください。</string>
+    <string name="worker_null_device_error">イメージを書き込もうとしましたが、エラーが発生しました。もう一度お試しください。</string>
+    <string name="usb_permission_request_failed" comment="Displayed in a toast when Android refuses to show the USB permission prompt">USBアクセスをAndroidが要求しませんでした。COBBui Installerが仕事用プロファイル、セカンドスペースやデュアルアプリとして実行されている場合には、メインのプロファイルから実行してみてください。</string>
+    <string name="no_medium_in_usb_drive" comment="Error message">メディアがUSBドライブ内に見当たりません。カードリーダーの場合、メモリーカードが挿入されているのを確認してください。</string>
+</resources>

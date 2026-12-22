@@ -1,0 +1,462 @@
+#!/bin/sh
+# crashlog: at every start, what the kernel kept in RAM across a reset
+# (pstore's ramoops: the device tree's ramoops@110000, linux-px2.config) put
+# where a player finds it, and the kernel told to panic on a stuck CPU.
+#
+# A freeze used to leave nothing. One GKD Pixel 2 froze 30 to 60 s into its
+# menus, and either rebooted 30 s later or never came back (2026-11-15), and
+# its logs had nothing in them: the kernel's own lines are in RAM only, and a
+# player holding POWER ends the RAM with the power. So:
+#
+#   - The kernel panics when a CPU is stuck: the lockup detectors
+#     (linux-px2.config: a soft lockup, 20 s in the kernel without a switch,
+#     and a hard one, 10 s without its interrupts) and, set here, an RCU
+#     stall (21 s). A panic dumps the kernel's last lines into pstore and
+#     reboots 30 s later (panic=30, boot-prelude.cmd), the DDR still powered,
+#     so the start after has the report. A freeze that stops the whole chip
+#     (the DDR or its bus) stops these too: only the chip's own watchdog,
+#     where the image starts it (U-Boot, and plastron's hwdog pets it from
+#     init's first line, never touching the card, so a long card copy is no
+#     false reset as it was in plastron PR #115), resets that, with nothing
+#     said.
+#   - At the start after (this, run by init after the card is mounted), each
+#     dump the kernel kept, and the end of the kernel log before the reset,
+#     go into CRASH_DIR/crash-DATE.txt on the card (ZyperOS's logs folder,
+#     which its Download logs packs) and into zyperos-crash.txt on the boot
+#     partition, PX2BOOT, which a Windows PC or a Mac shows as a drive of its
+#     own the moment the card is in, the newest only. Then the dumps are let
+#     go, so each report is said once.
+#   - A reset without a panic (the chip's thermal cut-off, a reset that is
+#     not Linux's) leaves the console but no dump: that too is a report, when
+#     the console does not end in the kernel's own restart or power-off line.
+#     After a power-off, or a reset asked for, there is nothing to say.
+#
+#   - The launcher's own crash (crashlog --launcher RECORD): ZyperOS's
+#     launcher writes what killed it (the signal, its address, the thread,
+#     the backtrace) to RECORD as it dies, and the launcher that starts next
+#     runs this with it (src/crashrec.h). It becomes a report the same way,
+#     in the same two places, and RECORD is let go. A launcher that crashed
+#     used to leave only the shell's "Segmentation fault" in its log and no
+#     report at all, since the kernel kept nothing (Discord, 2026-11-23).
+#
+#   - On a board whose RAM keeps nothing across a reset (the TrimUI Brick's:
+#     no pstore there), two things a board's /etc/default/crashlog can name
+#     stand in for the kernel's lines. SESSION, a second marker on the card,
+#     made with the start's and let go only by a clean stop (ZyperOS's init,
+#     at every power-off and restart it asks for), so one found at the next
+#     start with no start's marker is a session that reached the home and
+#     ended some other way: a freeze while playing, stage H. And the PMIC's
+#     own word on how the handheld was last off and on (PMIC_REG, below): a
+#     warm restart is the chip's watchdog (W), a power-off the PMIC made is
+#     POWER held over a freeze, the heat or the power cut (X), and a battery
+#     that ran out is no crash at all, so nothing is said.
+#
+# Settings in /etc/default/crashlog: CRASH_DIR (default the card's
+# .plastron/crash), CRASH_KEEP (how many reports CRASH_DIR keeps, 10),
+# BOOT_LABEL (the boot partition's), RCU_PANIC (empty: the RCU stall panic
+# left as the kernel has it), SESSION (the session's marker, none by default),
+# and PMIC_REG, the PMIC's register file where a register's number is
+# written and its value read back ("REG[0x21]=0x1", the AXP2202's
+# /sys/class/axp/axp_reg), with PMIC_ON_REG and PMIC_OFF_REG, the power-on and
+# power-off status registers' numbers in hex, and PMIC_OFF_KEY, PMIC_OFF_LOW
+# and PMIC_OFF_HEAT, the power-off status's bits for POWER held, the battery
+# too low and the heat. For a check on a computer (tools/crashlog-check.sh),
+# the same names and PSTORE, the folder pstore is in, RUN_REPORT, where this
+# start's report stays for setuplog, and LASTBOOT, its summary for the
+# launcher, ZYSTART, the start's marker (below), CMDLINE, the kernel's line,
+# and PMIC_STATUS, the two registers' values ("0x00 0x01") in place of
+# reading them.
+PSTORE=${PSTORE:-/sys/fs/pstore}
+RCU_PANIC=${RCU_PANIC:-/proc/sys/kernel/panic_on_rcu_stall}
+RUN_REPORT=${RUN_REPORT:-/run/crashlog.txt}
+LASTBOOT=${LASTBOOT:-/run/zyperos-lastboot.txt}
+CARD=/dev/mmcblk0
+# The boot partition's label: the R36S's /etc/default/datapart names its own
+# (R36SBOOT), so its reports reach the partition a computer shows too
+BOOT_LABEL=PX2BOOT
+CRASH_DIR=${CRASH_DIR:-/mnt/SDCARD/.plastron/crash}
+CRASH_KEEP=${CRASH_KEEP:-10}
+ZYSTART=${ZYSTART:-/mnt/SDCARD/.plastron/starting.txt}
+SESSION=${SESSION:-}
+CMDLINE=${CMDLINE:-/proc/cmdline}
+PMIC_REG=${PMIC_REG:-}
+PMIC_STATUS=${PMIC_STATUS:-}
+[ -r /etc/default/datapart ] && . /etc/default/datapart
+[ -r /etc/default/crashlog ] && . /etc/default/crashlog
+case $CARD in
+*[0-9]) PART=${CARD}p ;;
+*) PART=$CARD ;;
+esac
+BOOT=${BOOT:-${PART}1}
+MNT=/run/crashlog
+BOOT_LOCK=${BOOT_LOCK:-/run/zyperos-boot.lock}
+
+# A report, kept: on the card beside the reports before it, the newest
+# CRASH_KEEP of them, and on PX2BOOT, the newest only. With "lastboot", a
+# start's report: its name goes into LASTBOOT's summary, and the summary
+# beside it on PX2BOOT (zyperos-lastboot.txt)
+keep() {
+	# On the card, beside the reports before it, the newest CRASH_KEEP kept
+	if mkdir -p "$CRASH_DIR" 2> /dev/null; then
+		stem=crash-$(date '+%Y%m%d-%H%M%S')
+		name=$stem.txt
+		n=2
+		while [ -e "$CRASH_DIR/$name" ]; do
+			name=$stem-$n.txt
+			n=$((n + 1))
+		done
+		cp "$1" "$CRASH_DIR/$name.new" && mv "$CRASH_DIR/$name.new" "$CRASH_DIR/$name" &&
+			[ "${2:-}" = lastboot ] && [ -f "$LASTBOOT" ] && echo "report=$name" >> "$LASTBOOT"
+		ls -1 "$CRASH_DIR" | grep '^crash-.*\.txt$' | sort -r | tail -n +$((CRASH_KEEP + 1)) |
+		while IFS= read -r old; do
+			rm -f "$CRASH_DIR/$old"
+		done
+	fi
+	# On the boot partition, the newest only: mounted for the write and let
+	# go, as the launcher writes its theme.txt there, written whole under
+	# another name and renamed over. Where the system keeps it mounted
+	# read-only (the Brick's /boot, for its closed files), that mount is made
+	# writable for the write and read-only again, under the boot partition's
+	# lock, which ZyperOS's own writers of it take too (BOOT_LOCK)
+	if [ -b "$BOOT" ] && blkid "$BOOT" 2> /dev/null | grep -q "LABEL=\"$BOOT_LABEL\""; then
+		# Read-only only: a read-write mount is another writer's own for a
+		# moment (the launcher's boot theme, System Update), which is never
+		# remounted under it, and a mount beside it is let be
+		at=$(sed -n "s|^$BOOT \([^ ]*\) [^ ]* ro[, ].*|\1|p" /proc/mounts 2> /dev/null | head -n 1)
+		if [ -n "$at" ]; then
+			if command -v flock > /dev/null && { exec 9> "$BOOT_LOCK"; } 2> /dev/null; then
+				if boot_lock && mount -o remount,rw "$at" 2> /dev/null; then
+					boot_put "$at" "$@"
+					mount -o remount,ro "$at" 2> /dev/null
+				fi
+				exec 9>&-
+			fi
+		else
+			mkdir -p $MNT
+			if mount -t vfat -o noatime,nosuid,nodev,noexec "$BOOT" $MNT 2> /dev/null; then
+				boot_put $MNT "$@"
+				umount $MNT
+			fi
+			rmdir $MNT 2> /dev/null
+		fi
+	fi
+}
+
+# The boot partition's lock on fd 9, waited for up to 5 s (busybox's flock
+# has no -w)
+boot_lock() {
+	i=0
+	while ! flock -n 9 2> /dev/null; do
+		i=$((i + 1))
+		[ $i -ge 10 ] && return 1
+		usleep 500000 2> /dev/null || sleep 1
+	done
+}
+
+# The report, and with "lastboot" the summary, into the boot partition at $1
+boot_put() {
+	cp "$2" "$1/zyperos-crash.new" && sync && mv "$1/zyperos-crash.new" "$1/zyperos-crash.txt"
+	[ "${3:-}" = lastboot ] && [ -f "$LASTBOOT" ] && cp "$LASTBOOT" "$1/zyperos-lastboot.new" && sync &&
+		mv "$1/zyperos-lastboot.new" "$1/zyperos-lastboot.txt"
+	sync
+}
+
+# The launcher's own crash: its record made a report (src/crashrec.h)
+if [ "${1:-}" = --launcher ]; then
+	record=${2:-}
+	[ -s "$record" ] || exit 0
+	now=$(date '+%Y-%m-%d %H:%M:%S')
+	report=$(mktemp) || exit 0
+	{
+		sig=$(sed -n 's/^crash: \(SIG[A-Z]*\).*/\1/p' "$record" | head -n 1)
+		echo "ZyperOS's launcher stopped with ${sig:-a crash} and started again ($now)."
+		[ -r /etc/zyperos/system ] && sed -n 's/^version /System version: /p' /etc/zyperos/system
+		echo "Kernel: $(uname -r)"
+		echo
+		echo "--- what the launcher wrote as it stopped ---"
+		tail -c 16384 "$record" | tr -d '\r'
+		echo
+		echo "--- end ---"
+	} > $report 2> /dev/null
+	keep $report
+	echo "crashlog: the launcher's crash kept in $CRASH_DIR and on $BOOT_LABEL" 2> /dev/null > /dev/kmsg
+	rm -f $report "$record"
+	exit 0
+fi
+
+# An RCU stall panics, as the lockups do (linux-px2.config): at every start,
+# not only during the first start's copy (setuplog), so a CPU stuck in the
+# kernel for 21 s anywhere reboots with its report
+[ -w "$RCU_PANIC" ] && echo 1 > "$RCU_PANIC"
+
+mountpoint -q "$PSTORE" 2> /dev/null || mount -t pstore pstore "$PSTORE" 2> /dev/null
+
+# The chip reset itself, its watchdog or its thermal cut-off, when U-Boot
+# read it (the Pixel 2's: the RK817's ON_SOURCE after the restart the chip's
+# reset makes, zyreset=chip on the kernel's line): a watchdog's (W)
+zyreset=
+if [ -r "$CMDLINE" ]; then
+	for w in $(cat "$CMDLINE"); do
+		case $w in zyreset=*) zyreset=${w#zyreset=} ;; esac
+	done
+fi
+chipreset=
+case $zyreset in chip|wdt) chipreset=1 ;; esac
+
+# The PMIC's own word, where the board names its register file (PMIC_REG,
+# its /etc/default/crashlog): its power-on status, 0 after a warm restart
+# (the chip reset with the PMIC on all along: its watchdog, or a restart),
+# and its power-off status, what made the last power-off the PMIC made. Read
+# at every start and said in the kernel's log as it is, and used only where
+# a marker says the start or the session before ended without a clean stop.
+# Only ever written with a register's number (under 0x100, which selects it
+# and writes nothing to the PMIC).
+pmic_read() {
+	echo "$1" 2> /dev/null > "$PMIC_REG" || return 1
+	sed -n 's/^REG\[0x[0-9a-fA-F]*\]=\(0x[0-9a-fA-F]*\)$/\1/p' "$PMIC_REG" 2> /dev/null
+}
+if [ -z "$PMIC_STATUS" ] && [ -n "$PMIC_REG" ] && [ -w "$PMIC_REG" ]; then
+	on=$(pmic_read "${PMIC_ON_REG:-20}")
+	off=$(pmic_read "${PMIC_OFF_REG:-21}")
+	[ -n "$on" ] && [ -n "$off" ] && PMIC_STATUS="$on $off"
+fi
+pmic_on=
+pmic_off=
+case $PMIC_STATUS in
+0x[0-9a-fA-F]*" "0x[0-9a-fA-F]*)
+	pmic_on=$((${PMIC_STATUS%% *}))
+	pmic_off=$((${PMIC_STATUS##* }))
+	printf 'crashlog: the PMIC: power-on status 0x%02x, power-off status 0x%02x\n' "$pmic_on" "$pmic_off" \
+		2> /dev/null > "${KMSG:-/dev/kmsg}"
+	[ "$pmic_on" = 0 ] && chipreset=1
+	;;
+esac
+# The PMIC's word in a report's words; and whether it says the battery ran
+# out, which is no crash: a power-off for an empty battery is the battery's
+pmic_has() { [ -n "$pmic_off" ] && [ $((pmic_off & ${1:-0})) != 0 ]; }
+pmic_words() {
+	if [ "$pmic_on" = 0 ]; then
+		echo "a warm restart, the PMIC on all along: the chip's own reset (its watchdog)"
+	elif pmic_has "${PMIC_OFF_KEY:-0}"; then
+		echo "POWER held until the PMIC turned the handheld off"
+	elif pmic_has "${PMIC_OFF_HEAT:-0}"; then
+		echo "the PMIC turned the handheld off for the heat"
+	elif pmic_has "${PMIC_OFF_LOW:-0}"; then
+		echo "the PMIC turned the handheld off: the battery too low"
+	else
+		echo "the PMIC was off, its power-off status $(printf '0x%02x' "$pmic_off"): the power cut"
+	fi
+}
+battery_out=
+[ -n "$pmic_on" ] && [ "$pmic_on" != 0 ] && pmic_has "${PMIC_OFF_LOW:-0}" &&
+	! pmic_has "${PMIC_OFF_KEY:-0}" && battery_out=1
+
+# A start's marker on the card, for a reset that takes the RAM with it (the
+# PMIC's power cut, a handheld turned off by its reset, POWER held over a
+# frozen start): pstore then has nothing, and this says a start was under
+# way. Made here at every start, as soon as the card is mounted (stage=C1,
+# the card's mount done), and ZyperOS's init adds each step after it
+# (stage=U1, U2, L1: a line each, appended, no fork); the launcher removes it
+# at its home's first frame and init at a clean stop, the charging screen's
+# too. Found here, it is the start before's, which never got that far. Lines
+# appended, read by the last whole stage= line, so a write cut short leaves
+# the one before it; made in one write and synced in the background (dd's
+# fsync, of this file alone), off the start's way.
+# And the session's, where the board names one (SESSION): made with the
+# start's, and let go only by a clean stop (ZyperOS's init, its stop), so the
+# launcher's removing the start's marker at the home leaves it. Found here
+# without the start's, it is a session that reached the home and ended some
+# other way, which only this says on a board whose RAM keeps nothing
+was_session=
+was_session_at=
+if [ -n "$SESSION" ] && [ -f "$SESSION" ]; then
+	was_session=1
+	was_session_at=$(sed -n 's/^start=\(.*\)$/\1/p' "$SESSION" 2> /dev/null | head -n 1)
+fi
+was_start=
+was_stage=
+was_at=
+if [ -f "$ZYSTART" ]; then
+	was_start=1
+	was_stage=$(sed -n 's/^stage=\([A-Z][0-9]\)$/\1/p' "$ZYSTART" 2> /dev/null | tail -n 1)
+	was_at=$(sed -n 's/^start=\(.*\)$/\1/p' "$ZYSTART" 2> /dev/null | head -n 1)
+	[ -n "$was_stage" ] || was_stage=C1
+fi
+# A clean stop since the start before: ZyperOS's init writes STOPPED at every
+# power-off and restart it makes (zyperos.init's stop, once the launcher is
+# gone), and this lets it go, so it speaks for the start before alone. A
+# console from such a start that does not end in the kernel's own power-off
+# or restart line lost its end in the RAM: no reset. An R36H turned off and
+# on again within seconds (2026-12-14) kept its RAM's buffer with bits gone:
+# "reboot: Power down" read back as "reboot: Xowes eown", and twice that line
+# was not there at all, each time after the stop's own lines (POWER pressed,
+# a power-off asked of launch.sh, hwdog and cardslot stopped, the panel's
+# shutdown). Three "resets" in 40 s, each a power-off he asked for.
+STOPPED=${STOPPED:-${ZYSTART%/*}/shutdown.txt}
+was_stopped=
+if [ -f "$STOPPED" ]; then
+	was_stopped=1
+	rm -f "$STOPPED"
+fi
+if mkdir -p "${ZYSTART%/*}" 2> /dev/null &&
+   printf 'start=%s\nstage=C1\n' "$(date '+%Y-%m-%d %H:%M:%S')" > "$ZYSTART" 2> /dev/null; then
+	[ -n "$SESSION" ] && head -n 1 "$ZYSTART" 2> /dev/null > "$SESSION"
+	# Only while it is there: dd would make it again, empty, after the
+	# launcher removed it. Its pid for a check that waits (ZYSTART_SYNC_PID).
+	( [ -f "$ZYSTART" ] && dd if=/dev/null of="$ZYSTART" conv=notrunc,fsync 2> /dev/null
+	  [ -n "$SESSION" ] && [ -f "$SESSION" ] && dd if=/dev/null of="$SESSION" conv=notrunc,fsync 2> /dev/null ) &
+	echo $! 2> /dev/null > "${ZYSTART_SYNC_PID:-/dev/null}"
+fi
+
+dumps=
+for f in "$PSTORE"/dmesg-ramoops-*; do
+	[ -f "$f" ] && dumps="$dumps $f"
+done
+console=$PSTORE/console-ramoops-0
+# The console of the start before: a report when it has no dump with it only
+# if it ended some other way than the kernel's own restart or power-off
+reset=
+if [ -z "$dumps" ] && [ -f "$console" ]; then
+	tail -c 4096 "$console" | grep -q -E 'reboot: (Restarting system|Power down)' || reset=1
+	if [ -n "$reset" ] && [ -n "$was_stopped" ]; then
+		reset=
+		echo "crashlog: the start before ended with a clean stop; its kernel log's end was lost in the RAM: nothing to report" \
+			2> /dev/null > "${KMSG:-/dev/kmsg}"
+	fi
+fi
+# The RAM kept nothing at all, and the start before never reached the home:
+# a report from its marker alone. With a console, the console says how it
+# ended (a restart asked for during a start says nothing).
+lost=
+[ -z "$dumps" ] && [ ! -f "$console" ] && [ -n "$was_start" ] && lost=1
+# The RAM kept nothing, the start before reached the home (no start's
+# marker), and its session's marker is still here: it ended without a clean
+# stop, a freeze while playing or POWER held over one (stage H)
+after=
+[ -z "$dumps" ] && [ ! -f "$console" ] && [ -z "$was_start" ] && [ -n "$was_session" ] && after=1
+# A battery that ran out, as the PMIC says: no crash to report
+if [ -n "$battery_out" ] && { [ -n "$lost" ] || [ -n "$after" ]; }; then
+	echo "crashlog: the start before ended as the battery ran out (the PMIC's word): nothing to report" \
+		2> /dev/null > "${KMSG:-/dev/kmsg}"
+	lost=
+	after=
+fi
+[ -n "$dumps" ] || [ -n "$reset" ] || [ -n "$lost" ] || [ -n "$after" ] || exit 0
+
+now=$(date '+%Y-%m-%d %H:%M:%S')
+report=$(mktemp) || exit 0
+{
+	if [ -n "$dumps" ]; then
+		echo "ZyperOS's kernel stopped with a panic before this start ($now)."
+	elif [ -n "$after" ]; then
+		echo "The start before this one ($now) reached ZyperOS's home and ended without a power-off or a restart ZyperOS asked for: a freeze, or POWER held over one. The RAM kept nothing."
+		echo "That start: ${was_session_at:-its time not known}."
+	elif [ -n "$lost" ]; then
+		echo "A start before this one ($now) did not reach ZyperOS's home, and the RAM was lost with it: the kernel kept nothing."
+		echo "That start: ${was_at:-its time not known}, its last step $was_stage. U-Boot read the reset as: ${zyreset:-nothing}."
+	else
+		echo "The handheld was reset before this start without the kernel's own restart ($now)."
+	fi
+	[ -n "$zyreset" ] && [ -z "$lost" ] && echo "U-Boot read the reset as: $zyreset (the chip's own: its watchdog or its thermal cut-off)."
+	[ -n "$pmic_on" ] && echo "The PMIC said: $(pmic_words) (power-on status $(printf '0x%02x' "$pmic_on"), power-off status $(printf '0x%02x' "$pmic_off"))."
+	[ -r /etc/zyperos/system ] && sed -n 's/^version /System version: /p' /etc/zyperos/system
+	echo "Kernel: $(uname -r)"
+	echo
+	for f in $dumps; do
+		echo "--- ${f##*/}: what the kernel printed last, up to the panic ---"
+		tail -c 24576 "$f" | tr -d '\r'
+		echo
+	done
+	if [ -f "$console" ]; then
+		echo "--- the end of the kernel log before the reset ---"
+		tail -c 16384 "$console" | tr -d '\r'
+		echo
+	fi
+	echo "--- end ---"
+} > $report 2> /dev/null
+
+# The summary the launcher says once, in Zyper's bubble with a short code
+# ("K1W · 0.6 s"), and keeps in About ZyperOS (ZyperOS's src/lastboot.h, its
+# DESIGN.md 11.70): key=value lines in LASTBOOT, for this start only (/run),
+# written whole and renamed. From what the kernel kept:
+# With nothing kept at all (lost, above): the marker's stage, reason W after
+# the chip's own reset (zyreset=chip), else X, and no kernel_time.
+#   reason  P a panic (the lockup detectors' and an RCU stall's too; the
+#           chip's watchdog's pre-timeout panic is a W), T one
+#           of hung_task's, R the card never found (rootwait), W a watchdog
+#           that restarted it: the launcher's ("zyperos: watchdog: ... an
+#           emergency sync, and a restart", then sysrq), or a reset with no
+#           panic before the home, which is the chip's watchdog's where the
+#           image starts it (U-Boot, and plastron's hwdog pets it); X a
+#           reset with nothing of its own to say after the home
+#           (the chip's watchdog, a power glitch, its thermal cut)
+#   stage   H once ZyperOS drew its first frame, else the last step the start
+#           said ("zyboot: stage=", from datapart and zyperos.init); before
+#           any, C1 once init ran, K2 once the card was found, else K1; and H
+#           for a console past two minutes with none of them left in it
+#   kernel_time  the kernel's clock at its last line; last, that line;
+#   report  the report's name in CRASH_DIR
+# Beside the report on PX2BOOT too (zyperos-lastboot.txt), for a computer.
+text=$(mktemp) || text=
+if [ -n "$text" ]; then
+	for f in $dumps $console; do [ -f "$f" ] && tr -d '\r' < "$f"; done > "$text" 2> /dev/null
+	kt=$(sed -n 's/^[^[]*\[ *\([0-9][0-9]*\.[0-9]*\)\].*/\1/p' "$text" | tail -n 1)
+	stage=$(sed -n 's/.*zyboot: stage=\([A-Z0-9]*\).*/\1/p' "$text" | tail -n 1)
+	if grep -q 'zyperos: first frame' "$text"; then stage=H
+	elif [ -z "$stage" ]; then
+		if grep -q -E 'Run /sbin/init|Run .* as init process' "$text"; then stage=C1
+		elif grep -q 'mmcblk0: p' "$text"; then stage=K2
+		elif [ "${kt%%.*}" -ge 120 ] 2> /dev/null; then stage=H
+		else stage=K1
+		fi
+	fi
+	if [ -n "$dumps" ]; then
+		# The watchdog's first stage, its pre-timeout interrupt, panics
+		# (the Pixel 2's dw_wdt): a watchdog's, not a panic of its own
+		# hung_task's own line ("INFO: task NAME:PID blocked for more
+		# than N seconds."), not the word: the kernel's line at the start
+		# of a console has sysctl.kernel.hung_task_panic=1
+		# (boot-prelude.cmd), and every panic with it read as a T
+		if grep -q 'watchdog pretimeout event' "$text"; then why=W
+		elif grep -q -E 'blocked for more than [0-9]+ seconds' "$text"; then why=T
+		elif ! grep -q 'mmcblk0: p' "$text" &&
+		     grep -q -E 'Waiting for root device|Cannot open root device|Unable to mount root' "$text"; then why=R
+		else why=P
+		fi
+	elif grep -q 'zyperos: watchdog: .*an emergency sync, and a restart' "$text" || [ "$stage" != H ] ||
+	     [ -n "$chipreset" ]; then why=W
+	else why=X
+	fi
+	if [ -n "$after" ]; then
+		stage=H
+		kt=
+		if [ -n "$chipreset" ]; then why=W; else why=X; fi
+	fi
+	if [ -n "$lost" ]; then
+		stage=$was_stage
+		kt=
+		if [ -n "$chipreset" ]; then why=W; else why=X; fi
+	fi
+	last=$(grep -v '^ *$' "$text" | tail -n 1 | cut -c1-120)
+	{
+		echo "reason=$why"
+		echo "stage=$stage"
+		[ -n "$kt" ] && echo "kernel_time=$kt"
+		echo "time=$now"
+		[ -r /etc/zyperos/system ] && sed -n 's/^version /version=/p; s/^device /device=/p' /etc/zyperos/system
+		echo "last=$last"
+	} > "$LASTBOOT.new" 2> /dev/null && mv "$LASTBOOT.new" "$LASTBOOT"
+	rm -f "$text"
+fi
+
+keep $report lastboot
+
+echo "crashlog: a report from before this start kept in $CRASH_DIR and on $BOOT_LABEL" 2> /dev/null > /dev/kmsg
+# Said once: the dumps let go (the console is the kernel's to replace). The
+# report stays in /run for this start's setup record, when there is one
+# (setuplog, which showed the dumps itself before this took them)
+for f in $dumps; do
+	rm -f "$f"
+done
+mv -f $report "$RUN_REPORT" 2> /dev/null || rm -f $report
+exit 0

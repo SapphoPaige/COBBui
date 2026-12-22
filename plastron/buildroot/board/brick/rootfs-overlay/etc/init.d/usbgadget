@@ -1,0 +1,109 @@
+#!/bin/sh
+# USB networking over the cable (CDC NCM), as on the GKD Pixel 2: ZyperOS's
+# Down To The Wire, the handheld at its own address, a /30 of 10.42.0.0/16,
+# and the computer on the other end given the one address beside it (the
+# udhcpd file cableid writes to /run, as the root is read-only), with no
+# router, so its own internet is untouched. Each handheld's address is its
+# own (ZyperOS's src/cableid.h, made from the SoC's serial by
+# /usr/lib/zyperos/cableid), so any two can be on one computer at once.
+# Last of inittab's sysinit lines, after ZyperOS has started.
+#
+# NCM, not ECM: macOS and Linux have drivers for both, but Windows only for
+# NCM. And Microsoft's OS descriptors below, naming Windows' own NCM driver
+# (WINNCM), so Windows loads it when the cable goes in rather than showing an
+# unknown device. The MAC addresses are this handheld's own, from the same
+# serial, so the computer keeps one interface for it.
+#
+# And dropbear, as on the Pixel 2: a shell for a development build, which
+# carries the developer's key. A release carries no key and no dropbear
+# start script (post-build.sh), so nothing listens.
+
+mark() { echo "$(cut -d' ' -f1 /proc/uptime) $1" >> /tmp/boot-times; }
+
+# The gadget is made here and never bound here. Its link has one owner,
+# plastron's usbrole (its board's /etc/default/usbrole, LINK_GADGET): the only
+# writer of the gadget's UDC and of the controller's soft_connect. It follows
+# the cable's power all the time, checks each plug for a computer, and binds
+# and lets go; ZyperOS and usbdrive ask it. Two writers on the one controller,
+# this script's watch on the cable's power (soft_connect, once a second) and
+# ZyperOS's binds (within 0.2 s of the same change), met inside each other's
+# writes on the 4.9 kernel: a connect in the middle of a bind left the
+# controller started with no gadget data, and the computer's first request
+# stopped the handheld (2026-12-05).
+RUN=/run/usbrole
+
+start() {
+	for i in $(seq 1 150); do [ -n "$(ls /sys/class/udc 2>/dev/null)" ] && break; sleep 0.1; done
+	udc=$(ls /sys/class/udc 2>/dev/null | head -1)
+	mount -t configfs configfs /sys/kernel/config
+	g=/sys/kernel/config/usb_gadget/brick
+	# The handheld's card folder is its device (the system's device line,
+	# ZyperOS's ZYPEROS_DEVICE_ID); the Smart Pro runs this script too, and a
+	# computer sees it by its own name
+	id=$(sed -n 's/^device //p' /etc/zyperos/system 2> /dev/null)
+	id=${id:-brick}
+	case "$id" in
+	smartpro) product="TrimUI Smart Pro" ;;
+	*) product="TrimUI Brick" ;;
+	esac
+	# A board of its own that runs this script names itself in its overlay
+	# (the Smart Pro S's etc/default/usbgadget)
+	[ -f /etc/default/usbgadget ] && . /etc/default/usbgadget
+	product=${PRODUCT:-$product}
+	# This handheld's own address, the computer's, both MAC addresses and
+	# the cable's udhcpd file, as the launcher makes them (its
+	# plat_cable_id): from the device tree's serial, or the value kept in
+	# the card folder
+	conf=/run/udhcpd-cable.conf
+	eval "$(/usr/lib/zyperos/cableid "$id" "/mnt/SDCARD/.userdata/$id" "$conf")"
+	mkdir -p $g/strings/0x409 $g/configs/c.1/strings/0x409
+	echo 0x1d6b > $g/idVendor               # Linux Foundation
+	echo 0x0104 > $g/idProduct              # Multifunction Composite Gadget
+	echo 0x0200 > $g/bcdUSB
+	# Windows remembers a device's driver by vendor, product and this
+	# number, so a computer that met the ECM Brick looks afresh at the NCM
+	# one rather than keeping what it decided the first time
+	echo 0x0201 > $g/bcdDevice
+	echo ZyperOS > $g/strings/0x409/manufacturer
+	echo "$product" > $g/strings/0x409/product
+	echo NCM > $g/configs/c.1/strings/0x409/configuration
+	mkdir -p $g/functions/ncm.usb0
+	echo "$CABLE_DEV_MAC" > $g/functions/ncm.usb0/dev_addr
+	echo "$CABLE_HOST_MAC" > $g/functions/ncm.usb0/host_addr
+	ln -s $g/functions/ncm.usb0 $g/configs/c.1/
+	# Microsoft's OS descriptors: the signature Windows asks for, and the
+	# NCM interface marked as WINNCM, Windows' own driver
+	echo 1 > $g/os_desc/use
+	echo 0xcd > $g/os_desc/b_vendor_code
+	echo MSFT100 > $g/os_desc/qw_sign
+	echo WINNCM > $g/functions/ncm.usb0/os_desc/interface.ncm/compatible_id
+	ln -s $g/configs/c.1 $g/os_desc/
+	# Charging only until asked, as on the Pixel 2 (its S40usbgadget): usbrole
+	# binds the gadget for each plug's check and lets a charger's go; a
+	# computer's waits for ZyperOS's question (File Transfer, Developer (SSH),
+	# Flash Drive, Charge Only: its src/usblink.h). Developer Mode, a
+	# development image's (one that starts dropbear), on unless the card's
+	# .userdata/<device>/developer, which ZyperOS keeps, says "0": usbrole is
+	# told before it starts (inittab's respawn line comes after this one), so
+	# a computer's plug keeps the link from the first, with no question. A
+	# release image says nothing here, whatever a development image left on
+	# the card: ZyperOS tells usbrole its own Developer Mode.
+	[ -z "$udc" ] && mark "usb: no controller for the network"
+	if [ -e /etc/init.d/S50dropbear ]; then
+		dev=1
+		v=
+		[ -r /mnt/SDCARD/.userdata/$id/developer ] &&
+			read -r v < /mnt/SDCARD/.userdata/$id/developer
+		[ "$v" = 0 ] && dev=0
+		mkdir -p -m 0700 $RUN && echo $dev > $RUN/dev.new && mv -f $RUN/dev.new $RUN/dev
+	fi
+	ifconfig usb0 "$CABLE_ADDR" netmask 255.255.255.252 up
+	udhcpd "$conf"
+	[ -x /etc/init.d/S50dropbear ] && /etc/init.d/S50dropbear start > /dev/null
+	mark usb
+}
+
+case "$1" in
+start) start ;;
+*) echo "usage: $0 start" >&2; exit 1 ;;
+esac

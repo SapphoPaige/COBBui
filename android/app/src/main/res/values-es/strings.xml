@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unknown_filename">Nombre del archivo desconocido</string>
+    <string name="write_finished">Escritura finalizada</string>
+    <string name="success_notif_content_text">%1$s escrito con éxito a %2$s</string>
+    <string name="write_failed">Escritura fallida</string>
+    <string name="notif_channel_job_progress_desc" comment="Notification channel description">Se utiliza para mostrar el progreso del trabajo actual</string>
+    <string name="notif_channel_job_progress_name">Progreso</string>
+    <string name="notif_channel_job_result_name">Resultado</string>
+    <string name="notif_channel_job_result_desc" comment="Notification channel description">Se usa para mostrar el resultado de un trabajo terminado</string>
+    <string name="notification_write_progress_title">Escribiendo Imagen…</string>
+    <string name="notification_verify_progress_title">Verificando imagen…</string>
+    <string name="notification_write_progress_content">%1$s a %2$s</string>
+    <string name="service_timeout_message">Parece que el proceso de escritura se ha atascado. Por favor, inténtelo de nuevo.</string>
+    <string name="notification_verify_progress_content">%1$s frente a %2$s</string>
+    <string name="action_required">Acción requerida</string>
+    <string name="perhaps_your_usb_port_is_dirty">Quizás el puerto USB esté sucio, el adaptador esté defectuoso o el dispositivo no pueda proporcionar suficiente energía. Considera probar con otro adaptador o dispositivo.</string>
+    <string name="an_unknown_error_occurred">Se produjo un error desconocido: %1$s</string>
+    <string name="notification_write_no_notifications_text">Activar notificaciones de progreso - Escribiendo %1$s a %2$s</string>
+    <string name="notification_write_tap_for_progress_text">Tocar para avanzar • Escribiendo %1$s a %2$s</string>
+    <string name="permission_denied_for_usb_device">Permiso denegado para el dispositivo USB %1$s</string>
+    <string name="about">Acerca de</string>
+    <string name="writing_image">Escribiendo la imagen</string>
+    <string name="no_thanks">No, gracias</string>
+    <string name="i_did_not_unplug_it">¡No la desconecté!</string>
+    <string name="how_did_this_happen">¿Cómo ha ocurrido?</string>
+    <string name="usb_drives_are_unreliable">Las unidades USB no son fiables y Android no concede suficientes permisos para recuperarlas automáticamente. ¡Tenemos que conformarnos con lo que tenemos!</string>
+    <string name="this_is_unexpected_it_s_probably_a_bug_please_report_it">Sucedió algo inesperado, probablemente un error. ¡Por favor informa de este error!</string>
+    <string name="to_recover_unplug">Para recuperarlo, desconecta tu memoria USB, vuelve a conectarla y otorga los permisos para acceder a ella nuevamente.</string>
+    <string name="representation_of_the_required_steps">Descripción de los pasos requeridos: desconectar, volver a conectar, conceder permisos</string>
+    <string name="plug_in_the_same_usb">¡Conecta el mismo dispositivo USB que utilizaste antes!</string>
+    <string name="usb_device_reconnected_resuming">Dispositivo USB reconectado, reanudando</string>
+    <string name="the_device_is_not_responding">El dispositivo no responde</string>
+    <string name="missing_permission_to_access_the_usb_device">Falta el permiso para acceder al dispositivo USB</string>
+    <string name="the_image_is_is_larger_than_the_device">La imagen (%1$s) ocupa mas, que la capacidad del dispositivo (%2$s)</string>
+    <string name="the_usb_drive_is_too_large">La unidad USB es demasiado grande y COBBui Installer no la admite.</string>
+    <string name="could_not_open_the_source_file">No se pudo abrir el archivo de origen</string>
+    <string name="the_usb_drive_was_unplugged">La unidad USB fue desconectada</string>
+    <string name="the_usb_drive_stopped_responding">La unidad USB no responde</string>
+    <string name="the_usb_device_content_does_not_match_the_image">El contenido del dispositivo USB no coincide con la imagen</string>
+    <string name="worker_null_device_error">Se ha iniciado un intento de escritura pero desafortunadamente alguna información se perdió. Por favor, inténtelo de nuevo.</string>
+    <string name="usb_permission_request_failed" comment="Displayed in a toast when Android refuses to show the USB permission prompt">Android rechazó la solicitud de acceso USB. Si COBBui Installer se está ejecutando en un perfil de trabajo, un segundo espacio o como una aplicación dual, intente ejecutarlo desde el perfil principal.</string>
+    <string name="no_medium_in_usb_drive" comment="Error message">No se ha detectado ningún medio de almacenamiento en la unidad USB. Si se trata de un lector de tarjetas, asegúrese de que haya una tarjeta de memoria insertada.</string>
+</resources>

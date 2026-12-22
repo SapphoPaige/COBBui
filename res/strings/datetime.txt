@@ -1,0 +1,41 @@
+# MENU > Date & Time (src/main.c, clock_build): the panel's heading and the
+# notes under its rows. The rows are src/clock.c's.
+
+[datetime.title]
+note = The panel's heading, as MENU's row names it
+en = Date & Time
+zh-Hans = 日期和时间
+es = Fecha y hora
+pt-BR = Data e hora
+fr = Date et heure
+de = Datum und Uhrzeit
+ja = 日付と時刻
+it = Data e ora
+vi = Ngày và giờ
+ko = 날짜·시간
+
+[datetime.wifi_sets]
+note = A note under the rows, on a handheld with Wi-Fi: once Wi-Fi connects, the clock is set from the network (a time set here lasts until then)
+en = Wi-Fi sets the clock when connected
+zh-Hans = 连接 Wi-Fi 后会自动校准时钟
+es = El Wi-Fi ajusta el reloj al conectarse
+pt-BR = O Wi-Fi acerta o relógio ao conectar
+fr = Le Wi-Fi règle l'horloge une fois connecté
+de = Mit WLAN wird die Uhr automatisch gestellt
+ja = Wi-Fi 接続時に時計を自動で合わせます
+it = Il Wi-Fi imposta l'ora quando è connesso
+vi = Wi-Fi sẽ chỉnh đồng hồ khi có kết nối
+ko = Wi-Fi 연결 시 시간을 맞춥니다
+
+[datetime.auto_note]
+note = The message as Time Zone is set to Auto: to find the zone, the handheld asks an internet service (ipwho.is), which sees its public address. One short sentence, on up to two lines
+en = Auto asks an online service where you are
+zh-Hans = 自动模式会在线查询你所在的位置
+es = Automática pregunta en línea dónde estás
+pt-BR = Automático pergunta online onde você está
+fr = Auto demande en ligne où vous êtes
+de = Automatisch fragt online, wo du bist
+ja = 自動は現在地をオンラインで調べます
+it = Automatico chiede online dove ti trovi
+vi = Tự động sẽ hỏi một dịch vụ trực tuyến bạn đang ở đâu
+ko = 자동 설정은 온라인으로 위치를 확인합니다

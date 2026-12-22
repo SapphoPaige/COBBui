@@ -1,0 +1,1253 @@
+# MENU > Storage: how the card is used, part by part (src/storage.h, the
+# page src/storage_page.c, DESIGN.md 11.32).
+
+[storage.title]
+note = The MENU row and the page's heading: how the card's room is used, as a phone's Settings names it. tight
+en = Storage
+zh-Hans = 存储空间
+es = Almacenamiento
+pt-BR = Armazenamento
+fr = Stockage
+de = Speicher
+ja = ストレージ
+it = Archiviazione
+vi = Bộ nhớ
+ko = 저장 공간
+
+[storage.free]
+note = The MENU row's value, and the page's top right: the room left on the card; %s is a size ("7.4 GB"). Lowercase, as a status value. tight
+en = %s free
+zh-Hans = 可用 %s
+es = %s libres
+pt-BR = %s livres
+fr = %s libres
+de = %s frei
+ja = 空き %s
+it = %s liberi
+vi = %s trống
+ko = %s 남음
+
+[storage.used]
+note = The page's top left: the room the card has used; %s is a size, drawn larger than the words ("120.6 GB used").
+en = %s used
+zh-Hans = 已用 %s
+es = %s usados
+pt-BR = %s usados
+fr = %s utilisés
+de = %s belegt
+ja = %s 使用済み
+it = %s usati
+vi = %s đã dùng
+ko = %s 사용
+
+[storage.cat_games]
+note = The bar's legend: the games themselves (one word if it can be). tight
+en = Games
+zh-Hans = 游戏
+es = Juegos
+pt-BR = Jogos
+fr = Jeux
+de = Spiele
+ja = ゲーム
+it = Giochi
+vi = Trò chơi
+ko = 게임
+
+[storage.cat_saves]
+note = The bar's legend: saves and save states together (the glossary's saves). tight
+en = Saves
+zh-Hans = 存档
+es = Partidas
+pt-BR = Saves
+fr = Sauvegardes
+de = Spielstände
+ja = セーブ
+it = Salvataggi
+vi = Bản lưu
+ko = 저장 데이터
+
+[storage.cat_art]
+note = The bar's legend: the games' covers and video snaps together, the pictures and the short videos. tight
+en = Art
+zh-Hans = 封面与预览
+es = Arte
+pt-BR = Arte
+fr = Visuels
+de = Grafiken
+ja = アート
+it = Grafica
+vi = Hình ảnh
+ko = 이미지·영상
+
+[storage.cat_media]
+note = The bar's legend: music, videos and audiobooks together (what MP4 plays). tight
+en = Media
+zh-Hans = 媒体
+es = Multimedia
+pt-BR = Mídia
+fr = Médias
+de = Medien
+ja = メディア
+it = Media
+vi = Media
+ko = 미디어
+
+[storage.cat_zyperos]
+note = The bar's legend and a row: the system itself. A product name, never translated. tight
+en = COBBui
+zh-Hans = COBBui
+es = COBBui
+pt-BR = COBBui
+fr = COBBui
+de = COBBui
+ja = COBBui
+it = COBBui
+vi = COBBui
+ko = COBBui
+
+[storage.cat_other]
+note = The bar's legend and the last row: everything the other parts do not name. tight
+en = Other
+zh-Hans = 其他
+es = Otros
+pt-BR = Outros
+fr = Autres
+de = Sonstiges
+ja = その他
+it = Altro
+vi = Khác
+ko = 기타
+
+[storage.videos]
+note = A row: the card's Videos folder (films). tight
+en = Videos
+zh-Hans = 视频
+es = Videos
+pt-BR = Vídeos
+fr = Vidéos
+de = Videos
+ja = ビデオ
+it = Video
+vi = Video
+ko = 영상
+
+[storage.music]
+note = A row: the card's Music folder. tight
+en = Music
+zh-Hans = 音乐
+es = Música
+pt-BR = Música
+fr = Musique
+de = Musik
+ja = ミュージック
+it = Musica
+vi = Nhạc
+ko = 음악
+
+[storage.books]
+note = A row: the card's Audiobooks folder. tight
+en = Audiobooks
+zh-Hans = 有声书
+es = Audiolibros
+pt-BR = Audiolivros
+fr = Livres audio
+de = Hörbücher
+ja = オーディオブック
+it = Audiolibri
+vi = Sách nói
+ko = 오디오북
+
+[storage.bios]
+note = A row: the card's Bios folder, the firmware files emulators read. The folder's name, never translated. tight
+en = BIOS
+zh-Hans = BIOS
+es = BIOS
+pt-BR = BIOS
+fr = BIOS
+de = BIOS
+ja = BIOS
+it = BIOS
+vi = BIOS
+ko = BIOS
+
+[storage.unused_art]
+note = A recommendation's row: the covers and video snaps of games that are no longer on the card, which can be deleted. tight
+en = Unused Art
+zh-Hans = 闲置的封面与预览
+es = Arte sin usar
+pt-BR = Arte sem uso
+fr = Visuels inutilisés
+de = Ungenutzte Grafiken
+ja = 使われていないアート
+it = Grafica inutilizzata
+vi = Hình không dùng
+ko = 미사용 이미지·영상
+
+[storage.old_states]
+note = A recommendation's row: save states of games not played for a year, which can be deleted (the glossary's save states). tight
+en = Old Save States
+zh-Hans = 旧的即时存档
+es = Estados antiguos
+pt-BR = Save states antigos
+fr = Anciens états
+de = Alte Speicherstände
+ja = 古いステートセーブ
+it = Stati salvati vecchi
+vi = Điểm lưu cũ
+ko = 오래된 상태 저장
+
+[storage.unused_caption]
+note = The line under the list for Unused Art: what it is. A sentence, at most two lines.
+en = Covers and video snaps of games no longer on the card.
+zh-Hans = 已不在存储卡上的游戏的封面和视频预览。
+es = Carátulas y avances en video de juegos que ya no están en la tarjeta.
+pt-BR = Capas e prévias em vídeo de jogos que não estão mais no cartão.
+fr = Jaquettes et aperçus vidéo de jeux qui ne sont plus sur la carte.
+de = Cover und Videovorschauen von Spielen, die nicht mehr auf der Karte sind.
+ja = カードにもうないゲームのパッケージ画像と動画プレビュー。
+it = Copertine e anteprime video di giochi non più sulla scheda.
+vi = Ảnh bìa và video xem trước của trò chơi không còn trên thẻ nhớ.
+ko = 카드에서 삭제된 게임의 표지와 미리보기 영상입니다.
+
+[storage.old_caption]
+note = The line under the list for Old Save States: %d is how many games' states. Saves (in-game save files) are never deleted, and it says so.
+en.one = States of %d game not played for a year. Saves stay.
+en.other = States of %d games not played for a year. Saves stay.
+zh-Hans = %d 款一年未玩游戏的即时存档。游戏存档会保留。
+es.one = Estados guardados de %d juego sin jugar en un año. Las partidas se quedan.
+es.other = Estados guardados de %d juegos sin jugar en un año. Las partidas se quedan.
+pt-BR.one = Save states de %d jogo não jogado há um ano. Os saves ficam.
+pt-BR.other = Save states de %d jogos não jogados há um ano. Os saves ficam.
+fr.one = Sauvegardes d'état de %d jeu non joué depuis un an. Les sauvegardes restent.
+fr.other = Sauvegardes d'état de %d jeux non joués depuis un an. Les sauvegardes restent.
+de.one = Speicherstände von %d Spiel, ein Jahr nicht gespielt. Spielstände bleiben.
+de.other = Speicherstände von %d Spielen, ein Jahr nicht gespielt. Spielstände bleiben.
+ja = 1 年遊んでいない %d 本のゲームのステートセーブ。セーブデータは残ります。
+it.one = Stati salvati di %d gioco non giocato da un anno. I salvataggi restano.
+it.other = Stati salvati di %d giochi non giocati da un anno. I salvataggi restano.
+vi = Điểm lưu của %d trò chơi không chơi trong một năm. Bản lưu vẫn còn.
+ko = 1년간 실행하지 않은 게임 %d개의 상태 저장입니다. 게임 내 저장은 유지됩니다.
+
+[storage.unused_ask]
+note = The yes/no question for Unused Art; %s is the room it gives back ("1.2 GB"). A fetch is MENU > Scraper's, which can get them again.
+en = Delete the covers and video snaps of games no longer on the card? %s. A fetch can bring them back.
+zh-Hans = 要删除已不在存储卡上的游戏的封面和视频预览吗？共 %s。重新抓取即可找回。
+es = ¿Borrar las carátulas y avances en video de juegos que ya no están en la tarjeta? %s. Puedes volver a descargarlos.
+pt-BR = Apagar as capas e prévias em vídeo de jogos que não estão mais no cartão? %s. Dá para baixá-las de novo.
+fr = Supprimer les jaquettes et aperçus vidéo des jeux qui ne sont plus sur la carte ? %s. Vous pourrez les récupérer.
+de = Cover und Videovorschauen von Spielen löschen, die nicht mehr auf der Karte sind? %s. Sie lassen sich wieder laden.
+ja = カードにもうないゲームのパッケージ画像と動画プレビューを削除しますか？%s。もう一度取得できます。
+it = Eliminare copertine e anteprime video dei giochi non più sulla scheda? %s. Si possono scaricare di nuovo.
+vi = Xóa ảnh bìa và video xem trước của trò chơi không còn trên thẻ nhớ? %s. Có thể tải lại sau.
+ko = 카드에 없는 게임의 표지와 영상을 삭제할까요? %s. 나중에 다시 받을 수 있습니다.
+
+[storage.unused_heading]
+note = The heading of the question for Unused Art. A heading, the action.
+en = Delete Unused Art
+zh-Hans = 删除闲置的封面与预览
+es = Borrar arte sin usar
+pt-BR = Apagar arte sem uso
+fr = Supprimer les visuels inutilisés
+de = Ungenutzte Grafiken löschen
+ja = 使われていないアートを削除
+it = Elimina grafica inutilizzata
+vi = Xóa hình không dùng
+ko = 미사용 이미지·영상 삭제
+
+[storage.old_ask]
+note = The yes/no question for Old Save States; %d is how many games' states, %s the room it gives back ("940 MB"). Saves stay.
+en.one = Delete the save states of %d game not played for a year? %s. Its saves stay.
+en.other = Delete the save states of %d games not played for a year? %s. Their saves stay.
+zh-Hans = 要删除 %d 款一年未玩游戏的即时存档吗？共 %s。游戏存档会保留。
+es.one = ¿Borrar los estados guardados de %d juego sin jugar en un año? %s. Sus partidas guardadas se quedan.
+es.other = ¿Borrar los estados guardados de %d juegos sin jugar en un año? %s. Sus partidas guardadas se quedan.
+pt-BR.one = Apagar os save states de %d jogo não jogado há um ano? %s. Os saves ficam.
+pt-BR.other = Apagar os save states de %d jogos não jogados há um ano? %s. Os saves ficam.
+fr.one = Supprimer les sauvegardes d'état de %d jeu non joué depuis un an ? %s. Ses sauvegardes restent.
+fr.other = Supprimer les sauvegardes d'état de %d jeux non joués depuis un an ? %s. Leurs sauvegardes restent.
+de.one = Speicherstände von %d Spiel löschen, das ein Jahr nicht gespielt wurde? %s. Seine Spielstände bleiben.
+de.other = Speicherstände von %d Spielen löschen, die ein Jahr nicht gespielt wurden? %s. Ihre Spielstände bleiben.
+ja = 1 年遊んでいない %d 本のゲームのステートセーブを削除しますか？%s。セーブデータは残ります。
+it.one = Eliminare gli stati salvati di %d gioco non giocato da un anno? %s. I suoi salvataggi restano.
+it.other = Eliminare gli stati salvati di %d giochi non giocati da un anno? %s. I loro salvataggi restano.
+vi = Xóa điểm lưu của %d trò chơi không chơi trong một năm? %s. Bản lưu vẫn còn.
+ko = 1년간 실행하지 않은 게임 %d개의 상태 저장을 삭제할까요? %s. 게임 내 저장은 유지됩니다.
+
+[storage.ds_copies]
+note = A recommendation's row: the copies DSperate unpacked of zipped Nintendo DS games (in .dsperate beside them), kept so a game starts at once; they can be deleted and are unpacked again when the game starts. tight
+en = Unpacked DS Games
+zh-Hans = 已解压的 DS 游戏
+es = Juegos DS extraídos
+pt-BR = Jogos DS extraídos
+fr = Jeux DS décompressés
+de = Entpackte DS-Spiele
+ja = 展開済みの DS ゲーム
+it = Giochi DS decompressi
+vi = Trò chơi DS đã giải nén
+ko = 압축 해제된 DS 게임
+
+[storage.ds_caption]
+note = The line under the list for Unpacked DS Games: what it is. Saves and save states are never deleted, and it says so. A sentence, at most two lines.
+en = Copies of zipped DS games, so they start at once. Saves and states stay.
+zh-Hans = 压缩 DS 游戏的解压副本，让游戏立即启动。存档和即时存档会保留。
+es = Copias de juegos de DS en zip, para que arranquen ya. Partidas y estados se quedan.
+pt-BR = Cópias de jogos de DS em zip, para abrirem na hora. Saves e save states ficam.
+fr = Copies des jeux DS zippés, pour un lancement immédiat. Sauvegardes et états restent.
+de = Kopien gezippter DS-Spiele, damit sie sofort starten. Spielstände bleiben.
+ja = zip の DS ゲームをすぐ起動するためのコピー。セーブデータとステートセーブは残ります。
+it = Copie dei giochi DS in zip, per avviarli subito. Salvataggi e stati restano.
+vi = Bản giải nén của trò chơi DS dạng zip, để khởi động ngay. Bản lưu và điểm lưu vẫn còn.
+ko = 빠른 실행용 DS 게임 사본입니다. 게임 내 저장과 상태 저장은 유지됩니다.
+
+[storage.ds_ask]
+note = The yes/no question for Unpacked DS Games; %s is the room it gives back ("1.8 GB"). Saves and save states stay, and each game is unpacked again (a few seconds) the next time it starts.
+en = Delete the unpacked copies of zipped DS games? %s. Saves and states stay, and each game unpacks again when it starts.
+zh-Hans = 要删除压缩 DS 游戏的解压副本吗？共 %s。存档和即时存档会保留，游戏下次启动时会重新解压。
+es = ¿Borrar las copias de DS extraídas? %s. Partidas y estados se quedan, y cada juego se extrae otra vez al iniciarlo.
+pt-BR = Apagar as cópias extraídas dos jogos de DS em zip? %s. Saves e save states ficam, e cada jogo é extraído de novo ao abrir.
+fr = Supprimer les copies DS décompressées ? %s. Sauvegardes et états restent, chaque jeu sera redécompressé.
+de = Entpackte DS-Spiele löschen? %s. Spiel- und Speicherstände bleiben, jedes Spiel wird beim Start neu entpackt.
+ja = zip の DS ゲームの展開済みコピーを削除しますか？%s。セーブデータとステートセーブは残り、次の起動時にもう一度展開します。
+it = Eliminare le copie decompresse dei giochi DS in zip? %s. Salvataggi e stati restano, e ogni gioco si decomprime all'avvio.
+vi = Xóa bản giải nén của trò chơi DS dạng zip? %s. Bản lưu và điểm lưu vẫn còn, và mỗi trò chơi sẽ giải nén lại khi khởi động.
+ko = 압축 해제된 DS 게임 사본을 삭제할까요? %s. 저장 데이터는 유지되며 다음 실행 때 다시 압축을 풉니다.
+
+[storage.old_heading]
+note = The heading of the question for Old Save States. A heading, the action.
+en = Delete Old Save States
+zh-Hans = 删除旧的即时存档
+es = Borrar estados antiguos
+pt-BR = Apagar save states antigos
+fr = Supprimer les anciens états
+de = Alte Speicherstände löschen
+ja = 古いステートセーブを削除
+it = Elimina stati salvati vecchi
+vi = Xóa điểm lưu cũ
+ko = 오래된 상태 저장 삭제
+
+[storage.ds_heading]
+note = The heading of the question for Unpacked DS Games. A heading, the action.
+en = Delete Unpacked DS Games
+zh-Hans = 删除已解压的 DS 游戏
+es = Borrar juegos DS extraídos
+pt-BR = Apagar jogos DS extraídos
+fr = Supprimer les copies DS
+de = Entpackte DS-Spiele löschen
+ja = 展開済みの DS ゲームを削除
+it = Elimina le copie DS
+vi = Xóa trò chơi DS đã giải nén
+ko = DS 압축 해제 사본 삭제
+
+[storage.saves_part]
+note = A part of a system's line under the list: its saves and save states take %s ("1.3 GB"). Lowercase: it follows a dot in the line.
+en = saves and states %s
+zh-Hans = 存档 %s
+es = partidas y estados %s
+pt-BR = saves e states %s
+fr = sauvegardes %s
+de = Spielstände %s
+ja = セーブ %s
+it = salvataggi %s
+vi = bản lưu và điểm lưu %s
+ko = 저장 데이터 %s
+
+[storage.art_part]
+note = A part of a system's line under the list: its covers and video snaps take %s ("900 MB"). Lowercase.
+en = art %s
+zh-Hans = 封面与预览 %s
+es = arte %s
+pt-BR = arte %s
+fr = visuels %s
+de = Grafiken %s
+ja = アート %s
+it = grafica %s
+vi = hình ảnh %s
+ko = 이미지·영상 %s
+
+[storage.songs]
+note = The line under the list for Music: how many songs.
+en.one = %d song
+en.other = %d songs
+zh-Hans = %d 首歌曲
+es.one = %d canción
+es.other = %d canciones
+pt-BR.one = %d música
+pt-BR.other = %d músicas
+fr.one = %d morceau
+fr.other = %d morceaux
+de.one = %d Titel
+de.other = %d Titel
+ja = %d 曲
+it.one = %d brano
+it.other = %d brani
+vi = %d bài hát
+ko = %d곡
+
+
+
+[storage.zyperos_caption]
+note = The line under the list for COBBui: what its room holds.
+en = The system and its emulators
+zh-Hans = 系统及其模拟器
+es = El sistema y sus emuladores
+pt-BR = O sistema e seus emuladores
+fr = Le système et ses émulateurs
+de = Das System und seine Emulatoren
+ja = システムとエミュレーター
+it = Il sistema e i suoi emulatori
+vi = Hệ thống và các trình giả lập
+ko = 시스템과 에뮬레이터
+
+[storage.bios_caption]
+note = The line under the list for BIOS: what the folder holds.
+en = Files some emulators need to start
+zh-Hans = 部分模拟器启动所需的文件
+es = Archivos que algunos emuladores necesitan
+pt-BR = Arquivos de que alguns emuladores precisam
+fr = Fichiers dont certains émulateurs ont besoin
+de = Dateien, die manche Emulatoren brauchen
+ja = 一部のエミュレーターに必要なファイル
+it = File necessari ad alcuni emulatori
+vi = Tệp mà một số trình giả lập cần để khởi động
+ko = 일부 에뮬레이터 실행에 필요한 파일
+
+[storage.other_caption]
+note = The line under the list for Other: what it holds.
+en = Settings, the library and everything else
+zh-Hans = 设置、游戏库和其他所有内容
+es = Ajustes, la biblioteca y todo lo demás
+pt-BR = Configurações, a biblioteca e todo o resto
+fr = Réglages, bibliothèque et tout le reste
+de = Einstellungen, Bibliothek und alles andere
+ja = 設定、ライブラリ、その他すべて
+it = Impostazioni, libreria e tutto il resto
+vi = Cài đặt, thư viện và mọi thứ khác
+ko = 설정·라이브러리·기타 파일
+
+[storage.delete_snaps]
+note = A row on a system's page: deletes all of that system's video snaps (the glossary's Video Snaps). Also the heading of every question that deletes video snaps. tight
+en = Delete Video Snaps
+zh-Hans = 删除视频预览
+es = Borrar avances en video
+pt-BR = Apagar prévias em vídeo
+fr = Supprimer les aperçus
+de = Videovorschauen löschen
+ja = 動画プレビューを削除
+it = Elimina anteprime video
+vi = Xóa video xem trước
+ko = 미리보기 영상 삭제
+
+[storage.snaps_caption]
+note = The line under a system's list for Delete Video Snaps; %s is the system's name.
+en = Every video snap of %s. A fetch can bring them back.
+zh-Hans = %s 的所有视频预览。重新抓取即可找回。
+es = Todos los avances en video de %s. Puedes volver a descargarlos.
+pt-BR = Todas as prévias em vídeo de %s. Dá para baixá-las de novo.
+fr = Tous les aperçus vidéo de %s. Vous pourrez les récupérer.
+de = Alle Videovorschauen von %s. Sie lassen sich wieder laden.
+ja = %s の動画プレビューすべて。もう一度取得できます。
+it = Tutte le anteprime video di %s. Si possono scaricare di nuovo.
+vi = Mọi video xem trước của %s. Có thể tải lại sau.
+ko = %s의 모든 미리보기 영상입니다. 다시 받을 수 있습니다.
+
+[storage.last_played]
+note = A part of a game's line under the list: when it was last played; %s is "3mo ago", "yesterday" (stats.*). Lowercase.
+en = last played %s
+zh-Hans = 上次游玩：%s
+es = última vez %s
+pt-BR = última vez %s
+fr = dernière partie %s
+de = zuletzt %s
+ja = 最後にプレイ：%s
+it = ultima volta %s
+vi = chơi lần cuối %s
+ko = 마지막 플레이 %s
+
+[storage.never_played]
+note = A game's line under the list when it was never played. Lowercase.
+en = never played
+zh-Hans = 从未玩过
+es = nunca jugado
+pt-BR = nunca jogado
+fr = jamais joué
+de = nie gespielt
+ja = 未プレイ
+it = mai giocato
+vi = chưa từng chơi
+ko = 플레이 기록 없음
+
+[storage.measuring]
+note = The page the first time it opens, while the card is measured: the line under Cobb.
+en = Measuring the card
+zh-Hans = 正在测量存储卡
+es = Midiendo la tarjeta
+pt-BR = Medindo o cartão
+fr = Mesure de la carte
+de = Karte wird gemessen
+ja = カードを計測中
+it = Misurazione della scheda
+vi = Đang đo thẻ nhớ
+ko = 카드 용량 계산 중
+
+[storage.progress]
+note = Under it: the system being measured and how far, "PlayStation · 41 of 116"; %s is the system, then two counts.
+en = %s · %d of %d
+zh-Hans = %s · %d / %d
+es = %s · %d de %d
+pt-BR = %s · %d de %d
+fr = %s · %d sur %d
+de = %s · %d von %d
+ja = %s · %d / %d
+it = %s · %d di %d
+vi = %s · %d / %d
+ko = %s · %d / %d
+
+[storage.first_note]
+note = The line at the foot of that page: measuring takes time only once, the cache makes it fast after.
+en = Only the first time. After this it opens at once.
+zh-Hans = 只有第一次需要。之后会立即打开。
+es = Solo la primera vez. Después se abre al instante.
+pt-BR = Só na primeira vez. Depois abre na hora.
+fr = La première fois seulement. Ensuite, elle s'ouvre aussitôt.
+de = Nur beim ersten Mal. Danach öffnet es sofort.
+ja = 初回のみです。次からはすぐに開きます。
+it = Solo la prima volta. Poi si apre subito.
+vi = Chỉ lần đầu. Sau đó sẽ mở ngay.
+ko = 처음에만 계산합니다. 다음부터는 바로 열립니다.
+
+[storage.measuring_part]
+note = The bar's legend, for the part not measured yet, while it is measured. tight
+en = Measuring...
+zh-Hans = 测量中…
+es = Midiendo...
+pt-BR = Medindo...
+fr = Mesure…
+de = Wird gemessen …
+ja = 計測中…
+it = Misurazione...
+vi = Đang đo...
+ko = 계산 중...
+
+[storage.orphan_caption]
+note = The line under the list for a folder on the Ports shelf whose script is not on the card (a PortMaster port that cannot start): what it is.
+en = Its script is not on the card, so the shelf cannot start it.
+zh-Hans = 它的脚本不在存储卡上，游戏列表无法启动它。
+es = Su script no está en la tarjeta, así que la lista no puede iniciarlo.
+pt-BR = O script dele não está no cartão, então a lista não consegue abri-lo.
+fr = Son script n'est pas sur la carte\u00a0: la liste ne peut pas le lancer.
+de = Sein Skript ist nicht auf der Karte, also kann die Spieleliste es nicht starten.
+ja = スクリプトがカードにないため、ゲーム一覧から起動できません。
+it = Il suo script non è sulla scheda, quindi l'elenco non può avviarlo.
+vi = Không có tập lệnh của nó trên thẻ nhớ, nên danh sách không khởi động được.
+ko = 실행 스크립트가 카드에 없어 실행할 수 없습니다.
+
+[storage.orphan_ask]
+note = The yes/no question for such a folder; the first %s is its name (its port.json's title, else the folder), the second the room it gives back ("1.6 GB").
+en = Delete %s? Its script is not on the card, so it cannot start. %s. This cannot be undone.
+zh-Hans = 要删除 %s 吗？它的脚本不在存储卡上，无法启动。共 %s。此操作无法撤销。
+es = ¿Borrar %s? Su script no está en la tarjeta, así que no puede iniciarse. %s. No se puede deshacer.
+pt-BR = Apagar %s? O script dele não está no cartão, então ele não abre. %s. Não é possível desfazer.
+fr = Supprimer %s\u00a0? Son script n'est pas sur la carte, il ne peut pas se lancer. %s. Impossible d'annuler.
+de = %s löschen? Sein Skript ist nicht auf der Karte, es kann nicht starten. %s. Das lässt sich nicht rückgängig machen.
+ja = %s を削除しますか？スクリプトがカードにないため起動できません。%s。元に戻せません。
+it = Eliminare %s? Il suo script non è sulla scheda, quindi non può avviarsi. %s. Non si può annullare.
+vi = Xóa %s? Không có tập lệnh của nó trên thẻ nhớ, nên không khởi động được. %s. Không thể hoàn tác.
+ko = %s 항목을 삭제할까요? 실행 스크립트가 없어 실행할 수 없습니다. %s. 되돌릴 수 없습니다.
+
+[storage.rest]
+note = The last row on a system's page: the files in its folders that no game on it owns (art of games gone, a loose file), so the rows add up. tight
+en = Other Files
+zh-Hans = 其他文件
+es = Otros archivos
+pt-BR = Outros arquivos
+fr = Autres fichiers
+de = Weitere Dateien
+ja = その他のファイル
+it = Altri file
+vi = Tệp khác
+ko = 기타 파일
+
+[storage.rest_caption]
+note = The line under the list for that row: what it holds.
+en = Files in its folders that are no game's
+zh-Hans = 文件夹中不属于任何游戏的文件
+es = Archivos de sus carpetas que no son de ningún juego
+pt-BR = Arquivos das pastas que não são de nenhum jogo
+fr = Fichiers de ses dossiers qui ne sont à aucun jeu
+de = Dateien in seinen Ordnern, die zu keinem Spiel gehören
+ja = どのゲームのものでもない、フォルダー内のファイル
+it = File delle sue cartelle che non sono di nessun gioco
+vi = Tệp trong các thư mục không thuộc trò chơi nào
+ko = 게임에 속하지 않은 폴더 내 파일
+
+[storage.sort_size]
+note = The order of a Storage list, beside X under it: the largest first. tight
+en = Size
+zh-Hans = 大小
+es = Tamaño
+pt-BR = Tamanho
+fr = Taille
+de = Größe
+ja = サイズ
+it = Dimensione
+vi = Kích thước
+ko = 크기
+
+[storage.files]
+note = The line under the list for a book on the Audiobooks page: how many files it is.
+en.one = %d file
+en.other = %d files
+zh-Hans = %d 个文件
+es.one = %d archivo
+es.other = %d archivos
+pt-BR.one = %d arquivo
+pt-BR.other = %d arquivos
+fr.one = %d fichier
+fr.other = %d fichiers
+de.one = %d Datei
+de.other = %d Dateien
+ja = %d 個のファイル
+it.one = %d file
+it.other = %d file
+vi = %d tệp
+ko = 파일 %d개
+
+[storage.media_ask_folder]
+note = The yes/no question for an album, a book or a folder of videos on a media page; the first %s is its name, the second the room it gives back ("640 MB").
+en = Delete %s and everything in it? %s. This cannot be undone.
+zh-Hans = 要删除 %s 及其中的所有内容吗？共 %s。此操作无法撤销。
+es = ¿Borrar %s y todo lo que contiene? %s. No se puede deshacer.
+pt-BR = Apagar %s e tudo o que tem dentro? %s. Não é possível desfazer.
+fr = Supprimer %s et tout son contenu\u00a0? %s. Impossible d'annuler.
+de = %s mit allem darin löschen? %s. Das lässt sich nicht rückgängig machen.
+ja = %s と中身をすべて削除しますか？%s。元に戻せません。
+it = Eliminare %s e tutto ciò che contiene? %s. Non si può annullare.
+vi = Xóa %s và mọi thứ bên trong? %s. Không thể hoàn tác.
+ko = %s 폴더와 모든 내용을 삭제할까요? %s. 되돌릴 수 없습니다.
+
+[storage.media_ask_file]
+note = The yes/no question for a single song, book or video on a media page; the first %s is its name, the second the room it gives back.
+en = Delete %s? %s. This cannot be undone.
+zh-Hans = 要删除 %s 吗？共 %s。此操作无法撤销。
+es = ¿Borrar %s? %s. No se puede deshacer.
+pt-BR = Apagar %s? %s. Não é possível desfazer.
+fr = Supprimer %s\u00a0? %s. Impossible d'annuler.
+de = %s löschen? %s. Das lässt sich nicht rückgängig machen.
+ja = %s を削除しますか？%s。元に戻せません。
+it = Eliminare %s? %s. Non si può annullare.
+vi = Xóa %s? %s. Không thể hoàn tác.
+ko = %s 파일을 삭제할까요? %s. 되돌릴 수 없습니다.
+
+[storage.media_heading_folder]
+note = The heading of the question for an album, a book or a folder of videos on a media page (storage.media_ask_folder). A heading, the action.
+en = Delete Folder
+zh-Hans = 删除文件夹
+es = Borrar carpeta
+pt-BR = Apagar pasta
+fr = Supprimer le dossier
+de = Ordner löschen
+ja = フォルダを削除
+it = Elimina cartella
+vi = Xóa thư mục
+ko = 폴더 삭제
+
+[storage.media_heading_file]
+note = The heading of the question for a single song, book or video on a media page (storage.media_ask_file). A heading, the action.
+en = Delete File
+zh-Hans = 删除文件
+es = Borrar archivo
+pt-BR = Apagar arquivo
+fr = Supprimer le fichier
+de = Datei löschen
+ja = ファイルを削除
+it = Elimina file
+vi = Xóa tệp
+ko = 파일 삭제
+
+[storage.media_rest_caption]
+note = The line under the list for the last row on a Music, Videos or Audiobooks page: the files in its folders that no row above holds, so the rows add up.
+en = Files in its folders that no row above holds: covers, playlists
+zh-Hans = 文件夹中不属于以上任何一行的文件：封面、播放列表
+es = Archivos de sus carpetas que no son de ninguna fila: portadas, listas
+pt-BR = Arquivos das pastas que não são de nenhuma linha: capas, playlists
+fr = Fichiers de ses dossiers hors des lignes ci-dessus\u00a0: pochettes, listes
+de = Dateien in seinen Ordnern, die zu keiner Zeile gehören: Cover, Playlists
+ja = 上のどの行にも入らない、フォルダー内のファイル：カバー、プレイリスト
+it = File delle sue cartelle che non sono di nessuna riga: copertine, playlist
+vi = Tệp trong các thư mục không thuộc mục nào ở trên: ảnh bìa, danh sách phát
+ko = 위 항목에 포함되지 않은 표지·재생 목록 등의 파일
+
+# A second card (MENU > System > Storage on a handheld with two card slots,
+# DESIGN.md 11.32): a tab for each card, the second card's own rows, Eject,
+# and what its tab says when it has no card to show. The cards' names are
+# card2.txt's; the slot's name ("TF2") comes from the handheld.
+
+[storage.free_two]
+note = The MENU row's value with a second card in: the system card's room left, then the second card's ("36.2 + 76.8 GB free"). The first %s leaves out its unit when both have the same one. Lowercase, as storage.free. Where the row's name is long (Almacenamiento, Armazenamento, Archiviazione) the two sizes alone, which is all its row has room for. tight
+en = %s + %s free
+zh-Hans = 可用 %s + %s
+es = %s + %s
+pt-BR = %s + %s
+fr = %s + %s libres
+de = %s + %s frei
+ja = 空き %s + %s
+it = %s + %s
+vi = %s + %s trống
+ko = 여유 공간 %s + %s
+
+[storage.card2_use]
+note = The second card's first row: whether its games are in the library (value On or Off). A row, the action.
+en = Use for Games
+zh-Hans = 用于游戏
+es = Usar para juegos
+pt-BR = Usar para jogos
+fr = Utiliser pour les jeux
+de = Für Spiele nutzen
+ja = ゲームに使う
+it = Usa per i giochi
+vi = Dùng cho trò chơi
+ko = 게임에 사용
+
+[storage.card2_use_on]
+note = The line under the list for Use for Games while it is on. A sentence, at most two lines.
+en = Its games are in the library, beside the system card's.
+zh-Hans = 它的游戏在游戏库中，和系统存储卡的游戏在一起。
+es = Sus juegos están en la biblioteca, junto a los de la tarjeta del sistema.
+pt-BR = Os jogos dele estão na biblioteca, junto com os do cartão do sistema.
+fr = Ses jeux sont dans la bibliothèque, à côté de ceux de la carte système.
+de = Ihre Spiele sind in der Bibliothek, neben denen der Systemkarte.
+ja = このカードのゲームは、システムカードのゲームと一緒にライブラリにあります。
+it = I suoi giochi sono nella libreria, accanto a quelli della scheda di sistema.
+vi = Trò chơi của thẻ có trong thư viện, bên cạnh thẻ hệ thống.
+ko = 이 카드의 게임이 시스템 카드의 게임과 함께 라이브러리에 표시돼요.
+
+[storage.card2_use_off]
+note = The line under the list for Use for Games while it is off. A sentence, at most two lines.
+en = Its games stay on it; the library does not show them.
+zh-Hans = 它的游戏留在卡上，游戏库不显示它们。
+es = Sus juegos se quedan en ella; la biblioteca no los muestra.
+pt-BR = Os jogos ficam nele; a biblioteca não os mostra.
+fr = Ses jeux restent dessus ; la bibliothèque ne les montre pas.
+de = Ihre Spiele bleiben darauf; die Bibliothek zeigt sie nicht.
+ja = ゲームはカードに残り、ライブラリには表示されません。
+it = I suoi giochi restano lì; la libreria non li mostra.
+vi = Trò chơi vẫn ở trên thẻ; thư viện không hiển thị chúng.
+ko = 게임은 카드에 그대로 남고 라이브러리에는 표시되지 않아요.
+
+[storage.card2_joined]
+note = The pop-up at the top when Use for Games is turned on: the second card's games come into the library. Sentence case, no full stop (a pop-up).
+en = Its games join the library
+zh-Hans = 它的游戏已加入游戏库
+es = Sus juegos entran en la biblioteca
+pt-BR = Os jogos dele entram na biblioteca
+fr = Ses jeux rejoignent la bibliothèque
+de = Ihre Spiele kommen in die Bibliothek
+ja = ゲームがライブラリに加わります
+it = I suoi giochi entrano nella libreria
+vi = Trò chơi của thẻ đã vào thư viện
+ko = 이 카드의 게임을 라이브러리에 추가해요
+
+[storage.card2_left]
+note = The pop-up at the top when Use for Games is turned off: the second card's games leave the library (they stay on the card). Sentence case, no full stop.
+en = Its games leave the library
+zh-Hans = 它的游戏已离开游戏库
+es = Sus juegos salen de la biblioteca
+pt-BR = Os jogos dele saem da biblioteca
+fr = Ses jeux quittent la bibliothèque
+de = Ihre Spiele verlassen die Bibliothek
+ja = ゲームがライブラリから外れます
+it = I suoi giochi escono dalla libreria
+vi = Trò chơi của thẻ đã rời thư viện
+ko = 이 카드의 게임을 라이브러리에서 숨겨요
+
+[storage.card2_eject]
+note = The second card's row that unmounts it so it can be pulled out safely (as a computer's Eject). A row, the action.
+en = Eject
+zh-Hans = 弹出
+es = Expulsar
+pt-BR = Ejetar
+fr = Éjecter
+de = Auswerfen
+ja = 取り出す
+it = Espelli
+vi = Tháo thẻ
+ko = 꺼내기
+
+[storage.card2_eject_caption]
+note = The line under the list for Eject; %s is the slot's name as printed on the handheld ("TF2"). A sentence, at most two lines.
+en = Stops reading it, so it can leave %s safely.
+zh-Hans = 停止读取它，就能安全地从 %s 取出。
+es = Deja de leerla, para que pueda salir de %s sin riesgo.
+pt-BR = Para de ler o cartão, para ele sair do %s com segurança.
+fr = Arrête de la lire, pour qu'elle puisse sortir de %s sans risque.
+de = Hört auf, sie zu lesen, damit sie sicher aus %s kann.
+ja = 読み取りを止めて、%s から安全に取り出せるようにします。
+it = Smette di leggerla, così può uscire da %s in sicurezza.
+vi = Ngừng đọc thẻ, để rút khỏi %s an toàn.
+ko = 카드 읽기를 멈춰 %s에서 안전하게 뺄 수 있어요.
+
+[storage.card2_ejecting]
+note = The message while the second card is being ejected, until it is safe to pull out. Ends in an ellipsis, as every "-ing" message.
+en = Ejecting...
+zh-Hans = 正在弹出...
+es = Expulsando...
+pt-BR = Ejetando...
+fr = Éjection...
+de = Wird ausgeworfen...
+ja = 取り出しています...
+it = Espulsione...
+vi = Đang tháo thẻ...
+ko = 꺼내는 중...
+
+[storage.card2_ejected]
+note = The pop-up after Eject, and the second card's tab after it: the card is unmounted and can be pulled out. Sentence case, no full stop.
+en = You can take the second card out
+zh-Hans = 现在可以取出第二存储卡了
+es = Ya puedes sacar la segunda tarjeta
+pt-BR = Já pode tirar o segundo cartão
+fr = Vous pouvez retirer la deuxième carte
+de = Du kannst die zweite Karte herausnehmen
+ja = 2枚目のカードを取り出せます
+it = Puoi togliere la seconda scheda
+vi = Có thể rút thẻ thứ hai ra
+ko = 두 번째 카드를 빼도 돼요
+
+[storage.card2_ejected_sub]
+note = Under storage.card2_ejected on the second card's tab: an ejected card is read again only when it is pulled out and put back. A sentence.
+en = To read it again, pull it out and put it back.
+zh-Hans = 要再次读取，请取出后再插回去。
+es = Para volver a leerla, sácala y vuelve a ponerla.
+pt-BR = Para ler de novo, tire e coloque de volta.
+fr = Pour la relire, retirez-la puis remettez-la.
+de = Um sie wieder zu lesen, nimm sie heraus und stecke sie wieder ein.
+ja = もう一度読み取るには、抜いてから差し直してください。
+it = Per leggerla di nuovo, toglila e rimettila.
+vi = Muốn đọc lại, hãy rút ra rồi lắp lại.
+ko = 다시 읽으려면 카드를 뺐다가 넣어 주세요.
+
+[storage.card2_busy]
+note = A message after Eject could not be done: a program still has a file open on the card, so it stays mounted. Short; a sentence.
+en = It is still in use, so it stays in.
+zh-Hans = 它仍在使用中，所以没有弹出。
+es = Todavía está en uso, así que se queda.
+pt-BR = Ainda está em uso, então fica onde está.
+fr = Elle est encore utilisée, elle reste donc en place.
+de = Sie wird noch benutzt und bleibt deshalb drin.
+ja = まだ使用中のため、取り出せませんでした。
+it = È ancora in uso, quindi resta dentro.
+vi = Thẻ vẫn đang được dùng, nên chưa tháo.
+ko = 아직 사용 중이라 꺼낼 수 없어요.
+
+[storage.card2_both]
+note = A recommendation's row on the second card: the games that are on both cards, whose second-card copy can be deleted (the library plays the system card's). A row, Title Case in English.
+en = Games on Both Cards
+zh-Hans = 两张卡上都有的游戏
+es = Juegos en las dos tarjetas
+pt-BR = Jogos nos dois cartões
+fr = Jeux sur les deux cartes
+de = Spiele auf beiden Karten
+ja = 両方のカードにあるゲーム
+it = Giochi doppi
+vi = Trò chơi trên cả hai thẻ
+ko = 두 카드에 있는 게임
+
+[storage.card2_both_caption]
+note = The line under the list for Games on Both Cards; %d is how many games. It deletes only the second card's copy; saves (on the system card) stay. A sentence, at most two lines.
+en.one = %d game is on both cards: this deletes this card's copy. Saves stay.
+en.other = %d games are on both cards: this deletes this card's copies. Saves stay.
+zh-Hans = 有 %d 款游戏在两张卡上都有：这会删除这张卡上的副本。游戏存档会保留。
+es.one = %d juego está en las dos tarjetas: esto borra la copia de esta tarjeta. Las partidas se quedan.
+es.other = %d juegos están en las dos tarjetas: esto borra las copias de esta tarjeta. Las partidas se quedan.
+pt-BR.one = %d jogo está nos dois cartões: isto apaga a cópia deste cartão. Os saves ficam.
+pt-BR.other = %d jogos estão nos dois cartões: isto apaga as cópias deste cartão. Os saves ficam.
+fr.one = %d jeu est sur les deux cartes : ceci supprime la copie de cette carte. Les sauvegardes restent.
+fr.other = %d jeux sont sur les deux cartes : ceci supprime les copies de cette carte. Les sauvegardes restent.
+de.one = %d Spiel ist auf beiden Karten: Das löscht die Kopie auf dieser Karte. Spielstände bleiben.
+de.other = %d Spiele sind auf beiden Karten: Das löscht die Kopien auf dieser Karte. Spielstände bleiben.
+ja = %d 本のゲームが両方のカードにあります。このカードのコピーを削除します。セーブデータは残ります。
+it.one = %d gioco è su entrambe le schede: questo elimina la copia di questa scheda. I salvataggi restano.
+it.other = %d giochi sono su entrambe: questo elimina le copie di questa scheda. I salvataggi restano.
+vi = %d trò chơi có trên cả hai thẻ: mục này xóa bản trên thẻ này. Bản lưu vẫn còn.
+ko = 게임 %d개가 두 카드에 모두 있어요. 이 카드의 복사본만 지워요. 저장 데이터는 남아요.
+
+[storage.card2_both_heading]
+note = The heading of the question for Games on Both Cards. A heading, the action.
+en = Delete Copies on the Second Card
+zh-Hans = 删除第二存储卡上的副本
+es = Borrar copias de la segunda tarjeta
+pt-BR = Apagar cópias do segundo cartão
+fr = Supprimer les copies de la deuxième carte
+de = Kopien auf der zweiten Karte löschen
+ja = 2枚目のカードのコピーを削除
+it = Elimina le copie sulla seconda scheda
+vi = Xóa bản trên thẻ thứ hai
+ko = 두 번째 카드의 복사본 삭제
+
+[storage.card2_both_ask]
+note = The yes/no question for Games on Both Cards; %d is how many games, %s the room it gives back ("32 MB"). Only the second card's copies go; the system card's copy, saves and states stay.
+en.one = Delete the second card's copy of %d game the system card also has? %s. The system card's copy and its saves stay.
+en.other = Delete the second card's copies of %d games the system card also has? %s. The system card's copies and their saves stay.
+zh-Hans = 要删除第二存储卡上 %d 款系统存储卡也有的游戏的副本吗？共 %s。系统存储卡上的游戏和存档会保留。
+es.one = ¿Borrar la copia de la segunda tarjeta de %d juego que también tiene la tarjeta del sistema? %s. La copia de la tarjeta del sistema y sus partidas se quedan.
+es.other = ¿Borrar las copias de la segunda tarjeta de %d juegos que también tiene la tarjeta del sistema? %s. Las copias de la tarjeta del sistema y sus partidas se quedan.
+pt-BR.one = Apagar a cópia do segundo cartão de %d jogo que o cartão do sistema também tem? %s. A cópia do cartão do sistema e os saves ficam.
+pt-BR.other = Apagar as cópias do segundo cartão de %d jogos que o cartão do sistema também tem? %s. As cópias do cartão do sistema e os saves ficam.
+fr.one = Supprimer la copie de la deuxième carte de %d jeu que la carte système a aussi ? %s. La copie de la carte système et ses sauvegardes restent.
+fr.other = Supprimer les copies de la deuxième carte de %d jeux que la carte système a aussi ? %s. Les copies de la carte système et leurs sauvegardes restent.
+de.one = Die Kopie auf der zweiten Karte von %d Spiel löschen, das auch die Systemkarte hat? %s. Die Kopie der Systemkarte und ihre Spielstände bleiben.
+de.other = Die Kopien auf der zweiten Karte von %d Spielen löschen, die auch die Systemkarte hat? %s. Die Kopien der Systemkarte und ihre Spielstände bleiben.
+ja = システムカードにもある %d 本のゲームについて、2枚目のカードのコピーを削除しますか？%s。システムカードのゲームとセーブデータは残ります。
+it.one = Eliminare la copia sulla seconda scheda di %d gioco che ha anche la scheda di sistema? %s. La copia della scheda di sistema e i suoi salvataggi restano.
+it.other = Eliminare le copie sulla seconda scheda di %d giochi che ha anche la scheda di sistema? %s. Le copie della scheda di sistema e i loro salvataggi restano.
+vi = Xóa bản trên thẻ thứ hai của %d trò chơi mà thẻ hệ thống cũng có? %s. Bản trên thẻ hệ thống và bản lưu vẫn còn.
+ko = 시스템 카드에도 있는 게임 %d개의 복사본을 두 번째 카드에서 지울까요? %s. 시스템 카드의 게임과 저장 데이터는 남아요.
+
+[storage.card2_other_caption]
+note = The line under the list for the second card's Other row: files on it that no system's folder holds (another firmware's own, BIOS, the filesystem's tables). A phrase.
+en = Files no system reads
+zh-Hans = 没有系统读取的文件
+es = Archivos que ningún sistema lee
+pt-BR = Arquivos que nenhum sistema lê
+fr = Fichiers qu'aucun système ne lit
+de = Dateien, die kein System liest
+ja = どのシステムも読まないファイル
+it = File che nessun sistema legge
+vi = Tệp không hệ máy nào đọc
+ko = 어떤 시스템도 읽지 않는 파일
+
+[storage.card2_unread]
+note = A row on the second card's tab, under its systems: its folders that the system cannot read (a damaged filesystem: the kernel answers EIO). Its value is how many (storage.card2_unread_count), its caption their names. A row, Title Case in English.
+en = Cannot Be Read
+zh-Hans = 无法读取
+es = No se pueden leer
+pt-BR = Não podem ser lidas
+fr = Illisibles
+de = Nicht lesbar
+ja = 読み取れません
+it = Illeggibili
+vi = Không đọc được
+ko = 읽을 수 없음
+
+[storage.card2_unread_count]
+note = The value of storage.card2_unread: how many of the second card's folders cannot be read. Short.
+en.one = %d folder
+en.other = %d folders
+zh-Hans = %d 个文件夹
+es.one = %d carpeta
+es.other = %d carpetas
+pt-BR.one = %d pasta
+pt-BR.other = %d pastas
+fr.one = %d dossier
+fr.other = %d dossiers
+de.one = %d Ordner
+de.other = %d Ordner
+ja = %d フォルダ
+it.one = %d cartella
+it.other = %d cartelle
+vi = %d thư mục
+ko = 폴더 %d개
+
+[storage.card2_unread_more]
+note = The caption of storage.card2_unread when its folders' names do not all fit on two lines: %s is the names that fit ("gba, genesis, gx4000"), %d how many more.
+en = %s and %d more
+zh-Hans = %s 等另外 %d 个
+es = %s y %d más
+pt-BR = %s e mais %d
+fr = %s et %d autres
+de = %s und %d weitere
+ja = %s ほか %d 個
+it = %s e altre %d
+vi = %s và %d thư mục khác
+ko = %s 외 %d개
+
+[storage.card2_unread_why]
+note = Said in a pop-up when A is pressed on storage.card2_unread: the card's filesystem has errors, and a computer can check it. Two short sentences.
+en = The card has errors. Check it on a computer.
+zh-Hans = 这张卡有错误。请在电脑上检查。
+es = La tarjeta tiene errores. Revísala en una computadora.
+pt-BR = O cartão tem erros. Verifique-o em um computador.
+fr = La carte a des erreurs. Vérifiez-la sur un ordinateur.
+de = Die Karte hat Fehler. Prüfe sie an einem Computer.
+ja = カードにエラーがあります。パソコンで確認してください。
+it = La scheda ha degli errori. Controllala su un computer.
+vi = Thẻ có lỗi. Hãy kiểm tra trên máy tính.
+ko = 카드에 오류가 있어요. 컴퓨터에서 확인하세요.
+
+[storage.card2_repair]
+note = A row on the second card's tab, after Cannot Be Read: repairs the card's filesystem (cardslot runs fsck), asked first. Shown only when the card's check found errors or folders cannot be read. A row, the action.
+en = Repair
+zh-Hans = 修复
+es = Reparar
+pt-BR = Reparar
+fr = Réparer
+de = Reparieren
+ja = 修復
+it = Ripara
+vi = Sửa lỗi
+ko = 복구
+
+[storage.card2_repair_caption]
+note = The line under the list for Repair: what it does. A phrase.
+en = Fixes errors in the card's own records
+zh-Hans = 修复卡自身记录中的错误
+es = Corrige errores en los registros de la propia tarjeta
+pt-BR = Corrige erros nos registros do próprio cartão
+fr = Corrige les erreurs dans les registres de la carte
+de = Behebt Fehler in den eigenen Einträgen der Karte
+ja = カード自体の記録のエラーを直します
+it = Corregge gli errori nei registri della scheda
+vi = Sửa lỗi trong dữ liệu quản lý của thẻ
+ko = 카드 자체의 기록 오류를 수정해요
+
+[storage.card2_repair_heading]
+note = The heading of the question that Repair asks. A heading, the action.
+en = Repair the Second Card
+zh-Hans = 修复第二存储卡
+es = Reparar la segunda tarjeta
+pt-BR = Reparar o segundo cartão
+fr = Réparer la deuxième carte
+de = Zweite Karte reparieren
+ja = 2枚目のカードを修復
+it = Ripara la seconda scheda
+vi = Sửa lỗi thẻ thứ hai
+ko = 두 번째 카드 복구
+
+[storage.card2_repair_ask]
+note = The question Repair asks: the repair fixes the filesystem's own records (its tables), so its folders can be read again; a damaged file may lose its damaged part. Two sentences.
+en = It fixes the card's own records, so the folders can be read. A few damaged files may be cut.
+zh-Hans = 它会修复卡自身的记录，让文件夹可以读取。少数损坏的文件可能会被截断。
+es = Corrige los registros de la propia tarjeta para que las carpetas se puedan leer. Algunos archivos dañados pueden quedar cortados.
+pt-BR = Corrige os registros do próprio cartão para que as pastas possam ser lidas. Alguns arquivos danificados podem ser cortados.
+fr = Elle corrige les registres de la carte pour que les dossiers puissent être lus. Quelques fichiers endommagés peuvent être tronqués.
+de = Sie behebt die eigenen Einträge der Karte, damit die Ordner lesbar werden. Einige beschädigte Dateien können gekürzt werden.
+ja = カード自体の記録を直して、フォルダを読み取れるようにします。壊れたファイルの一部が切り詰められることがあります。
+it = Corregge i registri della scheda, così le cartelle si possono leggere. Alcuni file danneggiati potrebbero essere troncati.
+vi = Thao tác này sửa dữ liệu quản lý của thẻ, để đọc được các thư mục. Vài tệp bị hỏng có thể bị cắt bớt.
+ko = 카드 자체의 기록을 고쳐 폴더를 읽을 수 있게 해요. 손상된 파일 일부가 잘릴 수 있어요.
+
+[storage.card2_repairing]
+note = The message while cardslot repairs the second card and the page reads it again. Ends in an ellipsis, as every "-ing" message.
+en = Repairing...
+zh-Hans = 正在修复...
+es = Reparando...
+pt-BR = Reparando...
+fr = Réparation...
+de = Wird repariert...
+ja = 修復中...
+it = Riparazione...
+vi = Đang sửa lỗi...
+ko = 복구 중...
+
+[storage.card2_repaired]
+note = Said after the repair when its check finds nothing wrong and every folder reads. Two short sentences.
+en = Repaired. Every folder can be read.
+zh-Hans = 已修复。所有文件夹都可以读取。
+es = Reparada. Todas las carpetas se pueden leer.
+pt-BR = Reparado. Todas as pastas podem ser lidas.
+fr = Réparée. Tous les dossiers peuvent être lus.
+de = Repariert. Alle Ordner sind lesbar.
+ja = 修復しました。すべてのフォルダを読み取れます。
+it = Riparata. Tutte le cartelle si possono leggere.
+vi = Đã sửa. Mọi thư mục đều đọc được.
+ko = 복구했어요. 모든 폴더를 읽을 수 있어요.
+
+[storage.card2_repaired_some]
+note = Said after the repair when its check still finds something wrong. A sentence.
+en = Repaired, but some of it is still damaged.
+zh-Hans = 已修复，但仍有部分损坏。
+es = Reparada, pero una parte sigue dañada.
+pt-BR = Reparado, mas uma parte ainda está danificada.
+fr = Réparée, mais une partie reste endommagée.
+de = Repariert, aber ein Teil ist noch beschädigt.
+ja = 修復しましたが、まだ一部が壊れています。
+it = Riparata, ma una parte è ancora danneggiata.
+vi = Đã sửa, nhưng vẫn còn chỗ bị hỏng.
+ko = 복구했지만 일부는 아직 손상되어 있어요.
+
+[storage.card2_repaired_unread]
+note = Said after the repair when folders still cannot be read: %d is how many. Two sentences.
+en.one = Repaired, but some of it is still damaged. %d folder still cannot be read.
+en.other = Repaired, but some of it is still damaged. %d folders still cannot be read.
+zh-Hans = 已修复，但仍有部分损坏。仍有 %d 个文件夹无法读取。
+es.one = Reparada, pero una parte sigue dañada. %d carpeta aún no se puede leer.
+es.other = Reparada, pero una parte sigue dañada. %d carpetas aún no se pueden leer.
+pt-BR.one = Reparado, mas uma parte ainda está danificada. %d pasta ainda não pode ser lida.
+pt-BR.other = Reparado, mas uma parte ainda está danificada. %d pastas ainda não podem ser lidas.
+fr.one = Réparée, mais une partie reste endommagée. %d dossier ne peut toujours pas être lu.
+fr.other = Réparée, mais une partie reste endommagée. %d dossiers ne peuvent toujours pas être lus.
+de.one = Repariert, aber ein Teil ist noch beschädigt. %d Ordner ist noch nicht lesbar.
+de.other = Repariert, aber ein Teil ist noch beschädigt. %d Ordner sind noch nicht lesbar.
+ja = 修復しましたが、まだ一部が壊れています。%d 個のフォルダをまだ読み取れません。
+it.one = Riparata, ma una parte è ancora danneggiata. %d cartella non si può ancora leggere.
+it.other = Riparata, ma una parte è ancora danneggiata. %d cartelle non si possono ancora leggere.
+vi = Đã sửa, nhưng vẫn còn chỗ bị hỏng. Vẫn không đọc được %d thư mục.
+ko = 복구했지만 폴더 %d개는 아직 읽을 수 없어요.
+
+[storage.card2_repair_busy]
+note = Said when cardslot refused the repair because a program still has a file open on the card. A sentence.
+en = It is still in use, so it was not repaired.
+zh-Hans = 它仍在使用中，所以没有修复。
+es = Todavía está en uso, así que no se reparó.
+pt-BR = Ele ainda está em uso, então não foi reparado.
+fr = Elle est encore utilisée, donc elle n'a pas été réparée.
+de = Sie wird noch benutzt, daher wurde sie nicht repariert.
+ja = まだ使用中のため、修復しませんでした。
+it = È ancora in uso, quindi non è stata riparata.
+vi = Thẻ vẫn đang được dùng, nên chưa sửa.
+ko = 아직 사용 중이라 복구하지 않았어요.
+
+[storage.card2_repair_refused]
+note = Said when cardslot refused the repair for another reason (no filesystem to repair). A sentence.
+en = It could not be repaired.
+zh-Hans = 无法修复。
+es = No se pudo reparar.
+pt-BR = Não foi possível reparar.
+fr = Elle n'a pas pu être réparée.
+de = Sie konnte nicht repariert werden.
+ja = 修復できませんでした。
+it = Non è stato possibile ripararla.
+vi = Không sửa được.
+ko = 복구할 수 없었어요.
+
+[storage.card2_none]
+note = The second card's tab when its slot is empty; %s is the slot's name as printed ("TF2"). Sentence case, no full stop (it stands alone over its line).
+en = No card in %s
+zh-Hans = %s 中没有存储卡
+es = No hay tarjeta en %s
+pt-BR = Nenhum cartão no %s
+fr = Aucune carte dans %s
+de = Keine Karte in %s
+ja = %s にカードがありません
+it = Nessuna scheda in %s
+vi = Không có thẻ trong %s
+ko = %s에 카드가 없어요
+
+[storage.card2_none_sub]
+note = Under storage.card2_none: what putting a card in the second slot shows. A sentence.
+en = Put one in to see its room and its games.
+zh-Hans = 插入一张卡，即可查看它的空间和游戏。
+es = Pon una para ver su espacio y sus juegos.
+pt-BR = Coloque um para ver o espaço e os jogos dele.
+fr = Insérez-en une pour voir sa place et ses jeux.
+de = Stecke eine ein, um ihren Platz und ihre Spiele zu sehen.
+ja = カードを入れると、空き容量とゲームが表示されます。
+it = Inseriscine una per vederne spazio e giochi.
+vi = Hãy lắp thẻ để xem dung lượng và trò chơi.
+ko = 카드를 넣으면 여유 공간과 게임을 볼 수 있어요.
+
+[storage.card2_reading]
+note = The second card's tab while the card that was just put in is being read (mounted). Sentence case, no full stop.
+en = Reading the second card
+zh-Hans = 正在读取第二存储卡
+es = Leyendo la segunda tarjeta
+pt-BR = Lendo o segundo cartão
+fr = Lecture de la deuxième carte
+de = Die zweite Karte wird gelesen
+ja = 2枚目のカードを読み取っています
+it = Lettura della seconda scheda
+vi = Đang đọc thẻ thứ hai
+ko = 두 번째 카드를 읽는 중
+
+[storage.card2_reading_sub]
+note = Under storage.card2_reading: its page comes by itself when the card is read. A sentence.
+en = Its page comes as soon as it is read.
+zh-Hans = 读取完成后会显示它的页面。
+es = Su página aparece en cuanto se lea.
+pt-BR = A página dele aparece assim que for lido.
+fr = Sa page s'affiche dès qu'elle est lue.
+de = Ihre Seite kommt, sobald sie gelesen ist.
+ja = 読み取りが終わると、ページが表示されます。
+it = La sua pagina arriva appena è letta.
+vi = Trang sẽ hiện ngay khi đọc xong.
+ko = 읽기가 끝나면 이 화면에 표시돼요.
+
+[storage.card2_checking]
+note = The second card's tab while the card is checked after a power cut (a filesystem check, before it is read). Sentence case, no full stop.
+en = Checking the second card
+zh-Hans = 正在检查第二存储卡
+es = Revisando la segunda tarjeta
+pt-BR = Verificando o segundo cartão
+fr = Vérification de la deuxième carte
+de = Die zweite Karte wird geprüft
+ja = 2枚目のカードを確認しています
+it = Controllo della seconda scheda
+vi = Đang kiểm tra thẻ thứ hai
+ko = 두 번째 카드를 검사하는 중
+
+[storage.card2_checking_sub]
+note = Under storage.card2_checking: why it is checked, and that it can take a while. A sentence, at most two lines.
+en = It was not ejected before the power went. A big card can take a few minutes.
+zh-Hans = 断电前它没有弹出。大容量的卡可能需要几分钟。
+es = No se expulsó antes de cortarse la energía. Una tarjeta grande puede tardar unos minutos.
+pt-BR = Ele não foi ejetado antes de a energia acabar. Um cartão grande pode levar alguns minutos.
+fr = Elle n'a pas été éjectée avant la coupure. Une grande carte peut prendre quelques minutes.
+de = Vor dem Stromausfall nicht ausgeworfen. Große Karten brauchen einige Minuten.
+ja = 電源が切れる前に取り出されていませんでした。大きなカードは数分かかることがあります。
+it = Non è stata espulsa prima dello spegnimento. Le schede grandi richiedono minuti.
+vi = Thẻ chưa được tháo trước khi mất điện. Thẻ lớn có thể mất vài phút.
+ko = 전원이 꺼지기 전에 카드를 안전하게 꺼내지 않았어요. 용량이 크면 몇 분 걸릴 수 있어요.
+
+[storage.card2_unreadable]
+note = The second card's tab when the card in the slot has no filesystem COBBui reads, or it could not be mounted. Sentence case, no full stop.
+en = This card cannot be read
+zh-Hans = 无法读取这张卡
+es = Esta tarjeta no se puede leer
+pt-BR = Este cartão não pode ser lido
+fr = Cette carte ne peut pas être lue
+de = Diese Karte kann nicht gelesen werden
+ja = このカードは読み取れません
+it = Questa scheda non si può leggere
+vi = Không đọc được thẻ này
+ko = 이 카드를 읽을 수 없어요
+
+[storage.card2_unreadable_sub]
+note = Under storage.card2_unreadable: which formats a second card can have. exFAT, FAT32 and ext4 are names, never translated. A sentence.
+en = COBBui reads cards formatted as exFAT, FAT32 or ext4.
+zh-Hans = COBBui 可以读取 exFAT、FAT32 或 ext4 格式的卡。
+es = COBBui lee tarjetas con formato exFAT, FAT32 o ext4.
+pt-BR = O COBBui lê cartões formatados em exFAT, FAT32 ou ext4.
+fr = COBBui lit les cartes formatées en exFAT, FAT32 ou ext4.
+de = COBBui liest Karten im Format exFAT, FAT32 oder ext4.
+ja = COBBui が読み取れるのは exFAT、FAT32、ext4 形式のカードです。
+it = COBBui legge schede formattate in exFAT, FAT32 o ext4.
+vi = COBBui đọc được thẻ định dạng exFAT, FAT32 hoặc ext4.
+ko = COBBui는 exFAT, FAT32, ext4로 포맷된 카드를 읽을 수 있어요.
+
+[storage.card2_failed_sub]
+note = Under storage.card2_unreadable when the card's format is one COBBui reads but the system could not open it (its records are damaged): %s is the format's name, exFAT, FAT32 or ext4, never translated. Repair is storage.card2_repair, the key under it. Two short sentences.
+en = Its %s has errors, so it could not be opened. Repair can fix them.
+zh-Hans = 它的 %s 有错误，所以无法打开。修复可以解决这些错误。
+es = Su %s tiene errores y no se pudo abrir. Reparar puede corregirlos.
+pt-BR = O %s dele tem erros e não pôde ser aberto. Reparar pode corrigi-los.
+fr = Son %s a des erreurs et n'a pas pu être ouvert. Réparer peut les corriger.
+de = Ihr %s hat Fehler und ließ sich nicht öffnen. Reparieren kann sie beheben.
+ja = %s にエラーがあるため、開けませんでした。修復で直せます。
+it = Il suo %s ha degli errori e non si è potuto aprire. Ripara può correggerli.
+vi = %s của thẻ có lỗi nên không mở được. Sửa lỗi có thể khắc phục.
+ko = %s에 오류가 있어 열 수 없었어요. 복구로 고칠 수 있어요.
+
+[storage.card2_held]
+note = The second card's tab while Flash Drive lends it to a computer. Flash Drive is a feature's name (glossary). Sentence case, no full stop.
+en = Flash Drive has the second card
+zh-Hans = 第二存储卡正用作 U 盘
+es = Memoria USB tiene la segunda tarjeta
+pt-BR = O Pen drive está com o segundo cartão
+fr = Clé USB utilise la deuxième carte
+de = USB-Stick hat die zweite Karte
+ja = 2枚目のカードはUSBメモリとして使用中です
+it = In uso da Chiavetta USB
+vi = Ổ USB đang dùng thẻ thứ hai
+ko = 플래시 드라이브가 두 번째 카드를 사용 중이에요
+
+[storage.card2_held_sub]
+note = Under storage.card2_held: it comes back by itself. A sentence.
+en = It comes back here when Flash Drive ends.
+zh-Hans = U 盘结束后它会回到这里。
+es = Vuelve aquí cuando termine Memoria USB.
+pt-BR = Ele volta para cá quando o Pen drive terminar.
+fr = Elle revient ici quand Clé USB se termine.
+de = Sie kommt zurück, wenn USB-Stick endet.
+ja = USBメモリが終わると、ここに戻ります。
+it = Torna qui quando Chiavetta USB finisce.
+vi = Thẻ sẽ trở lại đây khi Ổ USB kết thúc.
+ko = 플래시 드라이브를 종료하면 여기에서 다시 볼 수 있어요.

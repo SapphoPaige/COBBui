@@ -1,0 +1,27 @@
+# MENU > Scraper > Video Snaps: the short videos a shelf plays for a game.
+
+[snaps.heading]
+note = The heading of the Video Snaps page. The glossary's Video Snaps.
+en = Video Snaps
+zh-Hans = 视频预览
+es = Avances en video
+pt-BR = Prévias em vídeo
+fr = Aperçus vidéo
+de = Videovorschau
+ja = 動画プレビュー
+it = Anteprime video
+vi = Video xem trước
+ko = 미리보기 영상
+
+[snaps.given_back]
+note = The message after it: %s is the room the card has back ("1.2 GB").
+en = %s given back.
+zh-Hans = 已释放 %s。
+es = Se liberaron %s.
+pt-BR = %s liberados.
+fr = %s libérés.
+de = %s freigegeben.
+ja = %s を解放しました。
+it = %s liberati.
+vi = Lấy lại %s.
+ko = %s 확보됨.

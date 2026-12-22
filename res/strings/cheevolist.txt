@@ -1,0 +1,125 @@
+# The achievements of a game (src/main.c, cheevos_screen): the list's heading,
+# one achievement opened with A, and the notice when a game starts with a set.
+
+[cheevolist.heading]
+note = The list's heading, two lines: %s the game's name, then earned of all achievements, and points earned of all points
+en = %s\n%d / %d · %d / %d points
+zh-Hans = %s\n%d / %d · %d / %d 分
+es = %s\n%d / %d · %d / %d puntos
+pt-BR = %s\n%d / %d · %d / %d pontos
+fr = %s\n%d / %d · %d / %d points
+de = %s\n%d / %d · %d / %d Punkte
+ja = %s\n%d / %d · %d / %d ポイント
+it = %s\n%d / %d · %d / %d punti
+vi = %s\n%d / %d · %d / %d điểm
+ko = %s\n%d / %d · %d / %d점
+
+[cheevolist.no_description]
+note = One achievement opened with A, when the set gives it no description
+en = The set carries no description.
+zh-Hans = 该成就没有说明。
+es = Este logro no tiene descripción.
+pt-BR = Esta conquista não tem descrição.
+fr = Ce succès n'a pas de description.
+de = Keine Beschreibung vorhanden.
+ja = この実績には説明がありません。
+it = Questo obiettivo non ha una descrizione.
+vi = Bộ thành tích không có mô tả.
+ko = 설명이 없습니다.
+
+[cheevolist.points]
+note = A row under one achievement's description: the points it is worth
+en = Points
+zh-Hans = 分数
+es = Puntos
+pt-BR = Pontos
+fr = Points
+de = Punkte
+ja = ポイント
+it = Punti
+vi = Điểm
+ko = 점수
+
+[cheevolist.status]
+note = A row under one achievement's description: whether it is earned (its value cheevolist.earned or cheevolist.not_earned)
+en = Status
+zh-Hans = 状态
+es = Estado
+pt-BR = Status
+fr = Statut
+de = Status
+ja = 状態
+it = Stato
+vi = Trạng thái
+ko = 상태
+
+[cheevolist.earned]
+note = The Status row's value: the achievement is earned (pt-BR: a conquista, feminine)
+en = Earned
+zh-Hans = 已解锁
+es = Conseguido
+pt-BR = Conquistada
+fr = Obtenu
+de = Erhalten
+ja = 解除済み
+it = Ottenuto
+vi = Đã đạt
+ko = 달성
+
+[cheevolist.not_earned]
+note = The Status row's value: not earned yet
+en = Not earned
+zh-Hans = 未解锁
+es = No conseguido
+pt-BR = Não conquistada
+fr = Non obtenu
+de = Nicht erhalten
+ja = 未解除
+it = Non ottenuto
+vi = Chưa đạt
+ko = 미달성
+
+[cheevolist.unlocked]
+note = The small line of the notice over a game as it starts: earned of all the game's achievements; the game's name is the large line
+en = %d of %d unlocked
+zh-Hans = 已解锁 %d / %d
+es = %d de %d desbloqueados
+pt-BR = %d de %d desbloqueadas
+fr = %d sur %d débloqués
+de = %d von %d freigeschaltet
+ja = %d / %d 解除済み
+it = %d di %d sbloccati
+vi = Đã mở khóa %d / %d
+ko = %d / %d개 달성
+
+[cheevolist.heading_waiting]
+note = The list's heading as cheevolist.heading, when some of this game's achievements were earned offline and wait to be sent: %s the game's name, then earned of all achievements, then how many wait. The points are left out so the line fits; each row still shows its points.
+en.one = %s\n%d / %d · %d waiting to send
+en.other = %s\n%d / %d · %d waiting to send
+zh-Hans = %s\n%d / %d · %d 个待发送
+es.one = %s\n%d / %d · %d por enviar
+es.other = %s\n%d / %d · %d por enviar
+pt-BR.one = %s\n%d / %d · %d a enviar
+pt-BR.other = %s\n%d / %d · %d a enviar
+fr.one = %s\n%d / %d · %d à envoyer
+fr.other = %s\n%d / %d · %d à envoyer
+de.one = %s\n%d / %d · %d noch zu senden
+de.other = %s\n%d / %d · %d noch zu senden
+ja = %s\n%d / %d · 送信待ち %d
+it.one = %s\n%d / %d · %d da inviare
+it.other = %s\n%d / %d · %d da inviare
+vi = %s\n%d / %d · %d chờ gửi
+ko = %s\n%d / %d · 전송 대기 %d개
+
+[cheevolist.earned_waiting]
+note = The Status row's value: earned, offline, and not on the RetroAchievements account yet (pt-BR: a conquista, feminine)
+en = Earned, not sent yet
+zh-Hans = 已解锁，待发送
+es = Conseguido, sin enviar
+pt-BR = Conquistada, a enviar
+fr = Obtenu, à envoyer
+de = Erhalten, noch zu senden
+ja = 解除済み・送信待ち
+it = Ottenuto, da inviare
+vi = Đã đạt, chưa gửi
+ko = 달성·전송 대기

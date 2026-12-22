@@ -1,0 +1,157 @@
+#!/bin/sh
+# USB networking over the cable (CDC NCM). The MAC addresses are this
+# handheld's own (ZyperOS's src/cableid.h, made from the SoC's serial by
+# /usr/lib/zyperos/cableid), so the computer keeps one interface for this
+# handheld, another for another one, and its IPv6 link-local address never
+# changes.
+#
+# NCM, not ECM, since 2026-10-06: macOS and Linux have drivers for both, but
+# Windows only for NCM, so with ECM Down To The Wire never worked there. And
+# Microsoft's OS descriptors below, naming Windows' own NCM driver (WINNCM),
+# so Windows loads it when the cable goes in rather than showing an unknown
+# device: Windows 10 needs that, Windows 11 is said not to, and both take it.
+#
+# And its own address, a /30 of 10.42.0.0/16, with udhcpd giving the
+# computer the one address beside it (the file cableid writes to /run, as
+# the root is read-only): browsers won't open a link-local address, and
+# ZyperOS's USB File Transfer shows this one, beside the handheld's own name
+# (the launcher answers mDNS on usb0 while the link is its). Two handhelds on
+# one computer are two networks, each with its own address. A /30: the link
+# has two ends, and a computer whose other network also uses 10.42.0.0/16
+# still routes the handheld's address down the cable, by the longest prefix.
+#
+# Bound here only in Developer Mode (below). Otherwise usbrole binds it when
+# a computer's port (or another handheld's) powers the cable, where the
+# board's /etc/default/usbrole names this gadget (FED_GADGET): the computer
+# sees the network adapter, but usb0 stays down (no address, no DHCP, no
+# packet received) until ZyperOS's question says File Transfer or Developer
+# (SSH), or the Link Cable hosts.
+GADGET=/sys/kernel/config/usb_gadget/px2
+# The device's own name for the computer and its folder on the card, where
+# another board shares this script (its /etc/default/usbgadget): the Pixel
+# 2's without that file
+PRODUCT="GKD Pixel 2"
+USERDATA=pixel2
+[ -r /etc/default/usbgadget ] && . /etc/default/usbgadget
+# This handheld's own address, the computer's, both MAC addresses and the
+# cable's udhcpd file, as the launcher makes them (its plat_cable_id): from
+# the device tree's serial, or the value kept in the card folder
+CABLE_CONF=/run/udhcpd-cable.conf
+
+case "$1" in
+start)
+	# The port's role switch starts out as host. Make it a device, so the
+	# gadget actually connects (only ever this way: going host while the
+	# Mac supplies VBUS is what ROCKNIX's script warns can fry a board).
+	# Not where the board's usbrole defaults manage the port role (ROLE=host
+	# or ROLE=demand) or own the gadget link (LINK_GADGET): usbrole owns
+	# role and UDC binding there.
+	role_managed=0
+	grep -Eq '^ROLE=(host|demand)$' /etc/default/usbrole 2>/dev/null && role_managed=1
+	link_owner=0
+	grep -q '^LINK_GADGET=' /etc/default/usbrole 2>/dev/null && link_owner=1
+	if [ "$role_managed" = 0 ]; then
+		for role in /sys/class/usb_role/*/role; do
+			[ -w "$role" ] && echo device > "$role"
+		done
+	fi
+	for _ in 1 2 3 4 5 6 7 8 9 10; do
+		[ -n "$(ls /sys/class/udc 2>/dev/null)" ] && break
+		sleep 0.1
+	done
+	mountpoint -q /sys/kernel/config || mount -t configfs none /sys/kernel/config
+	eval "$(/usr/lib/zyperos/cableid "$USERDATA" "/mnt/SDCARD/.userdata/$USERDATA" "$CABLE_CONF")"
+	mkdir -p "$GADGET"
+	cd "$GADGET" || exit 1
+	echo 0x1d6b > idVendor               # Linux Foundation
+	echo 0x0104 > idProduct              # Multifunction Composite Gadget
+	echo 0x0200 > bcdUSB
+	# Windows remembers a device's driver by vendor, product and this
+	# number, so a computer that met the ECM Pixel looks afresh at the NCM
+	# one rather than keeping what it decided the first time
+	echo 0x0201 > bcdDevice
+	mkdir -p strings/0x409
+	echo "ZyperOS" > strings/0x409/manufacturer
+	echo "$PRODUCT" > strings/0x409/product
+	mkdir -p functions/ncm.usb0
+	echo "$CABLE_DEV_MAC" > functions/ncm.usb0/dev_addr
+	echo "$CABLE_HOST_MAC" > functions/ncm.usb0/host_addr
+	mkdir -p configs/c.1/strings/0x409
+	echo "NCM" > configs/c.1/strings/0x409/configuration
+	[ -e configs/c.1/ncm.usb0 ] || ln -s "$GADGET/functions/ncm.usb0" configs/c.1/
+	# Microsoft's OS descriptors: the signature Windows asks for, and the
+	# NCM interface marked as WINNCM, Windows' own driver
+	echo 1 > os_desc/use
+	echo 0xcd > os_desc/b_vendor_code
+	echo MSFT100 > os_desc/qw_sign
+	echo WINNCM > functions/ncm.usb0/os_desc/interface.ncm/compatible_id
+	[ -e os_desc/c.1 ] || ln -s "$GADGET/configs/c.1" os_desc/
+	# A second configuration, for being fed by another ZyperOS handheld: the
+	# same NCM function (usb0, the Link Cable's network as ever), at the
+	# stock 450 mA of a computer's port. A computer takes the first one when
+	# both are NCM (Windows always; a Mac seen 2026-12-03). Not so with
+	# another function first: with USB Drive's drive in c.1 a Mac set this
+	# one, so usbdrive sets it aside while the card is the computer's (its
+	# cfgaside.h). A ZyperOS handheld whose port feeds
+	# this one sets this one at once, in its kernel (zyperos-fed,
+	# 9-px2-usbfed-3; plastron's usbrole, UR_FED_CONFIG). usbrole here then
+	# holds the charger's input to 450 mA until the cable comes out, where
+	# the board's usbrole defaults say so (FED_INPUT_UA, the Pixel 2's; the
+	# R36S charges from its DC port, so it offers this and holds nothing):
+	# the other one's battery is not asked for 1.5 A on top of its own game
+	# (2026-12-03: the host restarted on its RK817's undervoltage
+	# reset, ON_SOURCE 0x14). And the launcher asks no Computer Connected
+	# for it (usbrole's fed=). c.1 is made first, so it is first.
+	mkdir -p configs/c.2/strings/0x409
+	echo "Fed by a handheld" > configs/c.2/strings/0x409/configuration
+	echo 450 > configs/c.2/MaxPower
+	[ -e configs/c.2/ncm.usb0 ] || ln -s "$GADGET/functions/ncm.usb0" configs/c.2/
+	# The gadget is made here but bound to the controller here only in
+	# Developer Mode. Otherwise usbrole binds it at a computer's power (the
+	# board's FED_GADGET), and ZyperOS asks when a computer is plugged in and
+	# brings its network up for File Transfer or Developer (SSH) (its
+	# src/usblink.h), or lets it go for Charge Only. Developer Mode is
+	# a development image's only (one that starts dropbear), on unless the
+	# card's .userdata/<device>/developer, which ZyperOS keeps, says "0". A
+	# release image binds nothing here, whatever a development image left on
+	# the card. This runs after datapart has mounted the card.
+	# Skip boot-time UDC bind when usbrole manages the role or owns the gadget:
+	# - ROLE=host starts in host mode (binding in host mode triggers dwc2
+	#   host-mode ep_disable / Mode Mismatch errors).
+	# - LINK_GADGET (e.g. G350 ROLE=demand): usbrole is the sole writer of UDC
+	#   and soft_connect; tell it Developer Mode via /run/usbrole/dev instead.
+	dev=0
+	if [ "$role_managed" = 0 ] && [ "$link_owner" = 0 ] && [ -e /etc/init.d/S50dropbear ]; then
+		dev=1
+		v=
+		[ -r "/mnt/SDCARD/.userdata/$USERDATA/developer" ] &&
+			read -r v < "/mnt/SDCARD/.userdata/$USERDATA/developer"
+		[ "$v" = 0 ] && dev=0
+	elif [ "$link_owner" = 1 ] && [ -e /etc/init.d/S50dropbear ]; then
+		owndev=1
+		v=
+		[ -r "/mnt/SDCARD/.userdata/$USERDATA/developer" ] &&
+			read -r v < "/mnt/SDCARD/.userdata/$USERDATA/developer"
+		[ "$v" = 0 ] && owndev=0
+		mkdir -p -m 0700 /run/usbrole && echo "$owndev" > /run/usbrole/dev.new && mv -f /run/usbrole/dev.new /run/usbrole/dev
+	fi
+	# The network (usb0's address, udhcpd) with the bind only: a gadget
+	# bound by usbrole at a computer's power keeps usb0 down, nothing on
+	# the handheld reachable over it, until ZyperOS's question is answered
+	# (the launcher brings it up then, src/device/pixel2.c). The mark says
+	# this bind is Developer Mode's standing answer (the launcher's
+	# DEV_BIND_MARK), and goes when the launcher lets the link go.
+	if [ "$dev" = 1 ]; then
+		ls /sys/class/udc | head -n1 > UDC
+		ip link set usb0 up
+		ip addr add "$CABLE_ADDR/$CABLE_PREFIX" brd + dev usb0
+		udhcpd "$CABLE_CONF"
+		: > /run/usbgadget-developer
+	fi
+	;;
+stop)
+	killall udhcpd 2>/dev/null
+	rm -f /run/usbgadget-developer
+	echo "" > "$GADGET/UDC"
+	;;
+esac

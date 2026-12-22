@@ -1,0 +1,60 @@
+#!/bin/bash
+# SPDX-License-Identifier: MIT
+#
+# The TrimUI Brick as PortMaster's control.txt says it (res/portmaster/
+# control.txt, which sources this from ZyperOS/portmaster/device.txt, where
+# mk/payload.sh puts it).
+
+# No console terminal: the Brick's kernel has no virtual terminals
+# (CONFIG_VT is off), so there is no /dev/tty0, and a port script's
+# "> $CUR_TTY" would make a file of that name. Its messages go nowhere, as
+# on TrimUI's own system (PortMaster's mod_TrimUI.txt gives /dev/fd/1).
+CUR_TTY=/dev/null
+
+# The same missing terminal for PortMaster's Westonpack: its seatd binds the
+# seat to one unless told not to, and with no VT every input device was
+# refused and weston stopped (found on a Pixel 2, whose kernel has none
+# either: sd/pixel2/portmaster.txt). The Pixel 2's two other Westonpack
+# settings are its Mesa's; the Brick's GPU is PowerVR's, untried here.
+export SEATD_VTBOUND=0
+
+# The pad's name for PortMaster's helpers (get_controls' param_device)
+PM_PARAM_DEVICE="trimui-brick"
+
+# Which of the image's handhelds this is (PM_HANDHELD, control.txt): the
+# Brick, or the Brick Pro (TG4040) its card names. The Brick Pro is the
+# Brick's A133P with the same 1024 x 768 and the same pad, brick-pad, with
+# three keys more and two sticks, on ABS_X/ABS_Y and ABS_RX/ABS_RY
+# (src/device/brickpro_profile.c, src/device/brick_input.h's
+# BRICKPRO_INPUT).
+# PM_BOARD is PortMaster's own name for the handheld, from its device list
+# (harbourmaster/hardware.py): trimui-brick, 1024 x 768 with no sticks. Its
+# list has no Brick Pro.
+case $PM_HANDHELD in
+brickpro)
+  PM_NAME="TrimUI Brick Pro"
+  PM_ANALOG_STICKS=2
+  PM_BOARD=""
+  ;;
+*)
+  PM_NAME="TrimUI Brick"
+  PM_BOARD="trimui-brick"
+  ;;
+esac
+
+# SDL's video is plastron's pvrfb (sd/brick/device.sh exports it): every
+# window is the panel, 1024 x 768, drawn by the GE8300 through EGL. Nothing
+# more to say for it.
+
+# What device_info.txt guesses, put right. The chip by PortMaster's own name
+# for the A133P (device_info.txt's sun50iw10 is a133plus), with 1 GB.
+pm_device() {
+  DEVICE_NAME="$PM_NAME"
+  DEVICE_CPU="a133plus"
+  DEVICE_RAM=1
+  DISPLAY_WIDTH=1024
+  DISPLAY_HEIGHT=768
+  ASPECT_X=4
+  ASPECT_Y=3
+  DISPLAY_ORIENTATION=0
+}

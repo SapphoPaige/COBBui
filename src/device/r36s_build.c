@@ -1,0 +1,41 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/* The R36S's build and card (src/device/build.h): the Pixel 2's chip, a
+ * Cortex-A35 on the aarch64 devices' A53 baseline, its Diatom port the
+ * Pixel 2's with its keys (diatom/port/r36s.c), and the Pixel 2's card: MBR,
+ * R36SBOOT at 1, root A at 2, games at 3, root B at 4 (plastron's
+ * board/r36s/genimage.cfg and board/zyperos/post-image-slots.sh).
+ *
+ * Its helpers, the Pixel 2's, whose system it runs: Home (MENU+START,
+ * tools/zyhome.c, its FN from src/device/r36s_input.h), System Update,
+ * PortMaster's ports with portkeys over them (its MENU from its profile's
+ * table, its hardware tools/pkdev_r36s.c), NES Player 2's server, and your
+ * PICO-8's Shader and Border. */
+#include "build.h"
+
+const dev_build device_build_r36s = {
+	.id = "r36s",
+	.arch = "aarch64",
+	.mcpu = "cortex-a53",
+	.cpu = "cortex-a35",
+	/* Its own platform layer, src/device/r36s.c: the Pixel 2's with the
+	 * R36S's keys */
+	.backend = "r36s",
+	.diatom_port = "r36s",
+	.table = "mbr",
+	.part_boot = 1,
+	.part_root_a = 2,
+	.part_root_b = 4,
+	.part_games = 3,
+	.helpers = DEV_HELPER_PORTKEYS | DEV_HELPER_ZYHOME | DEV_HELPER_UPDATE | DEV_HELPER_P2D |
+	           DEV_HELPER_PORTS | DEV_HELPER_P8FX,
+	/* Its 640x480 panel as it scans: the Shader list's pictures for it, the
+	 * Pixel 2's (the payload gave it the Brick's 1024x768 ones, which the
+	 * launcher never asks for there, so the list showed none); and the
+	 * panels of the handhelds its image carries: the R36S Plus's 720x720,
+	 * the R46H's 1024x768 (board HL-R46H-V20; its V22's 640x480 is the
+	 * R36S's own) */
+	.shaderdemo = "640x480 720x720 1024x768",
+	/* Its joypad driver's gain for each direction (plastron's kernel patch
+	 * 8-px2-joypad-stick-tuning) */
+	.sticks = "rocknix",
+};

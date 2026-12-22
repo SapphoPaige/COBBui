@@ -1,0 +1,451 @@
+#!/bin/sh
+# ZyperOS, from the card's games partition, on both devices. ZyperOS's own files
+# live there, so it is updated by copying files onto the card.
+#
+# Started by init right after datapart has mounted the card, and in the
+# background: init waits for each sysinit line, and the rest of the
+# boot has nothing ZyperOS needs, so it carries on beside it.
+#
+# A card with no ZyperOS on it gets the copy this image carries first: on the
+# first boot of a freshly written card, and again whenever ZyperOS goes
+# missing from it (the partition wiped from a Mac, an update gone wrong).
+# And a card with an older ZyperOS than the image's gets it too: the installer's
+# system-only update writes a new image but leaves the card's games partition,
+# ZyperOS/ included, as it was. Never an older one over a newer, so a ZyperOS
+# copied onto the card by hand stays until an image newer than it comes.
+#
+# ZyperOS handles the power button itself (it saves a running game first), so
+# the Pixel 2's powerkey only runs when there is no ZyperOS on the card to do
+# it. The Brick's power key is the kernel's, and needs nothing.
+CARD=/mnt/SDCARD
+LAUNCH=$CARD/ZyperOS/launch.sh
+PID=/tmp/zyperos-loop.pid
+SEED=/usr/share/zyperos/card
+# The image's ZyperOS version as version_of gives it (below), written in by the
+# build (each board's post-build.sh) so a boot never reads the image's VERSION
+# file: that read cost 5 to 8 ms, the card's 1 ms, as the card's folder has
+# just been read for launch.sh (measured 2026-10-06). Empty in an image built
+# without a version, which then never copies over a card's ZyperOS.
+SEED_V=
+
+# The kernel's panic for a task stuck 60 s, set for the start by the kernel's
+# line (the Pixel 2's boot-prelude.cmd): off from the long writes to the card
+# on (a copy of ZyperOS, an update's switch), and once ZyperOS is starting,
+# so a slow card's long write never panics. Nothing where there is none.
+hung_panic_off() {
+	[ -w /proc/sys/kernel/hung_task_panic ] && echo 0 > /proc/sys/kernel/hung_task_panic
+}
+
+# The step this start is on, for the boot screen, which says it when a start
+# is slower than usual (the splash's slowline.h; ZyperOS's DESIGN.md 11.20),
+# and for the kernel's log, whose end crashlog reports after a restart: U1
+# System Update's switch, U2 the copy of ZyperOS (its own line and bar,
+# below), L1 ZyperOS starting, up to its first frame. datapart says C1 to C3.
+# Builtins only: L1 is every start's. And onto the start's marker on the
+# card, where plastron's crashlog made one (the Pixel 2's; it says why): a
+# line appended, so a start that loses its RAM before the home is still
+# reported with its step. The launcher removes the marker at its home's
+# first frame, and stop below at a clean stop.
+ZYSTART=$CARD/.plastron/starting.txt
+ZYSESSION=$CARD/.plastron/session.txt
+stage() {
+	echo "$1" 2> /dev/null > ${SPLASH_STAGE:-/tmp/splash-stage}
+	echo "zyboot: stage=$1" 2> /dev/null > ${KMSG:-/dev/kmsg}
+	[ -f "$ZYSTART" ] && echo "stage=$1" 2> /dev/null >> "$ZYSTART"
+}
+
+# The boot animation says what is going on while ZyperOS is copied, about a
+# minute on a Pixel 2: a line under the lockup and a bar that fills as the
+# card does (the splash's copy_start; ZyperOS's DESIGN.md 11.20). One line:
+# "setup" or "update", where to and from where, and the language the line is
+# in: MENU > Language's, which ZyperOS keeps on the card as well as in
+# theme.txt (its src/i18n.h, LANG_FILE), since a card whose boot.scr is
+# older than zylang keeps that boot.scr through System Update. None on a new
+# card, which is English until its first start asks. Written whole, then
+# renamed, so the splash never reads half of it; a device without that
+# splash does nothing with it.
+splash_copy() {
+	local f lang=
+	stage U2
+	for f in "$CARD"/.userdata/*/language; do
+		[ -f "$f" ] && read -r lang < "$f"
+		break
+	done
+	echo "$1 $CARD $SEED $lang" > /tmp/splash-copy.new && mv /tmp/splash-copy.new /tmp/splash-copy
+}
+
+# Around a copy of ZyperOS onto the card (seed, seed_staged): the device as
+# the board wants it for a copy, and a record of it on the boot partition.
+#
+# The CPU's ceiling first, SETUP_CPU_MAX in kHz from /etc/default/zyperos
+# (the Pixel 2's image sets it), read only here, so a boot with nothing to
+# copy never reads the file. The copy runs before rcS, under the kernel's
+# performance governor, so without one the CPU sits at its top clock the
+# whole time, though the copy waits on the card and not on it. Put back
+# after.
+#
+# Then the record: plastron's setuplog (the Pixel 2's), which writes the
+# copy's progress and the kernel's lines to zyperos-setup.txt on the boot
+# partition every second, so a copy that hangs leaves what led up to it where
+# a computer reads it. A device without it does without.
+CPU_MAX=/sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq
+SETUPLOG=/usr/sbin/setuplog
+cpu_was=
+setup_begin() {
+	SETUP_CPU_MAX=
+	[ -r /etc/default/zyperos ] && . /etc/default/zyperos
+	if [ -n "$SETUP_CPU_MAX" ] && [ -w $CPU_MAX ] && read -r cpu_was < $CPU_MAX; then
+		echo "$SETUP_CPU_MAX" > $CPU_MAX
+	fi
+	[ -x $SETUPLOG ] && $SETUPLOG start "$1"
+}
+setup_mark() { [ -x $SETUPLOG ] && $SETUPLOG mark "$@"; }
+setup_end() {
+	[ -x $SETUPLOG ] && $SETUPLOG stop "$1"
+	[ -n "$cpu_was" ] && echo "$cpu_was" > $CPU_MAX
+	cpu_was=
+}
+
+# Only ever adds: ZyperOS keeps its own state in ZyperOS/ (where it was, what
+# was playing), and the Roms, Bios and Saves folders may already hold the
+# player's files, so nothing on the card is removed but the one retired file
+# below, and nothing is replaced but ZyperOS's own files. launch.sh goes last, after a sync, so a copy cut
+# short leaves no launch.sh and the next boot starts it over; and device.sh,
+# which launch.sh sources, is copied with the rest before it, so a card with
+# launch.sh has its device.sh too.
+seed() {
+	splash_copy "${1:-setup}"
+	mkdir -p "$CARD/ZyperOS" || return 1
+	setup_mark "copying ZyperOS/"
+	for f in "$SEED/ZyperOS/"* "$SEED/ZyperOS/".[!.]*; do
+		[ -e "$f" ] || continue
+		[ "${f##*/}" = launch.sh ] && continue
+		cp -R "$f" "$CARD/ZyperOS/" || return 1
+	done
+	setup_mark "copying the card's other folders"
+	for d in "$SEED/"*; do
+		[ "${d##*/}" = ZyperOS ] && continue
+		cp -R "$d" "$CARD/" || return 1
+	done
+	setup_mark "copied; writing it all to the card (sync)"
+	# The files an older version left that this one doesn't: its notice, which
+	# moved to Licenses/ in 2.0.0, and the names cards had before ZyperOS had
+	# its own (Licenses/ZyperOS.md was another name), which a card updated
+	# from them would otherwise keep beside the new ones, and MP4's daemon
+	# by its old name (mp4d was muse until 1.1.0)
+	rm -f "$CARD/ZyperOS/THIRD-PARTY-LICENSES.md" "$CARD/Licenses/TortOS.md" \
+		"$CARD/ZyperOS/portmaster/libgl_TortOS.txt" "$CARD/ZyperOS/muse"
+	sync
+	cp "$SEED/ZyperOS/launch.sh" "$LAUNCH" || return 1
+	sync
+	echo "zyperos: ZyperOS copied onto the card" > /dev/kmsg
+}
+
+# The version in file $1 as one number in $v, or false when there is no file
+# or it is not a version: three numbers of up to three digits (1.4 is 1.4.0),
+# then maybe a pre-release after a "-", below the release of the same
+# numbers, as in System Update's su_version_cmp (src/sysupdate.c):
+#
+#   1.4.0          10040009999   the release
+#   1.4.0-rc.2     10040003002   its release candidates, in order
+#   1.4.0-kit.1    10040002001   a device's test kits, below the RCs
+#   1.4.0-test.1   10040001001   a test image, below both, so the first
+#                                kit or RC to reach its card replaces it
+#   1.4.0-beta.1   10040000001   any other: below all of them
+#
+# The kind is the suffix's text up to its first dot, its number what follows
+# the last one (none or not a number is 0, up to 999). su_version_cmp orders
+# two pre-releases by their letters, which agrees for kit and rc and for
+# numbers up to 9; here a test image is below them (a local build, never a
+# release, that the next kit or RC pushed over it has to replace) and rc.10
+# is above rc.9. No leading zeros in the three numbers, nor a fourth: ash
+# stops the whole script at an arithmetic error, 1.08 (octal) or 1.2.3.4.
+# 64-bit numbers: BusyBox's FEATURE_SH_MATH_64 and FEATURE_TEST_64, on both
+# devices. Builtins only: this runs at every boot, and a fork costs more than
+# the whole check.
+version_of() {
+	local s p a b c n r
+	v=
+	[ -f "$1" ] || return 1
+	s=
+	read -r s < "$1"
+	p=
+	case $s in *-*) p=${s#*-}; s=${s%%-*}; [ -n "$p" ] || return 1 ;; esac
+	case $s in *.*) ;; *) return 1 ;; esac
+	a=${s%%.*}; s=${s#*.}
+	b=${s%%.*}
+	case $s in *.*) c=${s#*.} ;; *) c=0 ;; esac
+	for n in "$a" "$b" "$c"; do
+		case $n in '' | *[!0-9]* | 0?* | ????*) return 1 ;; esac
+	done
+	r=9999
+	if [ -n "$p" ]; then
+		case $p in *.*) n=${p##*.} ;; *) n=0 ;; esac
+		case $n in '' | *[!0-9]*) n=0 ;; esac
+		while :; do case $n in 0?*) n=${n#0} ;; *) break ;; esac; done
+		case $n in ????*) n=999 ;; esac
+		case ${p%%.*} in
+		rc) r=$((3000 + n)) ;;
+		kit) r=$((2000 + n)) ;;
+		test) r=$((1000 + n)) ;;
+		*) r=$n ;;
+		esac
+	fi
+	v=$((((a * 1000 + b) * 1000 + c) * 10000 + r))
+}
+
+# Whether the image carries a newer ZyperOS than the card. A card with no
+# version has one older than any that says: every card written before
+# 2026-10-06, when the file began.
+newer_seed() {
+	[ -n "$SEED_V" ] || return 1
+	version_of "$CARD/ZyperOS/VERSION" || return 0
+	[ "$SEED_V" -gt "$v" ]
+}
+
+# System Update's switch has work to do: a staged update, a step back asked
+# for, a new version on trial, or a switch cut short. Builtins only, as
+# version_of: on most starts there is nothing, and the check is all it costs.
+update_pending() {
+	local f
+	[ -e "$CARD/ZyperOS.next/.ready" ] || [ -e "$CARD/ZyperOS/.trial" ] ||
+		[ -e "$CARD/ZyperOS.swap" ] || [ -e "$CARD/ZyperOS.bad" ] && return 0
+	[ ! -d "$CARD/ZyperOS" ] && [ -d "$CARD/ZyperOS.prev" ] && return 0
+	for f in "$CARD"/.userdata/*/update/rollback; do
+		[ -e "$f" ] && return 0
+	done
+	return 1
+}
+
+# The image's ZyperOS as a staged update: copied into ZyperOS.next, marked
+# ready with its version, and switched in by update-apply.sh, with the
+# card's other folders added as seed() adds them
+seed_staged() {
+	local d next=$CARD/ZyperOS.next
+	[ -f /usr/lib/zyperos/update-apply.sh ] || return 1
+	[ -f "$SEED/ZyperOS/VERSION" ] || return 1
+	rm -rf "$next"
+	splash_copy update
+	if ! cp -R "$SEED/ZyperOS" "$next"; then
+		rm -rf "$next"
+		return 1
+	fi
+	for d in "$SEED/"*; do
+		[ "${d##*/}" = ZyperOS ] && continue
+		cp -R "$d" "$CARD/" || return 1
+	done
+	sync
+	cp "$SEED/ZyperOS/VERSION" "$next/.ready" && sync || return 1
+	sh /usr/lib/zyperos/update-apply.sh "$CARD"
+	[ -f "$LAUNCH" ]
+}
+
+# The backlight at the player's brightness from here on (ZyperOS's
+# src/boottheme.h): the card's .userdata/<device>/boot-brightness, the
+# backlight's own value at the player's rung, which ZyperOS keeps there as
+# well as in theme.txt. On a card whose boot.scr is older than zybright the
+# splash lit the panel at the kernel's level; this brings it down before
+# the update or copy line and a charger's start. Each backlight within its
+# own maximum, the Brick's through its display engine; nothing without the
+# file (a card ZyperOS never started on) or with anything but a number.
+# ZyperOS's tools/bootbright-check.sh runs it on a scratch card, the two
+# places to write given in ZYPEROS_BACKLIGHTS and ZYPEROS_BRICK_BACKLIGHT.
+bright_keep() {
+	local f v b max
+	local lights=${ZYPEROS_BACKLIGHTS:-/sys/class/backlight}
+	local brick=${ZYPEROS_BRICK_BACKLIGHT:-/usr/lib/brick/backlight}
+	for f in "$CARD"/.userdata/*/boot-brightness; do
+		[ -f "$f" ] && read -r v < "$f" || continue
+		case $v in ''|0*|*[!0-9]*) continue ;; esac
+		if [ -x "$brick" ]; then
+			[ "$v" -le 255 ] && "$brick" "$v" &&
+				echo "zyperos: the backlight at $v, the player's" 2> /dev/null > /dev/kmsg
+			return
+		fi
+		for b in "$lights"/*; do
+			[ -f "$b/max_brightness" ] && read -r max < "$b/max_brightness" || continue
+			[ "$v" -le "$max" ] && echo "$v" > "$b/brightness" &&
+				echo "zyperos: the backlight at $v, the player's" 2> /dev/null > /dev/kmsg
+		done
+		return
+	done
+}
+
+# A device's start that stopped ZyperOS may say why in a report (the Brick's
+# init.d/brick, closed_report): copied to the top of the card's games
+# partition as zyperos-no-start.txt, which a computer shows, while /tmp is
+# gone at the next start. Written whole under another name and renamed over,
+# as crashlog writes its own. Kept until the player deletes it: the start
+# after the installer's Update works, and would lose it otherwise
+no_start_note() {
+	local note=${ZYPEROS_NO_START_NOTE:-/tmp/zyperos-no-start.txt}
+	local mounts=${ZYPEROS_MOUNTS:-/proc/mounts}
+	[ -s "$note" ] || return 0
+	grep -q " $CARD " "$mounts" 2> /dev/null || return 0
+	cp "$note" "$CARD/zyperos-no-start.new" && sync &&
+		mv "$CARD/zyperos-no-start.new" "$CARD/zyperos-no-start.txt" && sync &&
+		echo "zyperos: why it did not start is on the card, zyperos-no-start.txt" 2> /dev/null > /dev/kmsg
+}
+
+start() {
+	# A device's own start said ZyperOS can't run on this card (the Brick's
+	# init.d/brick, when its closed files are missing, the player's own copy
+	# the ZyperOS Installer adds): its splash says so, and nothing starts
+	if [ -f /tmp/zyperos-no-start ]; then
+		echo "zyperos: not started, $(cat /tmp/zyperos-no-start) is missing" > /dev/kmsg
+		no_start_note
+		return 0
+	fi
+	bright_keep
+	# A card from before ZyperOS had its own name keeps everything in TortOS/.
+	# Moved once, less the launcher and the launch.sh that knows the old
+	# paths, so the copy below comes in as on a card with no ZyperOS. The
+	# settings and states in .userdata are launch.sh's to move.
+	if [ ! -d "$CARD/ZyperOS" ] && [ -d "$CARD/TortOS" ]; then
+		mv "$CARD/TortOS" "$CARD/ZyperOS" &&
+			rm -f "$CARD/ZyperOS/launch.sh" "$CARD/ZyperOS/tortos.elf" &&
+			echo "zyperos: the card's TortOS/ is ZyperOS/ now" > /dev/kmsg
+	fi
+	# System Update (ZyperOS's update/apply.sh, from this image): a staged
+	# update goes in, a step back is taken, a version that did not start goes
+	# back. Before the copy below, which compares the card's version with
+	# the image's, and before anything from the card runs.
+	if [ -f /usr/lib/zyperos/update-apply.sh ] && update_pending; then
+		hung_panic_off
+		stage U1
+		sh /usr/lib/zyperos/update-apply.sh "$CARD"
+	fi
+	# launch.sh there, but not the launcher or its systems.cfg: the card check
+	# after a power-off (datapart) took a damaged file away, or a copy by hand
+	# was cut short. ZyperOS goes on again as on a card without it, below:
+	# only its own files are replaced. Two stats on every start.
+	if [ -f "$LAUNCH" ] && [ -f "$SEED/ZyperOS/zyperos.elf" ] &&
+	   { [ ! -f "$CARD/ZyperOS/zyperos.elf" ] || [ ! -f "$CARD/ZyperOS/systems.cfg" ]; }; then
+		echo "zyperos: ZyperOS's own files are missing from the card; copying it again" > /dev/kmsg
+		rm -f "$LAUNCH"
+	fi
+	if [ ! -f "$LAUNCH" ] && [ -f "$SEED/ZyperOS/launch.sh" ]; then
+		echo "zyperos: no ZyperOS on the card; copying it from the image" > /dev/kmsg
+		hung_panic_off
+		setup_begin setup
+		if seed; then
+			setup_end "done, ZyperOS is on the card"
+		else
+			echo "zyperos: couldn't copy ZyperOS onto the card" > /dev/kmsg
+			setup_end "the copy failed"
+		fi
+	elif [ -f "$LAUNCH" ] && newer_seed; then
+		echo "zyperos: the image carries a newer ZyperOS than the card; copying it" > /dev/kmsg
+		hung_panic_off
+		# As an update (ZyperOS's update/apply.sh): staged beside the card's,
+		# switched in, the card's kept as ZyperOS.prev, on trial. So a new
+		# system that does not start, and goes back to the one before
+		# (U-Boot's boot count, docs/updates.md), gets the folder that went
+		# with it back too. A card with no room for a second folder, or a
+		# copy that fails, gets it in place as before.
+		setup_begin update
+		if seed_staged; then
+			setup_end "done, the image's ZyperOS is on the card"
+		else
+			rm -f "$LAUNCH"
+			setup_mark "staged update not possible; copying in place"
+			if seed update; then
+				setup_end "done, the image's ZyperOS is on the card"
+			else
+				echo "zyperos: couldn't copy ZyperOS onto the card" > /dev/kmsg
+				setup_end "the copy failed"
+			fi
+		fi
+	fi
+	hung_panic_off
+	if [ -f "$LAUNCH" ]; then
+		stage L1
+		sh "$LAUNCH" < /dev/null > /dev/null 2>&1 &
+		echo $! > $PID
+		steady_memory < /dev/null > /dev/null 2>&1 &
+	else
+		echo "zyperos: no $LAUNCH; the splash stays and power works" > /dev/kmsg
+		[ -x /usr/sbin/powerkey ] &&
+			/usr/sbin/powerkey < /dev/null > /dev/null 2>&1 &
+	fi
+}
+
+# steady-memory.txt on the boot partition, PX2BOOT, which any computer shows
+# as a drive of its own, so a player can put it there before ZyperOS's first
+# start, or in the card's .userdata/pixel2 after it: then
+# /run/zyperos-steady-memory for this start, which ZyperOS's launcher and
+# Diatom read (ZyperOS's src/device/pixel2.c, plat_ram_idle, says what it
+# does). Any file whose name begins steady-memory, in any case: Windows
+# hides the .txt it adds, so a file named steady-memory.txt there is
+# steady-memory.txt.txt. In the background, after ZyperOS is on its way,
+# PX2BOOT read-only, mounted and let go at once: the start waits for none of
+# it. A card whose first partition is not FAT has nothing to say there.
+steady_memory() {
+	# CARD here is datapart's, the card's device (QEMU's /dev/vda), not
+	# this script's mount point: local, and in a job of its own anyway
+	local card=/dev/mmcblk0 part mnt=/run/zyperos-px2boot CARD= f found=
+	for f in /mnt/SDCARD/.userdata/pixel2/[Ss][Tt][Ee][Aa][Dd][Yy]-[Mm][Ee][Mm][Oo][Rr][Yy]*; do
+		[ -e "$f" ] && found='the card'
+	done
+	[ -r /etc/default/datapart ] && . /etc/default/datapart
+	[ -n "$CARD" ] && card=$CARD
+	case $card in
+	*[0-9]) part=${card}p1 ;;
+	*) part=${card}1 ;;
+	esac
+	if [ -z "$found" ] && [ -b "$part" ] && mkdir -p $mnt &&
+	   mount -t vfat -o ro,nosuid,nodev,noexec "$part" $mnt 2> /dev/null; then
+		for f in $mnt/[Ss][Tt][Ee][Aa][Dd][Yy]-[Mm][Ee][Mm][Oo][Rr][Yy]*; do
+			[ -e "$f" ] && found=PX2BOOT
+		done
+		umount $mnt
+	fi
+	rmdir $mnt 2> /dev/null
+	[ -n "$found" ] || return 0
+	: > /run/zyperos-steady-memory
+	echo "zyperos: steady-memory on $found: the DDR stays at its full rate" > /dev/kmsg
+}
+
+# At shutdown, ahead of init's TERM to everything: launch.sh first, or it
+# starts ZyperOS again the moment ZyperOS goes, then ZyperOS, MP4 and Diatom,
+# waiting up to 2 s for Diatom, which saves a running game on its TERM
+stop() {
+	local p kids said
+	if [ -f $PID ] && read p < $PID; then
+		# Its children too, read before it goes and they pass to init:
+		# launch.sh's Wi-Fi loop ran on after it, one more for every stop
+		# and start (five on a test device, 2026-11-04)
+		kids=$(pgrep -P "$p")
+		kill "$p" 2>/dev/null
+		[ -n "$kids" ] && kill $kids 2>/dev/null
+	fi
+	killall -TERM zyperos.elf mp4d diatom 2>/dev/null
+	for i in $(seq 1 20); do pidof diatom > /dev/null || break; sleep 0.1; done
+	# A clean stop is no start left unfinished (a power-off from the charging
+	# screen, before the home): no marker for crashlog to find. Nor a session
+	# that ended some other way: the session's marker, on a board whose
+	# crashlog makes one (its /etc/default/crashlog's SESSION), goes too
+	rm -f "$ZYSTART" "$ZYSESSION"
+	# What this stop did, on the card beside the marker, for a computer to
+	# read: an R36S powered off cleanly at the tutorial kept its marker, and
+	# its next start reported a start that never reached the home
+	# (2026-12-01, test.10; the kernel's log, where the lines above go, is
+	# lost with the power). Absent after a power-off: this never ran, or
+	# nothing it wrote reached the card. The last stop's alone: plastron's
+	# crashlog reads it at the next start (a clean stop, so a kernel log
+	# whose end the RAM lost is no reset) and lets it go.
+	if [ -d "${ZYSTART%/*}" ]; then
+		if [ -e "$ZYSTART" ]; then said="still there"; else said="gone"; fi
+		echo "stop at $(date '+%Y-%m-%d %H:%M:%S'), uptime $(cut -d' ' -f1 /proc/uptime) s: the start's marker $said" \
+			2> /dev/null > "${ZYSTART%/*}/shutdown.txt"
+	fi
+	# And the launcher's heartbeat, which launch.sh, stopped first above, no
+	# longer takes away: the shutdown's wait is not the launcher's (plastron's
+	# hwdog stops the chip's watchdog at its TERM, just after)
+	rm -f /run/zyperos-heartbeat
+}
+
+case "$1" in
+start) start ;;
+stop) stop ;;
+esac

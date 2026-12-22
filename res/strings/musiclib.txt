@@ -1,0 +1,80 @@
+# MP4's shelves (src/mp4lib.c): what MENU's Sort By row says for music,
+# books and videos; then why Album Art stopped early (src/mp4art.c).
+
+[musiclib.sort_artist]
+note = Sort By's value on the music shelf: by artist
+en = Artist
+zh-Hans = 艺人
+es = Artista
+pt-BR = Artista
+fr = Artiste
+de = Künstler
+ja = アーティスト
+it = Artista
+vi = Nghệ sĩ
+ko = 아티스트
+
+[musiclib.sort_album]
+note = Sort By's value on the music shelf: by album
+en = Album
+zh-Hans = 专辑
+es = Álbum
+pt-BR = Álbum
+fr = Album
+de = Album
+ja = アルバム
+it = Album
+vi = Album
+ko = 앨범
+
+[musiclib.sort_author]
+note = Sort By's value on the audiobooks shelf: by author
+en = Author
+zh-Hans = 作者
+es = Autor
+pt-BR = Autor
+fr = Auteur
+de = Autor
+ja = 著者
+it = Autore
+vi = Tác giả
+ko = 작가
+
+[musiclib.sort_title]
+note = Sort By's value on the audiobooks and videos shelves: by title
+en = Title
+zh-Hans = 标题
+es = Título
+pt-BR = Título
+fr = Titre
+de = Titel
+ja = タイトル
+it = Titolo
+vi = Tên
+ko = 제목
+
+[musiclib.sort_folder]
+note = Sort By's value on the videos shelf: by folder
+en = Folder
+zh-Hans = 文件夹
+es = Carpeta
+pt-BR = Pasta
+fr = Dossier
+de = Ordner
+ja = フォルダ
+it = Cartella
+vi = Thư mục
+ko = 폴더
+
+[musiclib.art_no_network]
+note = Under the Album Art heading: three albums in a row failed, so the run stopped
+en = The network stopped answering
+zh-Hans = 网络停止响应
+es = La red dejó de responder
+pt-BR = A rede parou de responder
+fr = Le réseau ne répond plus
+de = Das Netzwerk antwortet nicht mehr
+ja = ネットワークが応答しなくなりました
+it = La rete ha smesso di rispondere
+vi = Mạng không còn phản hồi
+ko = 네트워크 응답이 끊겼습니다

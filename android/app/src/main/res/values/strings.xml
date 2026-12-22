@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" comment=" App name, please do not translate " translatable="false">COBBui Installer</string>
+    <string name="write_finished" comment="Notification title when the write operation is successful">Write finished</string>
+    <string name="success_notif_content_text" comment=" Notification title when the write operation is successful. Parameters: filename, device name">%1$s successfully written to %2$s</string>
+    <string name="write_failed" comment="Notification title when a non-recoverable error occurs">Write failed</string>
+    <string name="action_required" comment="Notification title when a recoverable error occurs">Action required</string>
+    <string name="notif_channel_job_progress_desc" comment="Notification channel description for long-running job progress, shown in Android settings">Used to show the progress of the current job</string>
+    <string name="notif_channel_job_progress_name" comment=" Notification channel name for long-running job progress, shown in Android settings">Job progress</string>
+    <string name="notif_channel_job_result_desc" comment=" Notification channel description for job outcome notifications, shown in Android settings">Used to show a completed job outcome</string>
+    <string name="notif_channel_job_result_name" comment=" Notification channel name for job outcome notifications, shown in Android settings">Job outcome</string>
+    <string name="notification_write_progress_title" comment=" Notification title used for long-running job status">Writing image…</string>
+    <string name="notification_verify_progress_title" comment=" Notification title used for long-running job status">Verifying image…</string>
+    <string name="notification_write_no_notifications_text" comment=" Notification content for long-running job status, used when the user has not granted the notification permission. The first parameter will be replaced with the source file name, the second one with the USB stick name">Enable notifications for progress • Writing %1$s to %2$s</string>
+    <string name="notification_write_tap_for_progress_text" comment=" Notification content for long-running job status, used when the user has granted the notification permission but no progress info is available. The first parameter will be replaced with the source file name, the second one with the USB stick name">Tap for progress • Writing %1$s to %2$s</string>
+    <string name="notification_write_progress_content" comment=" Notification content: &quot;{file name} to {device name}&quot;, used when the user has granted the notification permission; The notification title will be: &quot;Writing image…&quot; and this string will show up right below it.">%1$s to %2$s</string>
+    <string name="notification_verify_progress_content" comment=" Notification content: &quot;{device name} against {file name}&quot;, used when the user has granted the notification permission; The notification title will be: &quot;Verifying image…&quot; and this string will show up right below it.">%1$s against %2$s</string>
+    <string name="unknown_filename" comment="Placeholder file name">Unknown file name</string>
+    <string name="permission_denied_for_usb_device" comment="Displayed in a toast when the usb permission is denied">"Permission denied for USB device %1$s"</string>
+    <string name="usb_permission_request_failed" comment="Displayed in a toast when Android refuses to show the USB permission prompt">Android refused to ask for USB access. If COBBui Installer is running in a work profile, second space or as a dual app, try running it from the main profile.</string>
+    <string name="about" comment="Menu option that opens the about page">About</string>
+    <string name="writing_image" comment="Title of the progress page while an image is being written">Writing image</string>
+    <string name="no_thanks" comment="Button to reject receiving notifications">No, thanks</string>
+    <string name="i_did_not_unplug_it" comment="Title of the card that, when a USB disconnection is detected, teaches the user how it could have happened inadvertently">I did not unplug it!</string>
+    <string name="how_did_this_happen" comment="Title of the card that, when a recoverable error occurs, teaches the user why it could have happened">How did this happen?</string>
+    <string name="perhaps_your_usb_port_is_dirty" comment="Message of the card that, when a USB disconnection is detected, teaches the user how it could have happened inadvertently">Perhaps your USB port is dirty, your adapter is defective, or your device can\'t provide enough electrical power. Consider trying a different adapter or device.</string>
+    <string name="usb_drives_are_unreliable" comment="Message of the card that, when a recoverable error occurs, teaches the user why it could have happened">USB drives are unreliable, and Android doesn\'t grant enough permissions to recover automatically. We have to make do with what we have!</string>
+    <string name="this_is_unexpected_it_s_probably_a_bug_please_report_it" comment="Message of the card about a recoverable unknown error">This is unexpected, it\'s probably a bug. Please report it!</string>
+    <string name="to_recover_unplug" comment="Text that explains what to do when a recoverable error has occurred">To recover, unplug your USB drive, plug it back in and grant the permission to access it again.</string>
+    <string name="representation_of_the_required_steps" comment="Textual description (for accessibility purposes) of the graphic that shows the required steps to recover from a recoverable error">Representation of the required steps: unplug, reconnect, grant permission</string>
+    <string name="plug_in_the_same_usb" comment="Message displayed when a user tries to recover from a recoverable error but plugs in a different USB device">Plug in the same USB device you used before!</string>
+    <string name="usb_device_reconnected_resuming" comment="Message displayed in a toast when the write operation is successfully resumed">USB device reconnected, resuming</string>
+    <string name="the_device_is_not_responding" comment="Error message">The device is not responding</string>
+    <string name="missing_permission_to_access_the_usb_device" comment="Error message">Missing permission to access the USB device</string>
+    <string name="the_usb_drive_is_too_large" comment="Error message">The USB drive is too large and COBBui Installer does not support it.</string>
+    <string name="no_medium_in_usb_drive" comment="Error message">No storage medium found in the USB drive. If it\'s a card reader, make sure a memory card is inserted.</string>
+    <string name="the_image_is_is_larger_than_the_device" comment="Error message; parameters are the image file size and the device size">The image (%1$s) is larger than the device (%2$s)</string>
+    <string name="could_not_open_the_source_file" comment="Error message">Could not open the source file</string>
+    <string name="an_unknown_error_occurred" comment="Error message; parameter is the underlying error message">An unknown error occurred: %1$s</string>
+    <string name="the_usb_drive_was_unplugged" comment="Error message">The USB drive was unplugged</string>
+    <string name="the_usb_drive_stopped_responding" comment="Error message">The USB drive stopped responding</string>
+    <string name="the_usb_device_content_does_not_match_the_image" comment="Error message displayed when the verification failed">The USB device content does not match the image</string>
+    <string name="service_timeout_message" comment="Error message displayed when the background write service does not send any progress updates for a suspiciously long time. In this case, the app assumes the service got stuck and prompts the user to try again.">The writing process seems to have gotten stuck. Please try again.</string>
+    <string name="worker_null_device_error" comment="Error message displayed when users get a mysterious NullPointerException while starting a new write. The original translation tries to give the user a general idea of the issue without being too technical.">A write attempt was started but unfortunately some info got lost along the way. Please try again.</string>
+</resources>

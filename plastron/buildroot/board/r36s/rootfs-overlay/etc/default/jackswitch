@@ -1,0 +1,13 @@
+# The R36S's sound output (package/jackswitch): "Playback Mux" held at HP,
+# not moved by the headphone jack. HP is what ROCKNIX plays the R36S's
+# speaker on (DEVICE_PLAYBACK_PATH_SPK="HP", packages/hardware/quirks/devices/
+# Game Console R36S/001-device_config at its tag 20260901), and the
+# headphones too, so both outputs play; the R36S's own firmware holds its
+# "Playback Path" at SPK_HP the same way (351mp.service's fixvolume.sh) and
+# ships its jack-following audiopath.service turned off. The jack itself is
+# read (the device tree's line, active low as the stock tree has it), but
+# for the launcher's volume window, headphones and Audio Output only.
+# zy_audio=SPK in r36s-boot.txt tries the class D speaker path instead.
+# A clone board boots with zyaudio=JACK on the kernel's line, which follows
+# its jack over this (board/r36s/boot-prelude.cmd says why).
+OUTPUT=HP

@@ -1,0 +1,198 @@
+# A system's games (src/games.c): what the shelf says about the focused game
+# and the keys along the bottom.
+
+[games.no_games]
+note = The shelf's title line when the system has no games
+en = No games
+zh-Hans = 没有游戏
+es = No hay juegos
+pt-BR = Nenhum jogo
+fr = Aucun jeu
+de = Keine Spiele
+ja = ゲームがありません
+it = Nessun gioco
+vi = Không có trò chơi
+ko = 게임 없음
+
+[games.played]
+note = review: under the game's name: how long it was played; %s is a time (12h 34m). The translations name it with the Play Time term.
+en = Played %s
+zh-Hans = 已玩 %s
+es = Tiempo de juego: %s
+pt-BR = Tempo de jogo: %s
+fr = Temps de jeu : %s
+de = Spielzeit: %s
+ja = プレイ時間 %s
+it = Tempo di gioco: %s
+vi = Đã chơi %s
+ko = 플레이 %s
+
+[games.achievements]
+note = Under the game's name: achievements earned of the game's set (Achievements 4 / 54)
+en = Achievements %d / %d
+zh-Hans = 成就 %d / %d
+es = Logros %d / %d
+pt-BR = Conquistas %d / %d
+fr = Succès %d / %d
+de = Erfolge %d / %d
+ja = 実績 %d / %d
+it = Obiettivi %d / %d
+vi = Thành tích %d / %d
+ko = 도전 과제 %d / %d
+
+[games.resume]
+note = The hint by A: it goes on from where the game was left
+en = Resume
+zh-Hans = 继续
+es = Continuar
+pt-BR = Continuar
+fr = Reprendre
+de = Fortsetzen
+ja = 再開
+it = Riprendi
+vi = Chơi tiếp
+ko = 이어하기
+
+[games.play]
+note = The hint by A: it starts the game
+en = Play
+zh-Hans = 开始
+es = Jugar
+pt-BR = Jogar
+fr = Jouer
+de = Spielen
+ja = プレイ
+it = Gioca
+vi = Chơi
+ko = 실행
+
+[games.systems]
+note = The hint by B: back to the systems
+en = Systems
+zh-Hans = 系统
+es = Sistemas
+pt-BR = Sistemas
+fr = Systèmes
+de = Systeme
+ja = システム
+it = Sistemi
+vi = Hệ máy
+ko = 시스템
+
+[games.fresh]
+note = The hint by Y on a game with a resume point: start it from its beginning instead (the game's own saves stay)
+en = From the Start
+zh-Hans = 从头开始
+es = Desde el inicio
+pt-BR = Do início
+fr = Depuis le début
+de = Von vorn
+ja = 最初から
+it = Dall'inizio
+vi = Chơi từ đầu
+ko = 처음부터
+
+[games.details]
+note = The hint by X: the game's info screen
+en = Details
+zh-Hans = 详情
+es = Detalles
+pt-BR = Detalhes
+fr = Détails
+de = Details
+ja = 詳細
+it = Dettagli
+vi = Chi tiết
+ko = 상세 정보
+
+[games.open]
+note = The hint by A on a folder of games on a shelf: it opens the folder and shows its games
+en = Open
+zh-Hans = 打开
+es = Abrir
+pt-BR = Abrir
+fr = Ouvrir
+de = Öffnen
+ja = 開く
+it = Apri
+vi = Mở
+ko = 열기
+
+[games.view]
+note = The hint by A on a screenshot on the Screenshots shelf (Covers, Grid or List): it opens the picture on the whole screen. A verb. tight
+en = View
+zh-Hans = 查看
+es = Ver
+pt-BR = Ver
+fr = Voir
+de = Ansehen
+ja = 見る
+it = Vedi
+vi = Xem
+ko = 보기
+
+[games.back]
+note = The hint by B in a folder of games on a shelf: back to the folder it is in, or the shelf's top
+en = Back
+zh-Hans = 返回
+es = Volver
+pt-BR = Voltar
+fr = Retour
+de = Zurück
+ja = 戻る
+it = Indietro
+vi = Quay lại
+ko = 뒤로
+
+[games.to_list]
+note = The hint by START at a shelf's foot when it shows a grid of covers: START shows the shelf as a list of names (MENU > View's List)
+en = List
+zh-Hans = 列表
+es = Lista
+pt-BR = Lista
+fr = Liste
+de = Liste
+ja = リスト
+it = Elenco
+vi = Danh sách
+ko = 목록
+
+[games.to_grid]
+note = The hint by START at a shelf's foot when it shows covers in a row: START shows the shelf as a grid of covers (MENU > View's Grid)
+en = Grid
+zh-Hans = 网格
+es = Cuadrícula
+pt-BR = Grade
+fr = Grille
+de = Raster
+ja = グリッド
+it = Griglia
+vi = Lưới
+ko = 격자
+
+[games.to_covers]
+note = The hint by START at a shelf's foot when it shows the Video view: START shows its covers again (MENU > View's Covers; the Box Art term)
+en = Covers
+zh-Hans = 封面
+es = Carátulas
+pt-BR = Capas
+fr = Jaquettes
+de = Cover
+ja = パッケージ画像
+it = Copertine
+vi = Ảnh bìa
+ko = 표지
+
+
+[games.to_video]
+note = The hint by START at a shelf's foot when it shows a list: START shows the Video view next, the focused game's snap on the whole screen (MENU > View's Video)
+en = Video
+zh-Hans = 视频
+es = Video
+pt-BR = Vídeo
+fr = Vidéo
+de = Video
+ja = ビデオ
+it = Video
+vi = Video
+ko = 영상

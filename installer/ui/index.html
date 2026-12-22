@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COBBui Installer</title>
+<link rel="stylesheet" href="style.css">
+<!-- three.js for the handheld's model (3d/pixel2.js, the site's renderer),
+     from this folder: the CSP allows nothing else. Tauri hashes this inline
+     map into the CSP's script-src at build time, as it does every inline
+     script. A web view with no import maps or no WebGL shows the posters -->
+<script type="importmap">{ "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/examples/jsm/" } }</script>
+</head>
+<body>
+<header class="top" data-tauri-drag-region>
+	<picture data-tauri-drag-region>
+		<source srcset="mark.svg" media="(prefers-color-scheme: dark)">
+		<img class="logo" src="mark-light.svg" alt="COBBui" data-tauri-drag-region>
+	</picture>
+	<span class="product" data-tauri-drag-region>Installer</span>
+	<button class="chip" id="newer" hidden></button>
+	<span class="ver" id="ver" data-tauri-drag-region></span>
+</header>
+
+<!-- Where the player is: each step that applies to the choices made, the one
+     on screen, those done (a click goes back to one) and, past the review,
+     the write (app.js, renderTrack()) -->
+<nav class="track" id="track" aria-label="Steps"><ol id="track-list"></ol></nav>
+
+<!-- The steps, one on screen at a time, each one choice (app.js's FLOW): the
+     handheld, the card, what to do, the R36S's board, which COBBui, the
+     extras (the player's PICO-8, PortMaster for use without Wi-Fi), for an
+     erase the systems on the home, and the review that names the card and
+     its size before anything is written -->
+<div class="body">
+<main class="screen" id="main">
+	<div class="head">
+		<h1 id="step-title"></h1>
+		<p class="lede" id="step-sub"></p>
+	</div>
+
+	<!-- A card a device, from app.js's DEVICES, its picture to scale with
+	     the others (3d/devices.json, the site's list) and its name: every one
+	     (offered()), In testing under one no release carries. The chosen
+	     one's picture is its model, turning -->
+	<section class="step" data-step="device" hidden>
+		<div class="picks" data-group="device" role="radiogroup" aria-labelledby="step-title"></div>
+	</section>
+
+	<section class="step" data-step="card" hidden>
+		<div class="list" id="cards" role="radiogroup" aria-labelledby="step-title"></div>
+		<div class="empty" id="no-card">
+			<svg viewBox="0 0 32 40" aria-hidden="true"><path d="M5 2h15l9 9v25a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M10 6v7M14 6v7M18 6v7"/></svg>
+			<span><b id="no-card-title">Looking for cards</b><span id="no-card-what">Asking this computer for its removable disks.</span></span>
+		</div>
+	</section>
+
+	<section class="step" data-step="action" hidden>
+		<div class="list" data-group="action" role="radiogroup" aria-labelledby="step-title">
+			<button class="row" data-value="update" role="radio">
+				<span class="mark-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.05-4.95M19 4.5V8h-3.5"/></svg></span>
+				<span class="text"><b>Update card</b><span id="update-what">Keeps the games, music and saves.</span></span>
+			</button>
+			<button class="row erase" data-value="fresh" role="radio">
+				<span class="mark-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4z M12 10v4.5 M12 17v.2"/></svg></span>
+				<span class="text"><b>Erase and install</b><span>Erases everything on the card, then puts COBBui on it.</span></span>
+			</button>
+			<!-- A handheld's Flash Drive only: the update its handheld takes,
+			     into one folder on its card (drive.rs) -->
+			<button class="row" data-value="drive" role="radio" hidden>
+				<span class="mark-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg></span>
+				<span class="text"><b>Update over Flash Drive</b><span id="drive-what">Copies the update to the handheld's card.</span></span>
+				<span class="value" id="drive-value"></span>
+			</button>
+			<!-- A started card only: PICO-8 and PortMaster's file into its
+			     ZYPEROS volume, no system -->
+			<button class="row" data-value="add" role="radio" hidden>
+				<span class="mark-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+				<span class="text"><b id="add-title">Add PICO-8</b><span id="add-what">Writes no system. Keeps the rest.</span></span>
+			</button>
+		</div>
+	</section>
+
+	<!-- A device whose board is picked (the R36S): its board, for the panel
+	     its card drives (app.js, renderBoards(); the list is r36s.rs's) -->
+	<section class="step" data-step="board" hidden>
+		<div id="boards"></div>
+		<!-- A rumble motor the owner added to a genuine R36S, on the line the
+		     Powkiddy RGB20S has its own: zy_board=motor (app.js,
+		     renderMotor(); r36s.rs, MOTOR). Off until clicked; only for a
+		     board that can take one -->
+		<div class="group" id="motor-group" hidden>
+			<h2>Rumble motor</h2>
+			<div class="list">
+				<button class="row" id="motor-row" role="switch" aria-checked="false">
+					<span class="mark-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7h8v10H8z M5 9.5v5 M19 9.5v5 M3 11v2 M21 11v2"/></svg></span>
+					<span class="text"><b>A rumble motor added to this R36S</b><span id="motor-what">Only if you or a shop fitted one inside it.</span></span>
+					<span class="value" id="motor-value">Off</span>
+				</button>
+			</div>
+		</div>
+		<p class="hint" id="board-hint">If the screen stays black, pick another board and install again.</p>
+	</section>
+
+	<section class="step" data-step="source" hidden>
+		<div class="list" data-group="source" role="radiogroup" aria-labelledby="step-title">
+			<button class="row" data-value="release" role="radio">
+				<span class="mark-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg></span>
+				<span class="text"><b>Latest release</b><span id="release-what">Looking on GitHub</span></span>
+				<span class="value" id="release-value"></span>
+			</button>
+			<button class="row" data-value="file" role="radio">
+				<span class="mark-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6z M14 3.5v4h4"/></svg></span>
+				<span class="text"><b id="file-title">Image file</b><span id="file-what">An .img.xz or .img on this computer. You can drop one on this window.</span></span>
+				<span class="value" id="file-value">Choose</span>
+			</button>
+		</div>
+	</section>
+
+	<section class="step" data-step="extras" hidden>
+		<div class="group">
+			<h2>PICO-8</h2>
+			<!-- Optional: the PICO-8 for Raspberry Pi zip the player bought,
+			     read on this computer and copied to this card only, never
+			     downloaded or kept (app.js, renderPico8()) -->
+			<div class="list pico8">
+				<button class="row" id="pico8-row">
+					<span class="mark-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5h12v17H6z M8.5 6.5h7v6h-7z M8.5 16h3"/></svg></span>
+					<span class="text"><b id="pico8-title">Your PICO-8</b><span id="pico8-what">Optional. The PICO-8 for Raspberry Pi zip you bought. You can drop it here.</span></span>
+					<span class="value" id="pico8-value">Choose</span>
+				</button>
+				<button class="x" id="pico8-clear" title="Remove" aria-label="Remove the PICO-8 zip" hidden>&times;</button>
+			</div>
+		</div>
+
+		<!-- A device that runs ports, on an update or Add of a started card:
+		     PortMaster's own full installer, from PortMaster's latest release,
+		     into Roms/Ports/PortMaster-offline, where Install PortMaster on the
+		     Ports shelf takes it with no Wi-Fi (app.js, renderPortMaster();
+		     portmaster.rs). Off until clicked -->
+		<div class="group" id="pm-group" hidden>
+			<h2>PortMaster</h2>
+			<div class="list">
+				<button class="row" id="pm-row" role="switch" aria-checked="false">
+					<span class="mark-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10h16v9.5H4z M4 10l2.5-4.5h11L20 10 M12 5.5V10 M9.5 14h5"/></svg></span>
+					<span class="text"><b id="pm-title">PortMaster for use without Wi-Fi</b><span id="pm-what">Optional. Looking for PortMaster's latest release.</span></span>
+					<span class="value" id="pm-value">Off</span>
+				</button>
+			</div>
+		</div>
+		<!-- A device that runs ports, on a card whose first start is still to
+		     come: what to do for PortMaster then -->
+		<p class="hint" id="pm-later" hidden></p>
+	</section>
+
+	<!-- An erase only: which systems the home shows, all on as they ship,
+	     a box each in the home's order (app.js's SYSTEMS, renderSystems()).
+	     The card's first start sets MENU > Display > Home Systems from it;
+	     nothing is left off the card -->
+	<section class="step" data-step="systems" hidden>
+		<div class="group">
+			<div class="sys-head">
+				<h2 id="sys-systems-title">Systems</h2>
+				<span class="sys-count" id="sys-systems-count"></span>
+				<button class="link" type="button" data-sys="all" aria-label="Turn on every system">All</button>
+				<button class="link" type="button" data-sys="none" aria-label="Turn off every system">None</button>
+			</div>
+			<div class="list sys-list" id="sys-systems" role="group" aria-labelledby="sys-systems-title"></div>
+		</div>
+		<div class="group">
+			<div class="sys-head">
+				<h2 id="sys-apps-title">Engines and apps</h2>
+				<span class="sys-count" id="sys-apps-count"></span>
+				<button class="link" type="button" data-sys="all" aria-label="Turn on every engine and app">All</button>
+				<button class="link" type="button" data-sys="none" aria-label="Turn off every engine and app">None</button>
+			</div>
+			<div class="list sys-list" id="sys-apps" role="group" aria-labelledby="sys-apps-title"></div>
+		</div>
+		<p class="hint">Nothing is left off the card. A system that is off leaves the home, but its games still start from Favorites and Recents. Turn it on again in MENU &gt; Display &gt; Home Systems.</p>
+	</section>
+
+	<!-- Before anything is written: the card by name and size, each choice
+	     with a way back to it, what happens to the card, and for an erase a
+	     box to tick -->
+	<section class="step" data-step="review" hidden>
+		<div class="target">
+			<svg viewBox="0 0 32 40" aria-hidden="true"><path d="M5 2h15l9 9v25a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M10 6v7M14 6v7M18 6v7"/></svg>
+			<span class="text"><b id="review-name"></b><span id="review-detail"></span></span>
+			<span class="size" id="review-size"></span>
+		</div>
+		<div class="list summary" id="summary"></div>
+		<div class="what" id="review-box">
+			<p id="review-what"></p>
+			<label class="check" id="erase-row"><input type="checkbox" id="erase-check"><span id="erase-text"></span></label>
+		</div>
+		<p class="hint" id="review-hint"></p>
+	</section>
+</main>
+
+<!-- The write, and how it ended -->
+<section class="screen center" id="working" hidden>
+	<h1 id="working-title">Installing COBBui</h1>
+	<p class="sub" id="working-card"></p>
+	<ol class="steps" id="steps">
+		<li data-step="get"><i></i><span id="step-get">Download</span></li>
+		<li data-step="pico8" hidden><i></i><span>PICO-8</span></li>
+		<li data-step="portmaster" hidden><i></i><span>PortMaster</span></li>
+		<li data-step="write"><i></i><span>Write</span></li>
+		<li data-step="check"><i></i><span>Read back</span></li>
+		<li data-step="eject"><i></i><span>Eject</span></li>
+	</ol>
+	<div class="bar" role="progressbar" aria-labelledby="phase"><div id="bar-fill"></div></div>
+	<p class="phase" id="phase">Starting</p>
+	<p class="detail" id="detail"></p>
+	<button id="cancel">Stop</button>
+</section>
+
+<section class="screen center" id="finished" hidden>
+	<div class="zyper" id="zyper" aria-hidden="true">
+		<img class="rest" src="zyper.svg" alt="" width="120" height="116">
+		<img class="wrong" src="zyper-wrong.svg" alt="" width="120" height="116">
+		<img class="land" src="zyper-land.svg" alt="" width="120" height="116">
+	</div>
+	<h1 id="finished-title">Done</h1>
+	<p class="lead" id="finished-head"></p>
+	<p class="detail" id="finished-what"></p>
+	<button class="go" id="finished-back">Done</button>
+</section>
+
+</div>
+
+<footer class="bottom" id="bottom">
+	<button id="back">Back</button>
+	<p class="note" id="note" aria-live="polite"></p>
+	<button class="go" id="next" disabled>Next</button>
+</footer>
+
+<div class="drop" id="drop" hidden><span id="drop-what">Drop the card image to use it</span></div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ZyperOS: Custom Firmware for TrimUI, R36S &amp; Clones, Pixel 2</title>
+<meta name="description" content="Free, open-source custom firmware for TrimUI Brick, Brick Pro, Smart Pro and Smart Pro S, the R36S and its clones, GKD Pixel 2, RGB20S, G350 and RG35XX SP.">
+<link rel="canonical" href="https://zyperos.com/">
+<meta property="og:title" content="ZyperOS: custom firmware for the {{device_names}}">
+<meta property="og:description" content="A faster home for your {{device_names_or}}. Original animated system art, your game library, music, and more. Free and open source.">
+<meta property="og:url" content="https://zyperos.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ZyperOS">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://zyperos.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ZyperOS, custom firmware for retro handhelds: Pick up. Play on., beside five handhelds it runs on">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ZyperOS: custom firmware for the {{device_names}}">
+<meta name="twitter:description" content="Forty-five systems, PortMaster ports, box art and RetroAchievements, from a card you can take out.">
+<meta name="twitter:image" content="https://zyperos.com/og.png">
+<meta name="twitter:image:alt" content="ZyperOS, custom firmware for retro handhelds: Pick up. Play on., beside five handhelds it runs on">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#e6e4da" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111310" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://zyperos.com/#website",
+      "name": "ZyperOS",
+      "url": "https://zyperos.com/",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://zyperos.com/#tarik" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://zyperos.com/#tarik",
+      "name": "Tarik Caramanico",
+      "url": "https://github.com/tarikbc"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://zyperos.com/#software",
+      "name": "ZyperOS",
+      "applicationCategory": "GameApplication",
+      "applicationSubCategory": "Custom firmware for retro handhelds",
+      "operatingSystem": "{{device_list}}",
+      "description": "A fast, light firmware for the {{device_names}} that plays your whole retro library: up to forty-five systems, PortMaster ports, box art, RetroAchievements, and your music and videos, from a card you can take out at any time.",
+      "url": "https://zyperos.com/",
+      "image": "https://zyperos.com/og.png",
+      "screenshot": ["https://zyperos.com/img/shelf-n64.png", "https://zyperos.com/img/systems.png"],
+      "author": { "@id": "https://zyperos.com/#tarik" },
+      "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+      "softwareVersion": "1.1.2",
+      "releaseNotes": "https://zyperos.com/blog/zyperos-1-1-2/",
+      "inLanguage": ["en", "zh-Hans", "es", "pt-BR", "fr", "de", "ja", "it", "vi", "ko"],
+      "downloadUrl": "https://zyperos.com/download/",
+      "isAccessibleForFree": true,
+      "sameAs": ["https://github.com/tarikbc/ZyperOS"],
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600&display=swap">
+<style>
+/* Shared DESIGN.md tokens; mk/blog.py verifies parity with the blog. */
+
+:root {
+  --ground: #e6e4da; --surface: #f5f4ee; --raised: #d9d7cc; --edge: #c9c7bc; --track: #cfcdc2;
+  --text: #1a1c1a; --text-soft: #3d403e; --text-dim: #5a5d5a;
+  --accent: #bef23c; --on-accent: #111310; --accent-ink: #476b00;
+  --zshadow: drop-shadow(0 5px 12px rgb(17 19 16 / .18));
+  --lift: 0 18px 48px rgb(17 19 16 / .22);
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --font: Lexend, "Avenir Next", system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+}
+/* Salt & Pepper */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #111310; --surface: #1d201e; --raised: #303433; --edge: #3a3e3c; --track: #3f4341;
+    --text: #e4e2d8; --text-soft: #c3c3ba; --text-dim: #969998;
+    --accent: #bef23c; --on-accent: #111310; --accent-ink: #bef23c;
+    --zshadow: none;
+    --lift: 0 26px 70px rgb(0 0 0 / .55);
+    color-scheme: dark;
+  }
+}
+
+</style>
+
+<link rel="stylesheet" href="landing.css">
+<link rel="stylesheet" href="player-two.css">
+<!-- three.js from jsDelivr at a pinned version, minified by jsDelivr (three.js
+     ships no .min.js since r186): three.module.min.js imports ./three.core.js,
+     so that address is sent to three.core.min.js too -->
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js", "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.js": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/" } }</script>
+<script src="landing.js" defer></script>
+<script type="module" src="hero.js"></script>
+<script src="music.js" defer></script>
+<script src="player-two.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="gh" viewBox="0 0 16 16"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></symbol></svg>
+<a class="skip" href="#main">Skip to content</a>
+<!-- site-header active="Explore" current="location" -->
+<main id="main">
+<!--devices:data-->
+  <section class="hero in" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <a class="news-line" href="/blog/zyperos-1-1-2/"><b>New in 1.1.2</b><span class="news-text">Nine more handhelds, Sync and a second card</span><span aria-hidden="true">→</span></a>
+      <h1 class="compatibility"><span aria-hidden="true"></span>Custom firmware for the TrimUI Brick, Brick Pro, Smart Pro and Smart Pro S, the R36S, R36S Plus, R36H, R36XX and the R36S clones, the GKD Pixel 2, the Powkiddy RGB20S, the BatleXP G350, the R46H and the Anbernic RG35XX SP</h1>
+      <p class="hero-title" id="hero-title">Pick up.<br>Play on.</p>
+      <p class="hero-description">One system for 13 handhelds. It plays your whole library with its box art, keeps your saves the same on every handheld, and starts back in your game after you turn it off.</p>
+      <div class="cta">
+        <a class="button primary" href="/download/">Download ZyperOS <span aria-hidden="true">↓</span></a>
+        <a class="button social" href="https://github.com/tarikbc/ZyperOS"><svg class="mark" aria-hidden="true"><use href="#gh"/></svg><span class="label">GitHub</span><span class="count" hidden><img src="pixel/icons/star.png" width="76" height="76" alt=""><span class="label" data-count="stars"></span><span class="visually-hidden"> stars</span></span></a>
+        <a class="button social" href="https://discord.gg/Ust8sE22Tm"><img class="mark" src="pixel/icons/discord.png" width="80" height="80" alt=""><span class="label">Discord</span><span class="count" hidden><img src="pixel/icons/users.png" width="76" height="76" alt=""><span class="label" data-count="discord"></span><span class="visually-hidden"> people</span></span></a>
+      </div>
+      <p class="release-note">Free and open source, GPL-3.0. <a href="/blog/zyperos-1-1-2/">Version 1.1.2</a>, released December 18.</p>
+    </div>
+    <div class="hero-product">
+      <!--devices:hero-->
+    </div>
+  </section>
+
+  <section class="fit-section" id="handhelds" aria-labelledby="fit-title">
+    <div class="in">
+      <div class="section-heading"><h2 id="fit-title">Made for yours.<br>Thirteen handhelds.</h2><div><p>Pick yours: its page says what runs on it, what doesn't yet, and how to install ZyperOS on it.</p><a class="text-link" href="/handhelds/">All the handhelds <span aria-hidden="true">↗</span></a></div></div>
+      <ul class="hh-grid"><!--devices:cards--></ul>
+      <div class="board-callout">
+        <img src="pixel/icons/handheld.png" width="80" height="80" alt="">
+        <div><h3>An R36S, or a clone of one?</h3><p>Look under the back cover for the name printed on the board: R36S-V12, V21, V22, V30 and their kin. ZyperOS Installer lists the boards of the family, the clone boards among them, and Not sure if you cannot find the name.</p></div>
+        <a class="text-link" href="/handhelds/r36s/">Which board is mine? <span aria-hidden="true">↗</span></a>
+      </div>
+      <p class="small hh-ask">Yours is not here? <a href="/board/new?kind=idea">Ask for it on the Board</a>, or vote for it if someone already did.</p>
+    </div>
+  </section>
+
+  <section class="why-section" id="why" aria-labelledby="why-title">
+    <div class="in">
+      <div class="section-heading"><h2 id="why-title">Better than the card<br>it came with.</h2><div><p>What ZyperOS does that a stock card doesn't. Each one is in the guide, step by step.</p><a class="text-link" href="/blog/zyperos-guide/">See the full guide <span aria-hidden="true">↗</span></a></div></div>
+      <ul class="why-grid">
+        <li><img src="pixel/icons/power.png" width="80" height="80" alt=""><strong>2<span>s</span></strong><h3>Back in your game</h3><p>Turn it off mid-game. Press POWER, and you are back where you stopped in about 2 seconds, with nothing to wait through.</p></li>
+        <li><img src="pixel/icons/boxart.png" width="80" height="80" alt=""><strong>Box art</strong><h3>Found by the handheld</h3><p>Covers, names and video snaps from libretro, ScreenScraper and SteamGridDB, over Wi-Fi, with no computer.</p></li>
+        <li><img src="pixel/icons/floppy.png" width="80" height="80" alt=""><strong>Sync</strong><h3>Your saves everywhere</h3><p>Saves, save states and settings the same on your handhelds, your phone and your computer. No server, no account.</p></li>
+        <li><img src="pixel/icons/cart.png" width="80" height="80" alt=""><strong>1 press</strong><h3>PortMaster's ports</h3><p>PortMaster installs with one press from the menu, and the ports you add show on their own shelf.</p></li>
+        <li><img src="pixel/icons/folder.png" width="80" height="80" alt=""><strong>As is</strong><h3>Your card's games</h3><p>The roms folders of ArkOS, Knulli, ROCKNIX or ROGUE OS, with their art, read as they are. On a handheld with two slots, a second card too.</p></li>
+        <li><img src="pixel/icons/wifi.png" width="80" height="80" alt=""><strong>Wi-Fi</strong><h3>Updates and transfers</h3><p>System Update brings only what changed. File Transfer takes games from any browser, over Wi-Fi or the USB cable.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="tour-section" id="tour" aria-labelledby="tour-title">
+    <div class="in">
+      <div class="section-heading"><h2 id="tour-title">Feels right.<br>From the first press.</h2><p>Your library at the center.<br>Everything else, one press away.</p></div>
+      <div class="screen-tabs" aria-label="Choose a screen" hidden>
+        <button type="button" data-screen="home" aria-pressed="true">Home</button>
+        <button type="button" data-screen="library" aria-pressed="false">Library</button>
+        <button type="button" data-screen="theme" aria-pressed="false">Your style</button>
+        <button type="button" data-screen="music" aria-pressed="false">Music</button>
+        <button type="button" data-screen="menu" aria-pressed="false">Settings</button>
+      </div>
+      <div class="screen-story" id="themes">
+        <figure class="screen-frame"><img id="tour-image" src="img/systems.png" width="1024" height="768" alt="ZyperOS home with the new original PlayStation illustration." loading="lazy" decoding="async"></figure>
+        <div class="screen-description" aria-live="polite" aria-atomic="true"><span class="screen-index" aria-hidden="true">01 / 05</span><h3 id="screen-title">A familiar face. A whole new home.</h3><p id="screen-copy">Original animated art for every system. A cartridge slides in. A handheld comes to life.</p>
+          <a class="text-link" id="music-link" href="#music" hidden>Try the music player <span aria-hidden="true">↗</span></a>
+          <div class="screen-theme" aria-label="Screen appearance" hidden><button type="button" data-theme="light" aria-pressed="true">Light</button><button type="button" data-theme="dark" aria-pressed="false">Dark</button></div>
+        </div>
+      </div>
+      <p class="capture-note">Current launcher captures. Demo library. Games and game artwork are not included.</p>
+      <noscript><div class="fallback-screens"><img src="img/shelf-n64.png" width="1024" height="768" alt="Nintendo 64 library" loading="lazy"><img src="img/theme.png" width="1024" height="768" alt="Theme settings" loading="lazy"><img src="img/mp4.png" width="1024" height="768" alt="Music, video, and audiobook library" loading="lazy"></div></noscript>
+    </div>
+  </section>
+
+  <section class="systems-section in" id="systems" aria-labelledby="systems-title">
+    <div class="section-heading"><h2 id="systems-title">Old friends.<br>New moves.</h2><div><p>Original pixel art. Made for ZyperOS.<br>Every system has a little life of its own.</p><p class="small art-hint">Drag to explore. Select a system to see it move.</p><!--devices:systems--></div></div>
+    <div class="system-art" id="console-shelf" tabindex="0" role="group" aria-label="45 systems. Swipe, drag, or use the arrow keys to browse.">
+      <button class="art-button" type="button" data-art="PS1" aria-pressed="true" disabled><span class="art-image"><img src="art/PS1-still.png" width="256" height="256" alt="" loading="lazy" draggable="false"><canvas width="256" height="256" aria-hidden="true" hidden></canvas></span><span>PlayStation</span></button>
+      <button class="art-button" type="button" data-art="GBA" aria-pressed="false" disabled><span class="art-image"><img src="art/GBA-still.png" width="256" height="256" alt="" loading="lazy" draggable="false"><canvas width="256" height="256" aria-hidden="true" hidden></canvas></span><span>Game Boy Advance</span></button>
+      <button class="art-button" type="button" data-art="N64" aria-pressed="false" disabled><span class="art-image"><img src="art/N64-still.png" width="256" height="256" alt="" loading="lazy" draggable="false"><canvas width="256" height="256" aria-hidden="true" hidden></canvas></span><span>Nintendo 64</span></button>
+      <button class="art-button" type="button" data-art="NDS" aria-pressed="false" disabled><span class="art-image"><img src="art/NDS-still.png" width="256" height="256" alt="" loading="lazy" draggable="false"><canvas width="256" height="256" aria-hidden="true" hidden></canvas></span><span>Nintendo DS</span></button>
+      <button class="art-button" type="button" data-art="SNES" aria-pressed="false" disabled><span class="art-image"><img src="art/SNES-still.png" width="256" height="256" alt="" loading="lazy" draggable="false"><canvas width="256" height="256" aria-hidden="true" hidden></canvas></span><span>SNES</span></button>
+      <button class="art-button" type="button" data-art="DC" aria-pressed="false" disabled><span class="art-image"><img src="art/DC-still.png" width="256" height="256" alt="" loading="lazy" draggable="false"><canvas width="256" height="256" aria-hidden="true" hidden></canvas></span><span>Dreamcast</span></button>
+      <button class="art-button" type="button" data-art="3DO" aria-pressed="false" disabled><span class="art-image"><img src="art/3DO-still.png" width="256" height="256" alt="" loading="lazy" draggable="false"><canvas width="256" height="256" aria-hidden="true" hidden></canvas></span><span>3DO</span></button>
+      <button class="art-button" type="button" data-art="ARCADE" aria-pressed="false" disabled><span class="art-image"><img src="art/ARCADE-still.png" width="256" height="256" alt="" loading="lazy" draggable="false"><canvas width="256" height="256" aria-hidden="true" hidden></canvas></span><span>Arcade</span></button>
+      <button class="art-button" type="button" data-art="A2600" aria-pressed="false" disabled><span class="art-image"><img src="art/A2600-still.png" width="256" height="256" alt="" loading="lazy" draggable="false"><canvas width="256" height="256" aria-hidden="true" hidden></canvas></span><span>Atari 2600</span></button>
+      <button class="art-button" type="button" data-art="A5200" aria-pressed="false" disabled><span class="art-image"><img src="art/A5200-still.png" width="256" height="256" alt="" loading="lazy" draggable="false"><canvas width="256" height="256" aria-hidden="true" hidden></canvas></span><span>Atari 5200</span></button>
+      <button class="art-button" type="button" data-art="A7800" aria-pressed="false" disabled><span class="art-image"><img src="art/A7800-still.png" width="256" height="256" alt="" loading="lazy" draggable="false"><canvas width="256" height="256" aria-hidden="true" hidden></canvas></span><span>Atari 7800</span></button>
+      <button class="art-button" type="button" data-art="LYNX" aria-pressed="false" disabled><span class="art-image"><img src="art/LYNX-still.png" width="256" height="256" alt="" loading="lazy" draggable="false"><canvas width="256" height="256" aria-hidden="true" hidden></canvas></span><span>Atari Lynx</span></button>
+      <button class="art-button" type="button" data-art="AW" aria-pressed="false" disabled><span class="art-image"><img src="art/AW-still.png" width="256" height="256" alt="" loading="lazy" draggable="false"><canvas width="256" height="256" aria-hidden="true" hidden></canvas></span><span>Atomiswave</span></button>
+      <button class="art-button" type="button" data-art="COLECO" aria-pressed="false" disabled><span class="art-image"><img src="art/COLECO-still.png" width="256" height="256" alt="" loading="lazy" draggable="false"><canvas width="256" height="256" aria-hidden="true" hidden></canvas></span><span>ColecoVision</span></button>
+      <button class="art-button" type="button" data-art="DOOM" aria-pressed="false" disabled><span class="art-image"><img src="art/DOOM-still.png" width="256" height="256" alt="" loading="lazy" draggable="false"><canvas width="256" height="256" aria-hidden="true" hidden></canvas></span><span>Doom</span></button>
+      <button class="art-button" type="button" data-art="GW" aria-pressed="false" disabled><span class="art-image"><img src="art/GW-still.png" width="256" height="256" alt="" loading="lazy" draggable="false"><canvas width="256" height="256" aria-hidden="true" hidden></canvas></span><span>Game &amp; Watch</span></button>
+      <button class="art-button" type="button" data-art="GB" aria-pressed="false" disabled><span class="art-image"><img src="art/GB-still.png" width="256" height="256" alt="" loading="lazy" draggable="false"><canvas width="256" height="256" aria-hidden="true" hidden></canvas></span><span>Game Boy</span></button>
+      <button class="art-button" type="button" data-art="GBC" aria-pressed="false" disabled><span class="art-image"><img src="art/GBC-still.png" width="256" height="256" alt="" loading="lazy" draggable="false"><canvas width="256" height="256" aria-hidden="true" hidden></canvas></span><span>Game Boy Color</span></button>
+      <button class="art-button" type="button" data-art="GG" aria-pressed="false" disabled><span class="art-image"><img src="art/GG-still.png" width="256" height="256" alt="" loading="lazy" draggable="false"><canvas width="256" height="256" aria-hidden="true" hidden></canvas></span><span>Game Gear</span></button>
+      <button class="art-button" type="button" data-art="J2ME" aria-pressed="false" disabled><span class="art-image"><img src="art/J2ME-still.png" width="256" height="256" alt="" loading="lazy" draggable="false"><canvas width="256" height="256" aria-hidden="true" hidden></canvas></span><span>J2ME</span></button>
+      <button class="art-button" type="button" data-art="MAME" aria-pressed="false" disabled><span class="art-image"><img src="art/MAME-still.png" width="256" height="256" alt="" loading="lazy" draggable="false"><canvas width="256" height="256" aria-hidden="true" hidden></canvas></span><span>MAME</span></button>
+      <button class="art-button" type="button" data-art="MSX2" aria-pressed="false" disabled><span class="art-image"><img src="art/MSX2-still.png" width="256" height="256" alt="" loading="lazy" draggable="false"><canvas width="256" height="256" aria-hidden="true" hidden></canvas></span><span>MSX2</span></button>
+      <button class="art-button" type="button" data-art="NAOMI" aria-pressed="false" disabled><span class="art-image"><img src="art/NAOMI-still.png" width="256" height="256" alt="" loading="lazy" draggable="false"><canvas width="256" height="256" aria-hidden="true" hidden></canvas></span><span>NAOMI</span></button>
+      <button class="art-button" type="button" data-art="NEOGEO" aria-pressed="false" disabled><span class="art-image"><img src="art/NEOGEO-still.png" width="256" height="256" alt="" loading="lazy" draggable="false"><canvas width="256" height="256" aria-hidden="true" hidden></canvas></span><span>Neo Geo</span></button>
+      <button class="art-button" type="button" data-art="NEOCD" aria-pressed="false" disabled><span class="art-image"><img src="art/NEOCD-still.png" width="256" height="256" alt="" loading="lazy" draggable="false"><canvas width="256" height="256" aria-hidden="true" hidden></canvas></span><span>Neo Geo CD</span></button>
+      <button class="art-button" type="button" data-art="NGP" aria-pressed="false" disabled><span class="art-image"><img src="art/NGP-still.png" width="256" height="256" alt="" loading="lazy" draggable="false"><canvas width="256" height="256" aria-hidden="true" hidden></canvas></span><span>Neo Geo Pocket</span></button>
+      <button class="art-button" type="button" data-art="NGPC" aria-pressed="false" disabled><span class="art-image"><img src="art/NGPC-still.png" width="256" height="256" alt="" loading="lazy" draggable="false"><canvas width="256" height="256" aria-hidden="true" hidden></canvas></span><span>Neo Geo Pocket Color</span></button>
+      <button class="art-button" type="button" data-art="NES" aria-pressed="false" disabled><span class="art-image"><img src="art/NES-still.png" width="256" height="256" alt="" loading="lazy" draggable="false"><canvas width="256" height="256" aria-hidden="true" hidden></canvas></span><span>NES</span></button>
+      <button class="art-button" type="button" data-art="OPENBOR" aria-pressed="false" disabled><span class="art-image"><img src="art/OPENBOR-still.png" width="256" height="256" alt="" loading="lazy" draggable="false"><canvas width="256" height="256" aria-hidden="true" hidden></canvas></span><span>OpenBOR</span></button>
+      <button class="art-button" type="button" data-art="PICO8" aria-pressed="false" disabled><span class="art-image"><img src="art/PICO8-still.png" width="256" height="256" alt="" loading="lazy" draggable="false"><canvas width="256" height="256" aria-hidden="true" hidden></canvas></span><span>PICO-8</span></button>
+      <button class="art-button" type="button" data-art="PSP" aria-pressed="false" disabled><span class="art-image"><img src="art/PSP-still.png" width="256" height="256" alt="" loading="lazy" draggable="false"><canvas width="256" height="256" aria-hidden="true" hidden></canvas></span><span>PSP</span></button>
+      <button class="art-button" type="button" data-art="PKMINI" aria-pressed="false" disabled><span class="art-image"><img src="art/PKMINI-still.png" width="256" height="256" alt="" loading="lazy" draggable="false"><canvas width="256" height="256" aria-hidden="true" hidden></canvas></span><span>Pokémon Mini</span></button>
+      <button class="art-button" type="button" data-art="SCUMMVM" aria-pressed="false" disabled><span class="art-image"><img src="art/SCUMMVM-still.png" width="256" height="256" alt="" loading="lazy" draggable="false"><canvas width="256" height="256" aria-hidden="true" hidden></canvas></span><span>ScummVM</span></button>
+      <button class="art-button" type="button" data-art="32X" aria-pressed="false" disabled><span class="art-image"><img src="art/32X-still.png" width="256" height="256" alt="" loading="lazy" draggable="false"><canvas width="256" height="256" aria-hidden="true" hidden></canvas></span><span>Sega 32X</span></button>
+      <button class="art-button" type="button" data-art="SEGACD" aria-pressed="false" disabled><span class="art-image"><img src="art/SEGACD-still.png" width="256" height="256" alt="" loading="lazy" draggable="false"><canvas width="256" height="256" aria-hidden="true" hidden></canvas></span><span>Sega CD</span></button>
+      <button class="art-button" type="button" data-art="GENESIS" aria-pressed="false" disabled><span class="art-image"><img src="art/GENESIS-still.png" width="256" height="256" alt="" loading="lazy" draggable="false"><canvas width="256" height="256" aria-hidden="true" hidden></canvas></span><span>Sega Genesis</span></button>
+      <button class="art-button" type="button" data-art="SMS" aria-pressed="false" disabled><span class="art-image"><img src="art/SMS-still.png" width="256" height="256" alt="" loading="lazy" draggable="false"><canvas width="256" height="256" aria-hidden="true" hidden></canvas></span><span>Sega Master System</span></button>
+      <button class="art-button" type="button" data-art="SATURN" aria-pressed="false" disabled><span class="art-image"><img src="art/SATURN-still.png" width="256" height="256" alt="" loading="lazy" draggable="false"><canvas width="256" height="256" aria-hidden="true" hidden></canvas></span><span>Sega Saturn</span></button>
+      <button class="art-button" type="button" data-art="SG1000" aria-pressed="false" disabled><span class="art-image"><img src="art/SG1000-still.png" width="256" height="256" alt="" loading="lazy" draggable="false"><canvas width="256" height="256" aria-hidden="true" hidden></canvas></span><span>Sega SG-1000</span></button>
+      <button class="art-button" type="button" data-art="TIC80" aria-pressed="false" disabled><span class="art-image"><img src="art/TIC80-still.png" width="256" height="256" alt="" loading="lazy" draggable="false"><canvas width="256" height="256" aria-hidden="true" hidden></canvas></span><span>TIC-80</span></button>
+      <button class="art-button" type="button" data-art="PCE" aria-pressed="false" disabled><span class="art-image"><img src="art/PCE-still.png" width="256" height="256" alt="" loading="lazy" draggable="false"><canvas width="256" height="256" aria-hidden="true" hidden></canvas></span><span>TurboGrafx-16 and CD</span></button>
+      <button class="art-button" type="button" data-art="VECTREX" aria-pressed="false" disabled><span class="art-image"><img src="art/VECTREX-still.png" width="256" height="256" alt="" loading="lazy" draggable="false"><canvas width="256" height="256" aria-hidden="true" hidden></canvas></span><span>Vectrex</span></button>
+      <button class="art-button" type="button" data-art="VB" aria-pressed="false" disabled><span class="art-image"><img src="art/VB-still.png" width="256" height="256" alt="" loading="lazy" draggable="false"><canvas width="256" height="256" aria-hidden="true" hidden></canvas></span><span>Virtual Boy</span></button>
+      <button class="art-button" type="button" data-art="WS" aria-pressed="false" disabled><span class="art-image"><img src="art/WS-still.png" width="256" height="256" alt="" loading="lazy" draggable="false"><canvas width="256" height="256" aria-hidden="true" hidden></canvas></span><span>WonderSwan</span></button>
+      <button class="art-button" type="button" data-art="WSC" aria-pressed="false" disabled><span class="art-image"><img src="art/WSC-still.png" width="256" height="256" alt="" loading="lazy" draggable="false"><canvas width="256" height="256" aria-hidden="true" hidden></canvas></span><span>WonderSwan Color</span></button>
+    </div>
+    <div class="shelf-navigation" hidden><span class="small" data-shelf-count>45 systems to explore</span><div><button type="button" data-shelf-step="-1" aria-label="Previous systems" aria-controls="console-shelf">←</button><button type="button" data-shelf-step="1" aria-label="Next systems" aria-controls="console-shelf">→</button></div></div>
+    <details class="system-list"><summary>Explore all 45 systems <span aria-hidden="true">+</span></summary><ul class="chips">
+      <li data-system="A2600">Atari 2600</li><li data-system="GW">Game &amp; Watch</li><li data-system="COLECO">ColecoVision</li><li data-system="A5200">Atari 5200</li><li data-system="VECTREX">Vectrex</li><li data-system="SG1000">SG-1000</li><li data-system="NES">NES</li><li data-system="MSX2">MSX2</li><li data-system="A7800">Atari 7800</li><li data-system="SMS">Master System</li><li data-system="GB">Game Boy</li><li data-system="GENESIS">Genesis</li><li data-system="PCE">TurboGrafx-16 and CD</li><li data-system="LYNX">Atari Lynx</li><li data-system="GG">Game Gear</li><li data-system="NEOGEO">Neo Geo</li><li data-system="SNES">SNES</li><li data-system="SEGACD">Sega CD</li><li data-system="3DO">3DO</li><li data-system="DOOM">Doom</li><li data-system="32X">32X</li><li data-system="SATURN">Saturn</li><li data-system="VB">Virtual Boy</li><li data-system="PS1">PlayStation</li><li data-system="NEOCD">Neo Geo CD</li><li data-system="N64">Nintendo 64</li><li data-system="NGP">Neo Geo Pocket</li><li data-system="GBC">Game Boy Color</li><li data-system="WS">WonderSwan</li><li data-system="NGPC">Neo Geo Pocket Color</li><li data-system="DC">Dreamcast</li><li data-system="WSC">WonderSwan Color</li><li data-system="J2ME">J2ME</li><li data-system="GBA">Game Boy Advance</li><li data-system="SCUMMVM">ScummVM</li><li data-system="PKMINI">Pokémon Mini</li><li data-system="OPENBOR">OpenBOR</li><li data-system="NDS">Nintendo DS</li><li data-system="PSP">PSP</li><li data-system="PICO8">PICO-8</li><li data-system="TIC80">TIC-80</li><li data-system="ARCADE">Arcade</li><li data-system="MAME">MAME</li><li data-system="NAOMI">NAOMI</li><li data-system="AW">Atomiswave</li>
+    </ul><p class="small"><!--devices:systems-legend--><span data-line="systems-ports">Plus PortMaster ports on the {short}.</span> Speed varies by game and system.</p></details>
+  </section>
+
+  <section class="player-two" id="player-two" aria-labelledby="player-two-title">
+    <div class="in">
+      <div class="p2-heading">
+        <h2 id="player-two-title" data-line="p2-title">One {short}.<br>Two players.</h2>
+        <p data-needs="player2">Your friend brings the second controller.<br>It is already in their pocket.</p>
+      </div>
+
+      <div class="p2-stage">
+        <figure class="p2-handheld" data-p2-model="loading">
+          <div class="p2-pixel"><!--devices:player-two--></div>
+          <div class="p2-handheld-live">
+            <p data-line="p2-screen">{short} game screen</p>
+            <div class="p2-game-screen">
+              <div class="p2-game-fallback"><strong>Star trail</strong><span>Two players. One game.</span></div>
+              <canvas data-p2-screen="handheld" width="320" height="240" role="img" aria-label="Star Trail browser demo. Both screens show the same game." hidden></canvas>
+            </div>
+          </div>
+          <figcaption><span class="p2-player-dot p2-player-one"></span><strong>Player 1</strong><span>Plays automatically</span></figcaption>
+        </figure>
+
+        <div class="p2-game-info">
+          <h3>Try it together.</h3>
+          <p>You collect the green stars.<br>Player 1 collects the blue stars.</p>
+          <p class="p2-progress" data-p2-progress role="status" aria-live="polite">0 / 8 <span>stars</span></p>
+          <div class="p2-demo-actions" hidden>
+            <button type="button" class="p2-play" data-p2-play>Start demo <span aria-hidden="true">▷</span></button>
+            <button type="button" class="p2-reset" data-p2-reset>Reset</button>
+          </div>
+          <p class="p2-game-status" data-p2-status role="status">Enable JavaScript to play the demo.</p>
+        </div>
+
+        <figure class="p2-friend">
+          <div class="p2-phone" role="group" aria-label="Player 2 game and touch controls" aria-describedby="p2-demo-note p2-keyboard-help">
+            <i class="p2-phone-side p2-phone-action" aria-hidden="true"></i><i class="p2-phone-side p2-phone-volume" aria-hidden="true"></i><i class="p2-phone-side p2-phone-power" aria-hidden="true"></i>
+            <div class="p2-phone-glass">
+              <div class="p2-ios-status" aria-hidden="true"><span>9:41</span><i class="p2-island"></i><span class="p2-ios-icons"><i class="p2-signal"></i><i class="p2-wifi"></i><i class="p2-battery"></i></span></div>
+              <div class="p2-safari-address" aria-hidden="true"><span>aA</span><span>zyperos.local</span><span>↻</span></div>
+              <div class="p2-phone-bar"><strong>Player 2</strong><span>Star trail demo</span></div>
+              <div class="p2-game-screen p2-phone-game">
+                <div class="p2-game-fallback"><strong>Star trail</strong><span>Two players. One game.</span></div>
+                <canvas data-p2-screen="phone" width="320" height="240" role="img" aria-label="Star Trail browser demo. Control the green player with the buttons below." hidden></canvas>
+              </div>
+              <div class="p2-phone-pad">
+                <div class="p2-dpad" role="group" aria-label="Move Player 2">
+                  <button class="p2-key p2-up" type="button" data-p2-input="up" aria-label="Move up" disabled><span aria-hidden="true">▲</span></button>
+                  <button class="p2-key p2-left" type="button" data-p2-input="left" aria-label="Move left" disabled><span aria-hidden="true">◀</span></button>
+                  <span class="p2-dpad-center" aria-hidden="true"></span>
+                  <button class="p2-key p2-right" type="button" data-p2-input="right" aria-label="Move right" disabled><span aria-hidden="true">▶</span></button>
+                  <button class="p2-key p2-down" type="button" data-p2-input="down" aria-label="Move down" disabled><span aria-hidden="true">▼</span></button>
+                </div>
+                <div class="p2-face" role="group" aria-label="Player 2 actions">
+                  <button class="p2-key p2-round" type="button" data-p2-input="b" aria-label="B: pause or resume" disabled>B</button>
+                  <button class="p2-key p2-round" type="button" data-p2-input="a" aria-label="A: dash" disabled>A</button>
+                </div>
+                <button class="p2-key p2-select" type="button" data-p2-input="select" aria-label="Select: reset demo" disabled>Select</button>
+                <button class="p2-key p2-start" type="button" data-p2-input="start" aria-label="Start: play or pause" disabled>Start</button>
+              </div>
+              <p class="p2-phone-help">A Dash <span aria-hidden="true">·</span> B Pause</p>
+              <div class="p2-safari-tools" aria-hidden="true"><span>‹</span><span>›</span><svg viewBox="0 0 24 24"><path d="M8 8H5v13h14V8h-3M12 15V2m-4 4 4-4 4 4"/></svg><svg viewBox="0 0 24 24"><path d="M12 5C9 3 6 3 3 4v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1Zm0 0v15"/></svg><svg viewBox="0 0 24 24"><rect x="8" y="3" width="13" height="14" rx="2"/><path d="M16 17v4H3V8h5"/></svg></div>
+              <div class="p2-home-indicator" aria-hidden="true"></div>
+            </div>
+          </div>
+          <figcaption><span class="p2-player-dot p2-player-two"></span><strong>Player 2</strong><span>You control this one</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="p2-demo-note" id="p2-demo-note">
+        <p>This original browser game shows the two-controller idea. It does not use NES emulation or connect to a device.</p>
+        <p id="p2-keyboard-help" hidden>Focus the phone to use arrow keys. X dashes. Z pauses. Enter starts. R resets.</p>
+      </div>
+      <div class="p2-details">
+        <p><strong>Open. Scan. Play.</strong>Open Player 2 from the NES game menu. Your friend scans the code and plays in their browser.</p>
+        <p><strong>Wi-Fi or a cable.</strong><span data-line="p2-adapter">Phone play needs a USB Wi-Fi adapter. A computer can use a USB cable and keyboard.</span></p>
+        <div class="p2-guide"><a class="text-link" href="/blog/zyperos-player-2/">Set up Player 2 <span aria-hidden="true">↗</span></a><p>NES. Two players. No app to install.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="music-section" id="music" aria-labelledby="music-title">
+    <div class="in music-layout">
+      <div class="music-copy"><h2 id="music-title">Your music.<br>Back in your pocket.</h2><p data-line="music">Your {short} is a little MP3 and MP4 player, too. Load your albums, plug in headphones, and go.</p><p class="music-formats">Albums. Videos. Audiobooks.<br>Your files, along for the ride.</p><a class="text-link" href="/blog/zyperos-music-video/">Meet your new old-school player <span aria-hidden="true">↗</span></a></div>
+      <figure class="music-scene"><img class="retro-objects" src="music/retro-objects.png" width="1254" height="1254" alt="" loading="lazy"><!--devices:music--><figcaption>Same pocket. A different soundtrack.</figcaption></figure>
+      <div class="music-demo"><p class="mixtape-heading">Make a little mixtape.<span>Try the included menu music.</span></p>
+        <div class="album-shelf" aria-label="Choose a music preview">
+          <button class="album-card" type="button" data-track="starfall-island" data-title="Starfall Island" data-artist="John Oestmann" aria-label="Select Starfall Island by John Oestmann" aria-pressed="true" disabled><img src="music/starfall-island.svg" width="512" height="512" alt="Starfall Island preview sleeve: a moon over green island hills." loading="lazy" draggable="false"><span>Starfall Island</span></button>
+          <button class="album-card" type="button" data-track="napping-on-a-cloud" data-title="Napping on a Cloud" data-artist="congusbongus" aria-label="Select Napping on a Cloud by congusbongus" aria-pressed="false" disabled><img src="music/napping-on-a-cloud.svg" width="512" height="512" alt="Napping on a Cloud preview sleeve: cream clouds across a blue sky." loading="lazy" draggable="false"><span>Napping on a Cloud</span></button>
+          <button class="album-card" type="button" data-track="bossa-nova" data-title="Bossa Nova" data-artist="Joth" aria-label="Select Bossa Nova by Joth" aria-pressed="false" disabled><img src="music/bossa-nova.svg" width="512" height="512" alt="Bossa Nova preview sleeve: orange and yellow arches around a record." loading="lazy" draggable="false"><span>Bossa Nova</span></button>
+        </div>
+        <div class="music-player" hidden>
+          <div class="track-heading"><div aria-live="polite" aria-atomic="true"><h3 data-track-title>Starfall Island</h3><p data-track-artist>John Oestmann</p></div><div class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+          <div class="player-controls"><button class="track-skip" type="button" data-track-step="-1" aria-label="Previous track">‹</button><button class="track-play" type="button" aria-label="Play music preview"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 4v16l12-8z"/></svg></button><button class="track-skip" type="button" data-track-step="1" aria-label="Next track">›</button><div class="track-progress"><label class="visually-hidden" for="music-seek">Preview position</label><input id="music-seek" type="range" min="0" max="30" value="0" step="0.1" disabled><div class="track-times"><span data-track-time>0:00</span><span data-track-duration>0:30</span></div></div></div>
+          <p class="small music-status" role="status" hidden></p>
+        </div>
+        <audio id="music-audio" controls preload="none" src="music/starfall-island.mp3" aria-label="Starfall Island music preview"></audio>
+        <details class="music-credits"><summary>30-second previews. About the music <span aria-hidden="true">+</span></summary><p>The tracks come with ZyperOS under CC0. I made these cover illustrations for this preview.</p><p><a href="/blog/about-zyperos/#music">Starfall Island by John Oestmann</a><br><a href="/blog/about-zyperos/#music">Napping on a Cloud by congusbongus</a><br><a href="/blog/about-zyperos/#music">Bossa Nova by Joth</a></p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="install-section" id="install" aria-labelledby="install-title">
+    <figure class="in art-lineup"><img src="pixel/lineup.png" width="2080" height="370" loading="lazy" decoding="async" alt="Every handheld ZyperOS runs on, in pixel art on one shelf, each on its own home screen"></figure>
+    <div class="in install-layout"><div><p class="small">Your next power-on starts here.</p><h2 id="install-title">Install in<br>three steps.</h2><a class="button primary" href="/download/">Get ZyperOS <span aria-hidden="true">↓</span></a><p class="small installer-platforms">ZyperOS Installer for Windows, macOS, Linux and Android.</p></div>
+      <ol class="install-steps">
+        <li><span class="step-number">1</span><div><img class="step-icon" src="pixel/icons/laptop.png" width="80" height="80" alt=""><h3>Download ZyperOS Installer.</h3><p>For Windows, macOS or Linux. No computer? ZyperOS Installer for Android, by Jason3x, writes the card from a phone with a USB card reader.</p></div></li>
+        <li><span class="step-number">2</span><div><img class="step-icon" src="pixel/icons/sd.png" width="72" height="88" alt=""><h3>Write the card.</h3><p>Put the microSD card in your computer. Pick your handheld (and its board or screen panel, where it asks), then the card, then Erase and install.</p></div></li>
+        <li><span class="step-number">3</span><div><img class="step-icon" src="pixel/icons/power.png" width="80" height="80" alt=""><h3>Play.</h3><p>Put the card in the handheld and turn it on. The first start sets the card up in about a minute, then shows you each button.</p></div></li>
+      </ol>
+    </div>
+    <ul class="in safe-row">
+      <li><img src="pixel/icons/sd.png" width="72" height="88" alt=""><div><b>Your way back stays.</b> ZyperOS runs from its own microSD card. Take it out (a TrimUI starts its own system), or put back the card your handheld came with.</div></li>
+      <li><img src="pixel/icons/lock.png" width="80" height="80" alt=""><div><b>Back up first.</b> Erase and install erases the card you pick. Update card moves a card to another handheld and keeps your games and saves.</div></li>
+      <li><img src="pixel/icons/laptop.png" width="80" height="80" alt=""><div><b>Rather write it yourself?</b> Each handheld's card image is on the <a href="/download/">download page</a>, next to the installer.</div></li>
+    </ul>
+    <div class="in install-guide"><a class="text-link" href="/blog/install-custom-firmware-r36s/">Install on an R36S, step by step <span aria-hidden="true">↗</span></a><a class="text-link" href="/handhelds/">Each handheld's page has its own steps <span aria-hidden="true">↗</span></a></div>
+  </section>
+
+  <section class="trust-section" id="new" aria-labelledby="trust-title">
+    <div class="in">
+      <div class="section-heading"><h2 id="trust-title">Free, open,<br>and moving fast.</h2><div><p>ZyperOS is free and open source, with nothing locked behind a payment. A new version came out on November 22, December 6 and December 18.</p><a class="text-link" href="https://github.com/tarikbc/ZyperOS">The code on GitHub <span aria-hidden="true">↗</span></a></div></div>
+      <div class="trust-layout">
+        <div class="trust-new">
+          <h3>New in 1.1.2</h3>
+          <ul>
+            <li><img src="pixel/icons/handheld.png" width="80" height="80" alt=""><span><b>Nine more handhelds,</b> the R36S's clone boards among them.</span></li>
+            <li><img src="pixel/icons/floppy.png" width="80" height="80" alt=""><span><b>Sync:</b> your saves the same on every handheld, phone and computer.</span></li>
+            <li><img src="pixel/icons/sd.png" width="72" height="88" alt=""><span><b>A second card for games,</b> on two-slot handhelds such as the R36S.</span></li>
+            <li><img src="pixel/icons/pad.png" width="80" height="80" alt=""><span><b>Same Buttons:</b> player 2 on the handheld's own buttons.</span></li>
+            <li><img src="pixel/icons/cart.png" width="80" height="80" alt=""><span><b>More ports start:</b> 32-bit and desktop OpenGL ones.</span></li>
+            <li><img src="img/board-step-new.png" width="45" height="33" alt=""><span><b>Report a Bug</b> right from the handheld.</span></li>
+          </ul>
+          <div class="news-foot"><a class="text-link" href="/blog/zyperos-1-1-2/">What's new, with pictures <span aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/tarikbc/ZyperOS/releases/tag/v1.1.2">Release notes <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <div class="facts trust-numbers">
+          <a href="/download/"><img class="num-icon" src="pixel/icons/sd.png" width="72" height="88" alt=""><strong data-count="cards">–</strong><p>Cards written</p></a>
+          <a href="https://discord.gg/Ust8sE22Tm"><img class="num-icon" src="pixel/icons/discord.png" width="80" height="80" alt=""><strong data-count="discord">–</strong><p>On Discord</p></a>
+          <a href="https://github.com/tarikbc/ZyperOS"><img class="num-icon" src="pixel/icons/star.png" width="76" height="76" alt=""><strong data-count="stars">–</strong><p>GitHub stars</p></a>
+          <a href="https://github.com/tarikbc/ZyperOS/graphs/contributors"><img class="num-icon" src="pixel/icons/paw.png" width="80" height="80" alt=""><strong data-count="contributors">–</strong><p>Contributors</p></a>
+          <p class="fact-note">The Board counts these each hour.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="board-section" id="board" aria-labelledby="board-title">
+    <div class="in">
+      <div class="section-heading"><h2 id="board-title">Stuck? Found a bug?<br>Want something?</h2><div><p>Ask the people who play it on the Discord. Bugs and ideas go on the ZyperOS Board, where you vote and follow each one to your handheld.</p></div></div>
+      <div class="board-layout">
+        <div><a class="board-live" href="/board"><picture><source media="(prefers-color-scheme: dark)" srcset="/board/readme-dark.png"><img src="/board/readme.png" width="1280" height="700" loading="lazy" decoding="async" alt="The ZyperOS Board now: the most-wanted ideas by votes, and what is on its way"></picture></a><p class="small board-live-note">The Board as it is now: the most-wanted ideas, and what is on its way.</p></div>
+        <div>
+          <a class="join discord help-discord" href="https://discord.gg/Ust8sE22Tm"><img class="mark" src="pixel/icons/discord.png" width="80" height="80" alt=""><h3>Ask on the Discord</h3><p>A channel for each handheld, with its test builds. Ask, help, or show your setup.</p><span class="go">Join the Discord <span aria-hidden="true">↗</span></span></a>
+          <p class="board-how">On the handheld, <b>MENU &gt; About &gt; Report a Bug</b> opens the Board on your phone with your handheld and version filled in, and takes your logs along.</p>
+          <div class="cta"><a class="button primary" href="/board/new?kind=bug">Report a bug</a><a class="button social" href="/board/new?kind=idea">Suggest an idea</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="questions in" aria-labelledby="questions-title">
+    <div class="questions-side"><h2 id="questions-title">A few useful things.</h2><img class="art-room" src="pixel/room.png" width="1080" height="980" loading="lazy" decoding="async" alt="A pixel room at night: a TrimUI Brick and a Smart Pro on the desk, and Zyper on his rug"></div>
+    <div class="questions-list">
+      <details data-faq id="stock"><summary>Coming from another OS? <span aria-hidden="true">+</span></summary><p>ZyperOS reads EmulationStation folders, covers, favorites, and video snaps. Back up your card before installation.</p><a href="/blog/zyperos-add-games/">How to add your games</a></details>
+      <details data-faq><summary>Do I need a Wi-Fi adapter? <span aria-hidden="true">+</span></summary><p data-line="wifi-faq">On the Pixel 2, yes: it has no built-in Wi-Fi. Use a USB Wi-Fi adapter, which joins any Wi-Fi network, a hotspot from a phone, an Android handheld or a laptop too. Or use USB tethering from an Android phone or handheld, with no adapter. Box art and videos download over both; over USB tethering, a System Update download that stops waits for you instead of starting again by itself. File Transfer also works over a USB cable from your computer.</p></details>
+      <details data-faq><summary>What about updates? <span aria-hidden="true">+</span></summary><p>Use System Update over Wi-Fi or bring the update through USB File Transfer. The installer can also update your card and keep your games and saves.</p></details>
+      <details data-faq><summary>Is it really free? <span aria-hidden="true">+</span></summary><p>Yes, with nothing locked behind a payment. ZyperOS is open source, under the GNU GPL version 3.</p></details>
+      <details><summary>Built on good work. <span aria-hidden="true">+</span></summary><ul class="thanks">
+      <li><b>Eric Reinsmidt</b>, for <a href="/blog/thanks-eric/">TortOS</a>, its installer, plastron and Diatom, where ZyperOS's launcher, installer, Linux and emulator started.</li>
+      <li><b>ROCKNIX</b>, for the RK3326 kernel patches and the Pixel 2's and the R36S's device trees.</li>
+      <li><b>PortMaster</b>, for the ports and the runtimes they run on.</li>
+      <li><b>plorpOS</b> by Thwonp, for the DSperate wrapper and the FAKE-08 patches.</li>
+      <li><b>ROGUE OS</b> by Ninoh-FOX, for the Nintendo 64 and Dreamcast cores and settings I followed.</li>
+      <li><b>The libretro core authors</b>, whose emulators do the real work.</li>
+      <li><b>OpenBOR</b>, by Senile Team and the OpenBOR Team, for the OpenBOR shelf.</li>
+      <li><b>PPSSPP</b>, for the PSP shelf, and <b>tyrannotorus</b>, for <a href="/blog/about-zyperos/#built-on-open-source">Deadstation Portable</a>, whose ARM64 speedups the PSP runs with.</li>
+      <li><b>PrBoom</b>, <b>Gearcoleco</b> and <b>TIC-80</b>, for the Doom, ColecoVision and TIC-80 shelves.</li>
+      <li><b>zadpos</b>, for <a href="/blog/about-zyperos/#built-on-open-source">Sharp-Shimmerless</a> and its scanlines and grid, and <b>Timothy Lottes</b>, for his CRT shader, which the Shader row draws with.</li>
+      <li><b>Ten OpenGameArt composers</b>, for the free menu music, under CC0.</li>
+    </ul></details>
+    </div>
+  </section>
+
+  <section class="name-band" id="support" aria-labelledby="name-title">
+    <div class="in name-grid">
+      <figure class="zyper-photo"><img src="img/zyper-photo.jpg" width="600" height="800" alt="Zyper, my miniature schnauzer, sitting on the grass" loading="lazy" decoding="async"></figure>
+      <div><h2 id="name-title">Named after Zyper.</h2><p>ZyperOS is named after Zyper, my dog, who passed away. He was quick, light on his feet and full of energy, and that is what this system tries to be.</p><p>The name is also two words in one: zippy and hyper. Games start the moment you press A, the menus never make you wait, and the whole system is small enough to come up in about two seconds.</p><a class="text-link" href="/tip/">Support ZyperOS <span aria-hidden="true">↗</span></a></div>
+      <aside class="eric-card" id="thanks-eric"><img src="img/eric-reinsmidt.png" width="460" height="460" alt="Illustrated portrait of Eric Reinsmidt" loading="lazy" decoding="async"><div><h3>Thanks, Eric.</h3><p>I forked TortOS to build ZyperOS. Eric Reinsmidt's work gave me the starting point for the launcher, installer, Linux system and emulator frontend.</p><a class="text-link" href="/blog/thanks-eric/">Read my thank-you <span aria-hidden="true">↗</span></a></div></aside>
+    </div>
+  </section>
+</main>
+<footer class="in site-footer">
+  <div class="f-brand"><picture><source media="(prefers-color-scheme: dark)" srcset="img/lockup.png"><img src="img/lockup-light.png" width="1405" height="400" alt="ZyperOS" loading="lazy"></picture><p>Free and open source, GPL-3.0. Made in memory of Zyper.</p></div>
+  <nav aria-label="Footer">
+    <div><h2>ZyperOS</h2><a href="/download/">Download</a><a href="/handhelds/">Handhelds</a><a href="/blog/zyperos-guide/">Guide</a><a href="/blog/">Blog</a></div>
+    <div><h2>Community</h2><a href="https://github.com/tarikbc/ZyperOS"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#gh"/></svg>GitHub</a><a href="https://discord.gg/Ust8sE22Tm"><img src="pixel/icons/discord.png" width="80" height="80" alt="">Discord</a><a href="/board">The Board</a><a href="/tip/">Support</a></div>
+    <div><h2>About</h2><a href="/blog/about-zyperos/">About</a><a href="/blog/zyperos-guide/#license-and-name">License</a><a href="/blog/zyperos-guide/#license-and-name">Trademark</a></div>
+    <div class="f-langs"><h2>Language</h2><!--i18n:languages--></div>
+  </nav>
+</footer>
+</body>
+</html>

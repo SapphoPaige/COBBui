@@ -1,0 +1,72 @@
+# ZyperOS's web page moved to https://zyperos.com on 2026-11-07: Cloudflare
+# Pages builds it from main with mk/site.sh. GitHub Pages keeps the old
+# address, tarikbc.github.io/ZyperOS, as a forward to it. A project site on
+# GitHub Pages cannot send a server redirect, so every path there gets a page
+# that names zyperos.com as its canonical address and moves to it at once,
+# which search engines read as a permanent move. The repository's Pages
+# source stays "GitHub Actions".
+#
+# It served downloads.json too, the card images written, on an hourly
+# schedule. GitHub ran that schedule about 2.5 times a day (it delays
+# scheduled runs under load and drops some), so the Board counts the cards
+# itself now, from the releases, on its own timer (portal/src/github.js,
+# cardImageDownloads). The forward pages change only with this file.
+#
+# Not at each release: a release event runs this file as the release's
+# tagged commit has it, on the tag, and the github-pages environment deploys
+# from main alone ("Tag ... is not allowed to deploy to github-pages due to
+# environment protection rules"). Every run a release started failed so
+# (brick-kit-1, cores-2026-11-16, test/v1.1.1-memtest.2), and a ZyperOS
+# release starts none: the Release workflow publishes it with the job's
+# token, whose events start no workflow. The hourly run is the one that
+# works.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Forward to zyperos.com
+        run: |
+          mkdir -p _site
+          cat > _site/index.html <<'EOF'
+          <!doctype html>
+          <html lang="en">
+          <head>
+          <meta charset="utf-8">
+          <title>ZyperOS moved to zyperos.com</title>
+          <link rel="canonical" href="https://zyperos.com/">
+          <meta http-equiv="refresh" content="0; url=https://zyperos.com/">
+          <script>location.replace("https://zyperos.com/" + location.hash)</script>
+          </head>
+          <body>
+          <p>ZyperOS's web page moved to <a href="https://zyperos.com/">zyperos.com</a>.</p>
+          </body>
+          </html>
+          EOF
+          cp _site/index.html _site/404.html
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

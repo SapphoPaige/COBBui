@@ -1,0 +1,195 @@
+#!/bin/bash
+# SPDX-License-Identifier: MIT
+#
+# PortMaster's control.txt for ZyperOS, on every handheld that runs ports.
+# Every port sources it first, for where things are ($directory,
+# $controlfolder), how to run its helpers ($ESUDO, $GPTOKEYB) and the
+# controller (get_controls). What a handheld is (its name, its chip, its
+# screen, its sticks, its terminal) is its image's own file,
+# sd/<device>/portmaster.txt in ZyperOS's tree, for each handheld the image
+# runs, which mk/payload.sh puts in ZyperOS/portmaster/device.txt and this
+# sources (make check-pmdevice holds each to the handheld's profile).
+#
+# launch.sh copies this over Roms/Ports/PortMaster/control.txt before each
+# port runs: PortMaster's own install and updates write one for whichever
+# system they take this for, and none of theirs knows ZyperOS.
+#
+# The paths are the stock ones. plastron links /roms to /mnt/SDCARD/Roms, and
+# the card is exFAT, which matches names without regard to case, so the
+# /roms/ports every port names is the shelf's Roms/Ports.
+#
+# PortMaster and the runtimes every port runs on (libs/*.squashfs) are on the
+# system card, whichever card the port is on.
+controlfolder="/roms/ports/PortMaster"
+
+# $directory is where a port's script finds its own folder, beside it:
+# GAMEDIR="/$directory/ports/<its folder>". A port on the system card is in
+# Roms/Ports, /roms/ports. A port on the second card, which cardslot mounts
+# at /mnt/SDCARD2, is in the Ports folder of that card's games root
+# (roms/ports, ROMS/Ports, or ports at the card's top: src/card2lib.h), so
+# $directory is that root, taken from the script's own path: the way
+# PortMaster's own control.txt does it for a system that keeps ports on
+# either of two cards with PortMaster on one (PortMaster-GUI's
+# PortMaster/muos/control.txt, which takes the card from the script's path).
+# A port's script sits at the top of its card's Ports folder (the shelf
+# lists no deeper), so the root is the folder above the script's. On an
+# exFAT or FAT card, "ports" is that folder in any case, as on the system
+# card.
+directory="roms"
+pm_script=$(realpath "$0" 2> /dev/null)
+case $pm_script in
+/mnt/SDCARD2/*/*)
+  pm_script=${pm_script%/*}
+  directory=${pm_script%/*}
+  directory=${directory#/}
+  ;;
+esac
+unset pm_script
+
+# Everything runs as root here, so no sudo, and gptokeyb is told to kill its
+# program by number (-1) rather than through sudo.
+ESUDO=""
+ESUDOKILL="-1"
+ESUDOKILL2="-1"
+
+export SDL_GAMECONTROLLERCONFIG_FILE="$controlfolder/gamecontrollerdb.txt"
+SDLDBFILE="${SDL_GAMECONTROLLERCONFIG_FILE}"
+
+SDLDBUSERFILE="${HOME}/.config/SDL-GameControllerDB/gamecontrollerdb.txt"
+[ ! -f "${SDLDBUSERFILE}" ] && SDLDBUSERFILE="${controlfolder}/gamecontrollerdb.txt"
+
+# Which handheld this is, where one image runs more than one (the Brick's
+# runs the Brick Pro, the R36S's the R36S Plus, the R36H, the RGB20S and the
+# R46H):
+# the one the boot names, zyperos.handheld=ID on the kernel's line, a word of
+# its own, as the launcher wears its profile (src/profile.c). Empty for the
+# image's own handheld. The image's file below gives that handheld's facts.
+PM_HANDHELD=""
+pm_words=()
+read -r -a pm_words 2> /dev/null < /proc/cmdline
+for pm_word in ${pm_words[@]+"${pm_words[@]}"}; do
+  case "$pm_word" in
+    zyperos.handheld=*) PM_HANDHELD="${pm_word#zyperos.handheld=}"; break ;;
+  esac
+done
+unset pm_words pm_word
+
+# The image's own file (sd/<device>/portmaster.txt), first: its terminal
+# (CUR_TTY), its pad's name for PortMaster (PM_PARAM_DEVICE), what its video
+# needs said, and pm_device, its facts, for after device_info.txt below. And
+# where its pad needs them, its sticks (PM_ANALOG_STICKS) and its pad's
+# database line (PM_SDL_LINE): the R36S's. And PortMaster's own name for the
+# handheld (PM_BOARD), where PortMaster's device list has it. Each for the
+# handheld PM_HANDHELD names, where the image runs more than one.
+source /mnt/SDCARD/ZyperOS/portmaster/device.txt
+
+# PortMaster's name for the handheld, in the file PortMaster reads a
+# system's device name from, $HOME/.config/.DEVICE, before device_info.txt
+# below reads it too. PortMaster's GUI in its stable release
+# (2026.06.23-0015, the one its installers and pm-install.py put on the
+# card) reads none of the facts this control.txt gives: its harbourmaster
+# (hardware.py, new_device_info) takes the handheld from that file, and with
+# none, from the device tree's model, and looks its screen and sticks up in
+# its own list (HW_INFO). Its later releases (its beta, 2026.12.14-0830)
+# read the facts below instead. The Brick's model is TrimUI's own,
+# sun50iw10, which TrimUI's Smart Pro has too and which that list takes for
+# the Smart Pro: 1280 x 720 and two sticks. On the Brick, TrimUI's own system tells it by a file of
+# TrimUI's (/usr/trimui/res/lang/en.lang), muOS by its board name
+# (tui-brick), knulli by its knulli.board; a system that is none of them
+# tells it by this file. Where PortMaster's list has no such handheld (no
+# PM_BOARD), there is no name to give it: a file another handheld left on
+# this card goes.
+if [ -n "${HOME:-}" ]; then
+  if [ -n "${PM_BOARD:-}" ]; then
+    [ "$(cat "$HOME/.config/.DEVICE" 2> /dev/null)" = "$PM_BOARD" ] ||
+      { mkdir -p "$HOME/.config" && printf '%s\n' "$PM_BOARD" > "$HOME/.config/.DEVICE"; }
+  else
+    rm -f "$HOME/.config/.DEVICE"
+  fi
+fi
+
+# The Pixel 2's and the Brick's pads report the standard gamepad codes
+# (BTN_SOUTH, BTN_DPAD_UP, ...) and no axes: the Pixel 2's from ROCKNIX's
+# joypad driver, the Brick's from plastron's brick-pad, which sends the
+# Pixel 2's codes. SDL maps such a pad by itself (plastron's SDL2 is patched
+# to see a pad with no axes at all), so there is no database line to pick
+# out: an empty file, and SDL's own mapping. No sticks. A handheld whose pad
+# SDL's own mapping lays out otherwise, or that has sticks, gives its line
+# and its sticks in its own file (the R36S: its A cap sends BTN_EAST, and two
+# sticks), which go in the same file instead.
+#
+# The hotkey is SELECT, not guide: MENU is ZyperOS's in-game menu (portkeys),
+# BTN_TRIGGER_HAPPY1 on the Pixel 2, which SDL's mapping takes for no guide,
+# and BTN_MODE on the Brick and the R36S. SELECT + START closes a port.
+get_controls() {
+  ANALOGSTICKS=${PM_ANALOG_STICKS:-0}
+  LOWRES="N"
+  DEVICE=""
+  param_device="$PM_PARAM_DEVICE"
+  export HOTKEY="back"
+  export SDL_GAMECONTROLLERCONFIG_FILE="/tmp/gamecontrollerdb.txt"
+  if [ -n "${PM_SDL_LINE:-}" ]; then
+    printf '%s\n' "$PM_SDL_LINE" > /tmp/gamecontrollerdb.txt
+  else
+    : > /tmp/gamecontrollerdb.txt
+  fi
+  sdl_controllerconfig="${PM_SDL_LINE:-}"
+}
+
+source $controlfolder/device_info.txt
+source $controlfolder/funcs.txt
+
+# device_info.txt guesses from /etc/os-release and the device tree; these it
+# can't know or gets wrong here: ZyperOS, and the handheld as its own file
+# says it (DEVICE_NAME and the rest, pm_device below)
+CFW_NAME="ZyperOS"
+CFW_VERSION="$(cat /mnt/SDCARD/ZyperOS/VERSION 2> /dev/null || echo Unknown)"
+DEVICE_ARCH="aarch64"
+DEVICE_HAS_AARCH64="Y"
+# 32-bit ARM programs too where the system has their loader and libraries
+# (plastron's lib32, on the RK3326 handhelds), as device_info.txt tells it
+DEVICE_HAS_ARMHF="N"
+[ ! -e /lib/ld-linux-armhf.so.3 ] || DEVICE_HAS_ARMHF="Y"
+ANALOG_STICKS=${PM_ANALOG_STICKS:-0}
+pm_device
+
+GPTOKEYB2="$ESUDO env LD_PRELOAD=$controlfolder/libinterpose.${DEVICE_ARCH}.so $controlfolder/gptokeyb2 $ESUDOKILL2"
+GPTOKEYB="$ESUDO $controlfolder/gptokeyb $ESUDOKILL"
+
+# PortMaster's capabilities (DEVICE_CAPABILITIES), which it matches each
+# port's requirements against (harbourmaster's match_requirements), are
+# worked out by device_info.txt from its own guesses, before pm_device puts
+# the facts right: on the Smart Pro, a 2160 x 1280 screen (fb0's three pages)
+# with no sticks (sd/smartpro/portmaster.txt). So the ones that come from the
+# screen and the sticks are made again from the facts, by device_info.txt's
+# own rules (PortMaster-GUI's PortMaster/device_info.txt, DEVICE_INFO_VERSION
+# 0.2.9): the size and the shape as words, a 16:10 screen 16:9 too, hires at
+# 960 wide or 720 high, lowres under 640 or 480, wide from 3:2, square within
+# 5:4 either way, and analog_0 up to the number of sticks. The rest it found
+# (the chip, the GPU, the memory) stays as it is.
+pm_capabilities() {
+  local cap caps="" i
+  for cap in $DEVICE_CAPABILITIES; do
+    case "$cap" in
+      [0-9]*x[0-9]* | [0-9]*:[0-9]* | hires | lowres | wide | square | analog_[0-9]*) ;;
+      *) caps="$caps $cap" ;;
+    esac
+  done
+  caps="$caps ${DISPLAY_WIDTH}x${DISPLAY_HEIGHT} ${ASPECT_X}:${ASPECT_Y}"
+  [ "$ASPECT_X" -eq 16 ] && [ "$ASPECT_Y" -eq 10 ] && caps="$caps 16:9"
+  if [ "$DISPLAY_WIDTH" -ge 960 ] || [ "$DISPLAY_HEIGHT" -ge 720 ]; then
+    caps="$caps hires"
+  elif [ "$DISPLAY_WIDTH" -lt 640 ] || [ "$DISPLAY_HEIGHT" -lt 480 ]; then
+    caps="$caps lowres"
+  fi
+  if [ $((ASPECT_X * 10 / ASPECT_Y)) -ge 15 ]; then
+    caps="$caps wide"
+  elif [ $((DISPLAY_WIDTH * 100 / DISPLAY_HEIGHT)) -le 125 ] && [ $((DISPLAY_HEIGHT * 100 / DISPLAY_WIDTH)) -le 125 ]; then
+    caps="$caps square"
+  fi
+  for ((i = 0; i <= ${ANALOG_STICKS:-0}; i++)); do
+    caps="$caps analog_$i"
+  done
+  export DEVICE_CAPABILITIES="$(printf '%s\n' $caps | sort -u | tr '\n' ' ' | sed 's/[ \t]*$//')"
+}
+pm_capabilities

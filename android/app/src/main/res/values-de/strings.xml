@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unknown_filename">Unbekannter Dateiname</string>
+    <string name="write_finished">Schreiben abgeschlossen</string>
+    <string name="success_notif_content_text">%1$s wurde erfolgreich auf %2$s geschrieben</string>
+    <string name="write_failed">Schreiben fehlgeschlagen</string>
+    <!-- AndroidX Jetpack -->
+    <!-- Kotlin Standard Library -->
+    <!-- Material Components -->
+    <string name="notif_channel_job_result_desc" comment="Notification channel description">Zeigt Ergebnis einer erledigten Aufgabe</string>
+    <string name="notif_channel_job_result_name">Aufgabenergebnis</string>
+    <string name="notif_channel_job_progress_name">Aufgabenfortschritt</string>
+    <string name="notif_channel_job_progress_desc" comment="Notification channel description">Zeigt Fortschritt der aktuellen Aufgabe</string>
+    <string name="action_required">Aktion erforderlich</string>
+    <string name="notification_verify_progress_title">Verifiziere Abbild…</string>
+    <string name="notification_write_progress_title">Schreibe Abbild…</string>
+    <string name="permission_denied_for_usb_device">Zugriff auf USB-Gerät %1$s verweigert</string>
+    <string name="about">Über</string>
+    <string name="notification_write_progress_content">%1$s nach %2$s</string>
+    <string name="notification_verify_progress_content">%1$s gegen %2$s</string>
+    <string name="notification_write_no_notifications_text">Fortschrittsbenachrichtigungen aktivieren • Schreiben von %1$s nach %2$s</string>
+    <string name="notification_write_tap_for_progress_text">Für Fortschritt tippen • Schreiben von %1$s zu %2$s</string>
+    <string name="writing_image">Datenträgerabbild wird geschrieben</string>
+    <string name="no_thanks">Nein, danke</string>
+    <string name="this_is_unexpected_it_s_probably_a_bug_please_report_it">Dies ist unerwartet, es ist wahrscheinlich ein Fehler. Bitte melden!</string>
+    <string name="plug_in_the_same_usb">Schließen Sie dasselbe USB-Gerät an, das Sie zuvor verwendet haben!</string>
+    <string name="usb_device_reconnected_resuming">USB-Gerät wieder verbunden, wird fortgesetzt</string>
+    <string name="the_device_is_not_responding">Das Gerät reagiert nicht</string>
+    <string name="missing_permission_to_access_the_usb_device">Fehlende Berechtigung für den Zugriff auf das USB-Gerät</string>
+    <string name="the_image_is_is_larger_than_the_device">Das Datenträgerabbild (%1$s) ist größer als das Gerät (%2$s)</string>
+    <string name="the_usb_drive_is_too_large">Das USB-Laufwerk ist zu groß und wird von COBBui Installer nicht unterstützt.</string>
+    <string name="could_not_open_the_source_file">Die Quelldatei konnte nicht geöffnet werden</string>
+    <string name="an_unknown_error_occurred">Ein unbekannter Fehler ist aufgetreten: %1$s</string>
+    <string name="the_usb_drive_was_unplugged">Das USB-Laufwerk wurde entfernt</string>
+    <string name="the_usb_drive_stopped_responding">Das USB-Laufwerk reagiert nicht mehr</string>
+    <string name="the_usb_device_content_does_not_match_the_image">Der Inhalt des USB-Geräts stimmt nicht mit dem Datenträgerabbild überein</string>
+    <string name="i_did_not_unplug_it">Ich habe es nicht ausgesteckt!</string>
+    <string name="how_did_this_happen">Wie ist das passiert?</string>
+    <string name="perhaps_your_usb_port_is_dirty">Vielleicht ist Ihr USB-Anschluss verschmutzt, Ihr Adapter ist defekt oder Ihr Gerät kann nicht genügend Strom liefern. Erwägen Sie, einen anderen Adapter oder ein anderes Gerät auszuprobieren.</string>
+    <string name="usb_drives_are_unreliable">USB-Laufwerke sind unzuverlässig und Android gewährt nicht genügend Berechtigungen für eine automatische Wiederherstellung. Wir müssen mit dem auskommen, was wir haben!</string>
+    <string name="service_timeout_message">Der Schreibprozess scheint stecken geblieben zu sein. Bitte versuchen sie es erneut.</string>
+    <string name="to_recover_unplug">Trennen Sie zur Wiederherstellung Ihr USB-Laufwerk, schließen Sie es wieder an und erteilen Sie erneut die Berechtigung, darauf zuzugreifen.</string>
+    <string name="representation_of_the_required_steps">Darstellung der erforderlichen Schritte: Trennen, erneutes Verbinden, Berechtigung erteilen</string>
+    <string name="worker_null_device_error">Ein Schreibversuch wurde gestartet aber etwas ist schiefgelaufen. Bitte versuche es erneut.</string>
+</resources>

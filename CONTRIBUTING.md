@@ -1,0 +1,78 @@
+# Contributing to COBBui
+
+Thank you for helping. COBBui runs on handhelds people rely on, so every
+change aims at a correct system, not one that only seems to work.
+
+## Root cause, not workarounds
+
+Every fix goes at the root cause, done the way the platform does it.
+
+1. **Prove the cause first.** A log line, a measurement, a trace or the code
+   path that shows what goes wrong. Say whether it is proven or only likely.
+2. **Look at how others do it.** Upstream Linux and its drivers, the
+   handheld's stock firmware, and the other firmwares for it (NextUI, MinUI,
+   Knulli, ROCKNIX, muOS). Copy the proper mechanism, not a guess.
+3. **Fix that cause.** One owner for each job, the right order of events,
+   the right version of a driver or firmware.
+
+These are workarounds. They are not accepted as fixes:
+
+- a sleep, a delay or a grace period that only makes a race rarer
+- a retry loop around something that should not fail
+- a watch that restarts a stuck service, driver or device
+- an error that is caught and ignored
+- a clock, a limit or a size lowered by guess
+- a device name in a shared condition (device behavior lives in its own
+  files behind shared hooks; `make check-devices` runs devices-lint)
+- a check, a test or a warning turned off to make a change pass
+
+If the proper fix is not possible yet (no source, no hardware to test on),
+say so in the pull request: what the workaround is, why the proper fix has to
+wait, and what the proper fix is. A workaround is merged only with the
+maintainer's explicit OK, and it is named as one in its title.
+
+## Pull requests
+
+COBBui is a fork of ZyperOS. Changes to this fork go through GitHub: open an
+issue on [the COBBui issues](https://github.com/SapphoPaige/COBBui/issues) when
+one helps, and send a pull request. Changes meant for the upstream ZyperOS
+project go through [the upstream ZyperOS Board](https://zyperos.com/board) and
+the upstream repository instead.
+
+The template asks for the root cause, why the fix is the proper one, and
+whether any part is a workaround. A check (`.github/workflows/pr-body.yml`)
+refuses a pull request whose description leaves those out. For a new feature
+with nothing to fix, write "Not a fix" under Root cause.
+
+A change comes with its check: a new feature adds one for what it does, and a
+fix adds one that fails without it, or adds the case to a check that is
+already there (docs/building.md lists them all). If something can only be
+seen on a real handheld, say so in the pull request.
+
+Run the checks that cover what you change (`make check-<name>`; the Makefile
+lists them), and say in the pull request what you checked on a real handheld
+and what you did not. A pull request is ready to merge once `make preflight`
+passes on main with it merged (every check that usually takes under a
+minute, on every core: a few minutes); one that adds a handheld, or a row of
+one in a shared file, also runs `make check-handhelds`. The merge runs every
+check (docs/building.md, "Merging several pull requests").
+
+## The license of what you contribute
+
+COBBui is a fork of ZyperOS under the GPL, version 3, with the upstream
+additional terms in [NOTICE](NOTICE): the ZyperOS name, Zyper and the upstream
+logos stay with the upstream project, COBBui uses its own name and mascot
+(Cobb, a Cocker Spaniel), and the credits in the About screen are kept. By opening a pull request you
+agree that what you contribute is under the same license and the same terms.
+Code you bring in from another project keeps its own license: say which in
+the pull request, and add it to [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md).
+
+## Adding a device
+
+A new handheld follows [docs/porting.md](docs/porting.md): the steps in the
+order a port is done, which handheld to copy for each part, the files and
+checks of each step, and what makes a port mergeable. Open an issue on
+[the COBBui issues](https://github.com/SapphoPaige/COBBui/issues) first, with
+its chip, its boards and its stock firmware, and say what already works on a
+real unit. Every hardware fact in a port says where it
+comes from, and its device code stays in its own files.

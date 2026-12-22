@@ -1,0 +1,6 @@
+# ZyperOS welcomes every crawler, AI assistants and answer engines included.
+User-agent: *
+Allow: /
+Disallow: /cdn-cgi/
+
+Sitemap: https://zyperos.com/sitemap.xml

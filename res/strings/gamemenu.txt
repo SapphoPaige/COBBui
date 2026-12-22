@@ -1,0 +1,1857 @@
+# A game's menus (src/game_menu.c): the info screen X opens on the shelf, the
+# in-game menu MENU opens over a game, and the display modes both name
+# (src/app.h). Achievements and Controls are sysmenu.txt's.
+
+# ---- the game info screen ---------------------------------------------------
+
+[gamemenu.synopsis]
+note = The game info screen's row: what the game is about; A opens the text
+en = Synopsis
+zh-Hans = 简介
+es = Sinopsis
+pt-BR = Sinopse
+fr = Synopsis
+de = Beschreibung
+ja = あらすじ
+it = Trama
+vi = Tóm tắt
+ko = 게임 소개
+
+[gamemenu.synopsis_none]
+note = Synopsis' value when the scrape found no text. Begun with a capital.
+en = None
+zh-Hans = 无
+es = Ninguna
+pt-BR = Nenhuma
+fr = Aucun
+de = Keine
+ja = なし
+it = Nessuna
+vi = Không có
+ko = 없음
+
+[gamemenu.year]
+note = The game info screen's row: the year it came out
+en = Year
+zh-Hans = 年份
+es = Año
+pt-BR = Ano
+fr = Année
+de = Jahr
+ja = 発売年
+it = Anno
+vi = Năm
+ko = 출시 연도
+
+[gamemenu.genre]
+note = The game info screen's row
+en = Genre
+zh-Hans = 类型
+es = Género
+pt-BR = Gênero
+fr = Genre
+de = Genre
+ja = ジャンル
+it = Genere
+vi = Thể loại
+ko = 장르
+
+[gamemenu.file]
+note = The game info screen's row, the last of its facts: the game's file name on the card, with the brackets the shelf leaves out of the title ("Final Fantasy VII (USA) (Disc 1)"). Short: a long name slides beside it.
+en = File
+zh-Hans = 文件
+es = Archivo
+pt-BR = Arquivo
+fr = Fichier
+de = Datei
+ja = ファイル
+it = File
+vi = Tệp
+ko = 파일
+
+[gamemenu.discs]
+note = The game info screen's row under File, for a game on more than one disc (a set in a folder of its own, or an .m3u): how many discs it has, as a number. Short: its value sits beside it.
+en = Discs
+zh-Hans = 光盘数
+es = Discos
+pt-BR = Discos
+fr = Disques
+de = Discs
+ja = ディスク枚数
+it = Dischi
+vi = Đĩa
+ko = 디스크
+
+[gamemenu.delete]
+note = The game info screen's row under the art action: delete the game, its saves, states, cover and video (DESIGN.md 11.31). Also the heading of its question, wait and messages. tight: a row label beside no value
+en = Delete Game
+zh-Hans = 删除游戏
+es = Borrar juego
+pt-BR = Apagar jogo
+fr = Supprimer le jeu
+de = Spiel löschen
+ja = ゲームを削除
+it = Elimina gioco
+vi = Xóa trò chơi
+ko = 게임 삭제
+
+[gamemenu.delete_ask]
+note = The question Delete Game asks, wrapped into lines over its two answers; %s is the game's name as the shelf shows it. Says what goes and that it cannot be undone. tight: four lines of about 34 characters with a name of 20
+en = Delete %s? Its saves and states, cover and video go too. This cannot be undone.
+zh-Hans = 要删除 %s 吗？它的游戏存档、即时存档、封面和视频预览也会一并删除。此操作无法撤销。
+es = ¿Borrar %s? Sus partidas y estados guardados, su carátula y su video se borran con él. No se puede deshacer.
+pt-BR = Apagar %s? Os saves, save states, a capa e o vídeo dele vão junto. Não é possível desfazer.
+fr = Supprimer %s\u00a0? Ses sauvegardes, sauvegardes d'état, jaquette et vidéo partent avec lui. Impossible d'annuler.
+de = %s löschen? Spielstände, Speicherstände, Cover und Video werden mitgelöscht. Das lässt sich nicht rückgängig machen.
+ja = %s を削除しますか？セーブデータ、ステートセーブ、パッケージ画像、動画プレビューも削除されます。元に戻せません。
+it = Eliminare %s? Salvataggi, stati salvati, copertina e video se ne vanno con lui. Non si può annullare.
+vi = Xóa %s? Bản lưu, điểm lưu, ảnh bìa và video cũng bị xóa. Không thể hoàn tác.
+ko = %s 게임을 삭제할까요? 저장 데이터·상태 저장·표지·영상도 삭제됩니다. 되돌릴 수 없습니다.
+
+[gamemenu.delete_ask_port]
+note = Delete Game's question for a PortMaster port (the Ports shelf); %s is the port's name. A port keeps its saves inside its own folders, which go with it.
+en = Delete %s? Its folders go too, its saves with them. This cannot be undone.
+zh-Hans = 要删除 %s 吗？它的文件夹会一并删除，存档也在其中。此操作无法撤销。
+es = ¿Borrar %s? Sus carpetas se borran con él, y sus partidas con ellas. No se puede deshacer.
+pt-BR = Apagar %s? As pastas dele vão junto, com os saves. Não é possível desfazer.
+fr = Supprimer %s\u00a0? Ses dossiers partent avec lui, et ses sauvegardes avec eux. Impossible d'annuler.
+de = %s löschen? Seine Ordner werden mitgelöscht, mit den Spielständen darin. Das lässt sich nicht rückgängig machen.
+ja = %s を削除しますか？フォルダーとその中のセーブデータも削除されます。元に戻せません。
+it = Eliminare %s? Le sue cartelle se ne vanno con lui, salvataggi compresi. Non si può annullare.
+vi = Xóa %s? Các thư mục của nó cũng bị xóa, kèm theo bản lưu. Không thể hoàn tác.
+ko = %s 게임을 삭제할까요? 폴더와 저장 데이터도 삭제됩니다. 되돌릴 수 없습니다.
+
+[gamemenu.delete_yes]
+note = The yes answer to it, above Cancel.
+en = Delete
+zh-Hans = 删除
+es = Borrar
+pt-BR = Apagar
+fr = Supprimer
+de = Löschen
+ja = 削除
+it = Elimina
+vi = Xóa
+ko = 삭제
+
+[gamemenu.deleting]
+note = The one frame while the files go, under Delete Game.
+en = Deleting...
+zh-Hans = 正在删除…
+es = Borrando...
+pt-BR = Apagando...
+fr = Suppression…
+de = Wird gelöscht ...
+ja = 削除中…
+it = Eliminazione...
+vi = Đang xóa...
+ko = 삭제 중...
+
+[gamemenu.deleted]
+note = The message after it; %s is the room the card has back ("1.2 GB").
+en = Deleted. %s given back.
+zh-Hans = 已删除，释放了 %s。
+es = Borrado. Se liberaron %s.
+pt-BR = Apagado. %s liberados.
+fr = Supprimé. %s libérés.
+de = Gelöscht. %s freigegeben.
+ja = 削除済み。%s を解放しました。
+it = Eliminato. %s liberati.
+vi = Đã xóa. Lấy lại %s.
+ko = 삭제 완료. %s 확보됨.
+
+[gamemenu.delete_partly]
+note = The message when the game went but some of its other files would not.
+en = Deleted, but some of its files are still on the card.
+zh-Hans = 已删除，但仍有部分文件留在存储卡上。
+es = Borrado, pero algunos de sus archivos siguen en la tarjeta.
+pt-BR = Apagado, mas alguns arquivos dele ainda estão no cartão.
+fr = Supprimé, mais certains de ses fichiers sont encore sur la carte.
+de = Gelöscht, aber einige seiner Dateien sind noch auf der Karte.
+ja = 削除しましたが、一部のファイルがカードに残っています。
+it = Eliminato, ma alcuni suoi file sono ancora sulla scheda.
+vi = Đã xóa, nhưng một số tệp của nó vẫn còn trên thẻ nhớ.
+ko = 삭제했지만 일부 파일이 카드에 남아 있습니다.
+
+[gamemenu.delete_failed]
+note = The message when the game's own files would not go, so nothing else was touched.
+en = Nothing was deleted. Check the card and try again.
+zh-Hans = 没有删除任何内容。请检查存储卡后重试。
+es = No se borró nada. Revisa la tarjeta e inténtalo de nuevo.
+pt-BR = Nada foi apagado. Verifique o cartão e tente de novo.
+fr = Rien n'a été supprimé. Vérifiez la carte et réessayez.
+de = Nichts wurde gelöscht. Prüfe die Karte und versuche es erneut.
+ja = 何も削除されませんでした。カードを確認して、もう一度お試しください。
+it = Non è stato eliminato nulla. Controlla la scheda e riprova.
+vi = Chưa xóa gì. Hãy kiểm tra thẻ nhớ và thử lại.
+ko = 삭제하지 못했습니다. 카드를 확인하고 다시 시도하세요.
+
+[gamemenu.delete_outside]
+note = The message when a path of the game would leave its folders (a sheet naming "../"), so it is refused whole.
+en = Nothing was deleted. One of its files is outside its folders.
+zh-Hans = 没有删除任何内容。它的一个文件位于其文件夹之外。
+es = No se borró nada. Uno de sus archivos está fuera de sus carpetas.
+pt-BR = Nada foi apagado. Um dos arquivos dele está fora das pastas dele.
+fr = Rien n'a été supprimé. Un de ses fichiers est hors de ses dossiers.
+de = Nichts wurde gelöscht. Eine seiner Dateien liegt außerhalb seiner Ordner.
+ja = 何も削除されませんでした。ファイルの一部がフォルダの外にあります。
+it = Non è stato eliminato nulla. Uno dei suoi file è fuori dalle sue cartelle.
+vi = Chưa xóa gì. Một tệp của nó nằm ngoài các thư mục của nó.
+ko = 파일 일부가 게임 폴더 밖에 있어 삭제하지 않았습니다.
+
+[gamemenu.delete_runtime]
+note = The message for PortMaster on the Ports shelf, which is never deleted: every port runs on it.
+en = PortMaster runs every port. It stays.
+zh-Hans = 所有移植游戏都依赖 PortMaster 运行，将保留。
+es = PortMaster hace funcionar todos los ports. Se queda.
+pt-BR = O PortMaster roda todos os ports. Ele fica.
+fr = PortMaster fait tourner tous les portages. Il reste.
+de = PortMaster lässt jeden Port laufen. Es bleibt.
+ja = PortMaster はすべての移植ゲームの動作に必要です。削除しません。
+it = PortMaster fa funzionare tutti i port. Resta.
+vi = PortMaster chạy mọi bản port. Không xóa được.
+ko = PortMaster는 포트 게임 실행에 필요하므로 유지됩니다.
+
+[gamemenu.delete_port_unknown]
+note = The message for a port whose folders nothing on the card names (no port.json, no GAMEDIR in its script), so it is not deleted; %s is its name.
+en = Nothing says which folders are %s's. It stays.
+zh-Hans = 无法确定哪些文件夹属于 %s，将保留。
+es = Nada indica qué carpetas son de %s. Se queda.
+pt-BR = Nada diz quais pastas são de %s. Ele fica.
+fr = Rien n'indique quels dossiers sont à %s. Il reste.
+de = Nichts sagt, welche Ordner zu %s gehören. Es bleibt.
+ja = どのフォルダーが %s のものか分かりません。削除しません。
+it = Niente dice quali cartelle sono di %s. Resta.
+vi = Không rõ thư mục nào thuộc về %s. Không xóa được.
+ko = %s 폴더를 확인할 수 없어 유지합니다.
+
+[gamemenu.delete_bios]
+note = The message for a BIOS set on a shelf (neogeo.zip), which is never deleted; %s is its name ("neogeo").
+en = %s is a BIOS other games need. It stays.
+zh-Hans = %s 是其他游戏需要的 BIOS，将保留。
+es = %s es una BIOS que necesitan otros juegos. Se queda.
+pt-BR = %s é uma BIOS de que outros jogos precisam. Ela fica.
+fr = %s est un BIOS dont d'autres jeux ont besoin. Il reste.
+de = %s ist ein BIOS, das andere Spiele brauchen. Es bleibt.
+ja = %s は他のゲームが必要とする BIOS です。削除しません。
+it = %s è un BIOS che serve ad altri giochi. Resta.
+vi = %s là BIOS mà các trò chơi khác cần. Không xóa được.
+ko = %s BIOS는 다른 게임에 필요하므로 유지합니다.
+
+[gamemenu.rename]
+note = The game info screen's row above Delete Game: a new name for the game's file and everything named after it, typed on the keyboard (DESIGN.md 11.41); on an arcade set or a port, the name shown only. Also the keyboard's title and the heading of its messages. tight: a row label beside no value
+en = Rename
+zh-Hans = 重命名
+es = Renombrar
+pt-BR = Renomear
+fr = Renommer
+de = Umbenennen
+ja = 名前を変更
+it = Rinomina
+vi = Đổi tên
+ko = 이름 변경
+
+[gamemenu.rename_invalid]
+note = The message when the name typed cannot be a file's name on the card. The characters are the ones a card's file names cannot hold: keep them as they are, with their spaces.
+en = That name can't be used. A name can't be empty, start or end with a dot, or have / \\ : * ? " < > |
+zh-Hans = 无法使用这个名称。名称不能为空，不能以点开头或结尾，也不能包含 / \\ : * ? " < > |
+es = Ese nombre no se puede usar. No puede estar vacío, empezar ni terminar con un punto, ni llevar / \\ : * ? " < > |
+pt-BR = Esse nome não pode ser usado. Ele não pode ficar vazio, começar ou terminar com ponto, nem ter / \\ : * ? " < > |
+fr = Ce nom ne peut pas être utilisé. Il ne peut pas être vide, commencer ou finir par un point, ni contenir / \\ : * ? " < > |
+de = Dieser Name geht nicht. Er darf nicht leer sein, nicht mit einem Punkt beginnen oder enden und kein / \\ : * ? " < > | enthalten.
+ja = この名前は使えません。空の名前、ピリオドで始まる名前や終わる名前、/ \\ : * ? " < > | を含む名前は使えません。
+it = Questo nome non si può usare. Non può essere vuoto, iniziare o finire con un punto, né contenere / \\ : * ? " < > |
+vi = Không dùng được tên này. Tên không được để trống, bắt đầu hay kết thúc bằng dấu chấm, hoặc chứa / \\ : * ? " < > |
+ko = 빈 이름, 처음이나 끝의 점, / \\ : * ? " < > | 문자는 사용할 수 없습니다.
+
+[gamemenu.rename_taken]
+note = The message when another game on the shelf, or one of the files the rename would make, already has the name typed. Nothing was renamed.
+en = Another game or file on the card already has that name.
+zh-Hans = 存储卡上已有同名的游戏或文件。
+es = Otro juego o archivo de la tarjeta ya tiene ese nombre.
+pt-BR = Outro jogo ou arquivo do cartão já tem esse nome.
+fr = Un autre jeu ou fichier de la carte porte déjà ce nom.
+de = Ein anderes Spiel oder eine andere Datei auf der Karte hat schon diesen Namen.
+ja = カードには同じ名前のゲームまたはファイルがすでにあります。
+it = Un altro gioco o file sulla scheda ha già questo nome.
+vi = Trên thẻ nhớ đã có trò chơi hoặc tệp khác mang tên này.
+ko = 카드에 같은 이름의 게임이나 파일이 있습니다.
+
+[gamemenu.rename_failed]
+note = The message when the game's own file would not take its new name, so nothing else was touched.
+en = Nothing was renamed. Check the card and try again.
+zh-Hans = 没有重命名任何内容。请检查存储卡后重试。
+es = No se renombró nada. Revisa la tarjeta e inténtalo de nuevo.
+pt-BR = Nada foi renomeado. Verifique o cartão e tente de novo.
+fr = Rien n'a été renommé. Vérifiez la carte et réessayez.
+de = Nichts wurde umbenannt. Prüfe die Karte und versuche es erneut.
+ja = 何も名前を変更しませんでした。カードを確認して、もう一度お試しください。
+it = Non è stato rinominato nulla. Controlla la scheda e riprova.
+vi = Chưa đổi tên gì. Hãy kiểm tra thẻ nhớ và thử lại.
+ko = 이름을 바꾸지 못했습니다. 카드를 확인하고 다시 시도하세요.
+
+[gamemenu.rename_partly]
+note = The message when the game took its new name but some of its other files (saves, states, cover) would not.
+en = Renamed, but some of its files kept the old name.
+zh-Hans = 已重命名，但有部分文件仍是旧名称。
+es = Renombrado, pero algunos de sus archivos conservan el nombre anterior.
+pt-BR = Renomeado, mas alguns arquivos dele ficaram com o nome antigo.
+fr = Renommé, mais certains de ses fichiers ont gardé l'ancien nom.
+de = Umbenannt, aber einige seiner Dateien haben noch den alten Namen.
+ja = 名前を変更しましたが、一部のファイルは古い名前のままです。
+it = Rinominato, ma alcuni suoi file hanno ancora il vecchio nome.
+vi = Đã đổi tên, nhưng một số tệp của nó vẫn giữ tên cũ.
+ko = 이름을 바꿨지만 일부 파일은 이전 이름으로 남았습니다.
+
+[gamemenu.rename_shown]
+note = The keyboard's title for Rename on a game whose file must keep its name (an arcade set, a Neo Geo set, a port): only the name COBBui shows changes (DESIGN.md 11.41). Also the heading of its messages. tight: a panel heading
+en = Rename Shown Name
+zh-Hans = 重命名显示名称
+es = Renombrar nombre mostrado
+pt-BR = Renomear nome exibido
+fr = Renommer le nom affiché
+de = Angezeigten Namen ändern
+ja = 表示名を変更
+it = Rinomina nome mostrato
+vi = Đổi tên hiển thị
+ko = 표시 이름 변경
+
+[gamemenu.rename_shown_note]
+note = On that keyboard, the words that lead its bottom line, before the cursor and cancel hints and in their style (lower case where the hints are): the game's file is not renamed. The way back (an empty field gives the original name) is shown by the original name dimmed in the empty field, so it needs no words here. tight: beside the two hints on one line, about 220 units in Japanese and 270 in German
+en = file keeps its name
+zh-Hans = 文件名不变
+es = archivo intacto
+pt-BR = arquivo intacto
+fr = fichier inchangé
+de = Datei bleibt
+ja = ファイル不変
+it = file invariato
+vi = tệp giữ nguyên tên
+ko = 파일 이름은 유지됨
+
+# ---- the in-game menu -------------------------------------------------------
+
+[gamemenu.continue]
+note = The in-game menu's first row: back to the game
+en = Continue
+zh-Hans = 继续
+es = Continuar
+pt-BR = Continuar
+fr = Reprendre
+de = Weiter
+ja = 続ける
+it = Continua
+vi = Tiếp tục
+ko = 계속하기
+
+[gamemenu.save]
+note = The in-game menu: save a state
+en = Save
+zh-Hans = 存档
+es = Guardar
+pt-BR = Salvar
+fr = Sauvegarder
+de = Speichern
+ja = セーブ
+it = Salva
+vi = Lưu
+ko = 저장
+
+[gamemenu.load]
+note = The in-game menu: load a state
+en = Load
+zh-Hans = 读档
+es = Cargar
+pt-BR = Carregar
+fr = Charger
+de = Laden
+ja = ロード
+it = Carica
+vi = Tải
+ko = 불러오기
+
+[gamemenu.undo]
+note = The in-game menu: load the game back as it was just before the last state was loaded into it (a load made by mistake). Shown under Load only after a load. As gamemenu.load's word.
+en = Undo Load
+zh-Hans = 撤销读档
+es = Deshacer carga
+pt-BR = Desfazer carregar
+fr = Annuler le chargement
+de = Laden rückgängig
+ja = ロードを取り消す
+it = Annulla caricamento
+vi = Hoàn tác tải
+ko = 불러오기 취소
+
+[gamemenu.quick]
+note = The in-game menu: the slot SELECT+R1 saves to and SELECT+L1 loads from; its value is the slot's number, 1 to 6. As slots.slot's word.
+en = Quick Slot
+zh-Hans = 快速存档位
+es = Ranura rápida
+pt-BR = Slot rápido
+fr = Emplacement rapide
+de = Schnellplatz
+ja = クイックスロット
+it = Slot rapido
+vi = Ô lưu nhanh
+ko = 빠른 저장 슬롯
+
+[gamemenu.pak]
+note = The in-game menu of a Nintendo 64 game: what its controller holds, the Rumble Pak or the Controller Pak (the N64's memory card), its value one of those product names, never translated. "Pak" is the N64's own word for both, and Mupen64Plus-Next's. Short: it is also in the C buttons page's note.
+en = Pak
+zh-Hans = 手柄插件
+es = Pak
+pt-BR = Pak
+fr = Pak
+de = Pak
+ja = パック
+it = Pak
+vi = Pak
+ko = 팩
+
+[gamemenu.disc]
+note = The in-game menu of a game on more than one disc (a PlayStation game's .m3u): the disc in the tray; Left, Right and A change it. Short: its value sits beside it.
+en = Disc
+zh-Hans = 光盘
+es = Disco
+pt-BR = Disco
+fr = Disque
+de = Disc
+ja = ディスク
+it = Disco
+vi = Đĩa
+ko = 디스크
+
+[gamemenu.disc_value]
+note = The Disc row's value when the core's own name for the disc is too long for the row: %d is the disc in the tray, from 1, and %d how many the game has. Keep the order.
+en = Disc %d of %d
+zh-Hans = 第 %d 张，共 %d 张
+es = Disco %d de %d
+pt-BR = Disco %d de %d
+fr = Disque %d sur %d
+de = Disc %d von %d
+ja = ディスク %d / %d
+it = Disco %d di %d
+vi = Đĩa %d / %d
+ko = 디스크 %d / %d
+
+[gamemenu.display]
+note = The in-game menu: the display mode; its value is one of the modes below
+en = Display
+zh-Hans = 画面
+es = Pantalla
+pt-BR = Tela
+fr = Affichage
+de = Anzeige
+ja = 画面
+it = Schermo
+vi = Hiển thị
+ko = 화면
+
+[gamemenu.reset]
+note = The in-game menu: start the game over
+en = Reset
+zh-Hans = 重置
+es = Reiniciar
+pt-BR = Reiniciar
+fr = Réinitialiser
+de = Neustart
+ja = リセット
+it = Riavvia
+vi = Chơi lại
+ko = 다시 시작
+
+[gamemenu.quit]
+note = The in-game menu: back to the shelf
+en = Quit
+zh-Hans = 退出
+es = Salir
+pt-BR = Sair
+fr = Quitter
+de = Beenden
+ja = 終了
+it = Esci
+vi = Thoát
+ko = 종료
+
+[gamemenu.tab_game]
+note = The in-game menu's tab row, beside L1 and R1 (like sysmenu.tab_*): the rows about the running game
+en = Game
+zh-Hans = 游戏
+es = Juego
+pt-BR = Jogo
+fr = Jeu
+de = Spiel
+ja = ゲーム
+it = Gioco
+vi = Trò chơi
+ko = 게임
+
+[gamemenu.tab_display]
+note = The in-game menu's tab row, beside L1 and R1: how the picture is drawn. The word of its first row, gamemenu.display (the glossary's in-game Display), as English's is
+en = Display
+zh-Hans = 画面
+es = Pantalla
+pt-BR = Tela
+fr = Affichage
+de = Anzeige
+ja = 画面
+it = Schermo
+vi = Hiển thị
+ko = 화면
+
+[gamemenu.tab_controls]
+note = The in-game menu's tab row, beside L1 and R1: what the buttons do
+en = Controls
+zh-Hans = 按键说明
+es = Controles
+pt-BR = Controles
+fr = Commandes
+de = Steuerung
+ja = 操作方法
+it = Comandi
+vi = Điều khiển
+ko = 조작
+
+# ---- the in-game menu's Controls tab (src/ctltab.c, src/ctltab_screen.c) ------
+# Its rows sit beside the handheld, in a column 580 units wide: a row's label
+# and its value share that, so keep each short.
+
+[gamemenu.applies_to]
+note = The Controls tab's first row: whose buttons the rows under it change, this game's (gamemenu.this_game) or every game of its system's (the system's name as its value, PlayStation, or its home label where the name does not fit beside this). A row's label in the 580-unit column beside the handheld: 246 units at most, so the widest home label still fits beside it (Neo Geo CD, 293, and the 36-unit gap, of 575).
+en = Applies To
+zh-Hans = 适用于
+es = Aplicar a
+pt-BR = Vale para
+fr = Pour
+de = Gilt für
+ja = 適用先
+it = Vale per
+vi = Phạm vi
+ko = 적용 대상
+
+[gamemenu.this_game]
+note = Applies To's value: the game being played alone. Its value column, beside the label in the 580-unit column; also the shelf's Buttons row on a game's details.
+en = This Game
+zh-Hans = 本游戏
+es = Este juego
+pt-BR = Este jogo
+fr = Ce jeu
+de = Dieses Spiel
+ja = このゲーム
+it = Questo gioco
+vi = Trò chơi này
+ko = 이 게임
+
+[gamemenu.buttons]
+note = The game details page's row for a game with its own buttons: a row label beside its value, This Game (gamemenu.this_game). Tight, one word. A opens the Controls list for the game.
+en = Buttons
+zh-Hans = 按键
+es = Botones
+pt-BR = Botões
+fr = Boutons
+de = Tasten
+ja = ボタン
+it = Pulsanti
+vi = Nút bấm
+ko = 버튼
+
+[gamemenu.own_buttons]
+note = A quiet row under Applies To while it says the system (every game of it) and this game has buttons of its own, which the system's changes do not reach. A sentence, wrapped to the 580-unit column a line a row (src/ctltab_screen.c): keep it to two lines.
+en = This game keeps its own buttons.
+zh-Hans = 本游戏使用自己的按键设置。
+es = Este juego tiene sus propios botones.
+pt-BR = Este jogo tem botões próprios.
+fr = Ce jeu garde ses propres boutons.
+de = Dieses Spiel hat eigene Tasten.
+ja = このゲームは独自のボタン設定を使います。
+it = Questo gioco ha pulsanti propri.
+vi = Trò chơi này giữ nút bấm riêng.
+ko = 이 게임의 버튼 설정을 따로 저장합니다.
+
+[gamemenu.reset_buttons]
+note = The Controls tab's row near its end: puts the buttons back as they were before any change, for this game or for every game of the system (Applies To). A row's label in the 580-unit column, and the heading of its question's panel (the confirm panel Delete Game uses).
+en = Reset Buttons
+zh-Hans = 重置按键
+es = Restablecer botones
+pt-BR = Restaurar botões
+fr = Rétablir les boutons
+de = Tasten zurücksetzen
+ja = ボタンをリセット
+it = Ripristina pulsanti
+vi = Đặt lại nút bấm
+ko = 버튼 초기화
+
+[gamemenu.reset_buttons_game]
+note = Reset Buttons' question in This Game, wrapped to the confirm panel as Delete Game's is, over gamemenu.reset_buttons_yes and Cancel: the first %s is the system's name (PlayStation), the second the game's (Spyro the Dragon). The game goes back to the system's buttons.
+en = Put back the %s's buttons in %s?
+zh-Hans = 将 %2$s 恢复为 %1$s 的按键？
+es = ¿Volver a los botones de %s en %s?
+pt-BR = Voltar aos botões de %s em %s?
+fr = Remettre les boutons de %s dans %s ?
+de = Tasten von %s in %s wiederherstellen?
+ja = %2$s のボタンを %1$s の設定に戻しますか？
+it = Ripristinare i pulsanti di %s in %s?
+vi = Trả nút bấm của %s cho %s?
+ko = %s의 버튼 설정을 %s에 다시 적용할까요?
+
+[gamemenu.reset_buttons_all]
+note = Reset Buttons' question while Applies To says the system, wrapped to the confirm panel as Delete Game's is, over gamemenu.reset_buttons_yes and Cancel: %s is the system's name (PlayStation). Every game of it without buttons of its own goes back to COBBui's.
+en = Put back COBBui's buttons for every %s game?
+zh-Hans = 将所有 %s 游戏恢复为 COBBui 的按键？
+es = ¿Volver a los botones de COBBui en todos los juegos de %s?
+pt-BR = Voltar aos botões do COBBui em todos os jogos de %s?
+fr = Remettre les boutons de COBBui pour tous les jeux %s ?
+de = COBBui-Tasten für alle %s-Spiele wiederherstellen?
+ja = すべての %s ゲームのボタンを COBBui の設定に戻しますか？
+it = Ripristinare i pulsanti di COBBui in tutti i giochi %s?
+vi = Trả nút bấm của COBBui cho mọi trò chơi %s?
+ko = 모든 %s 게임의 버튼을 기본값으로 돌릴까요?
+
+[gamemenu.reset_buttons_yes]
+note = The yes answer to Reset Buttons' two questions, above Cancel: put the buttons back. Not gamemenu.reset, which starts the game over (a restart in Spanish, Portuguese, German and Italian).
+en = Reset
+zh-Hans = 重置
+es = Restablecer
+pt-BR = Restaurar
+fr = Rétablir
+de = Zurücksetzen
+ja = リセット
+it = Ripristina
+vi = Đặt lại
+ko = 초기화
+
+[gamemenu.screens]
+note = The in-game menu of a two-screen game (Nintendo DS): how the two are laid out
+en = Screens
+zh-Hans = 双屏布局
+es = Pantallas
+pt-BR = Telas
+fr = Écrans
+de = Bildschirme
+ja = 画面配置
+it = Schermi
+vi = Màn hình
+ko = 화면 배치
+
+[gamemenu.swap]
+note = The in-game menu of a two-screen game: the bottom screen on top
+en = Swap Screens
+zh-Hans = 交换屏幕
+es = Invertir pantallas
+pt-BR = Trocar telas
+fr = Inverser les écrans
+de = Bildschirme tauschen
+ja = 画面を入れ替え
+it = Inverti schermi
+vi = Đổi màn hình
+ko = 화면 바꾸기
+
+[gamemenu.stylus]
+note = The in-game menu of a two-screen game: a pointer for the touch screen
+en = Stylus
+zh-Hans = 触控笔
+es = Puntero
+pt-BR = Caneta
+fr = Stylet
+de = Touchpen
+ja = タッチペン
+it = Stilo
+vi = Bút cảm ứng
+ko = 터치펜
+
+[gamemenu.stick_pointer]
+note = The in-game menu of a two-screen game (Nintendo DS): the right stick always moves the touch-screen pointer and R2 clicks it, so the d-pad, A and all other buttons still control the game at the same time. Short, like Swap Screens.
+en = Stick Pointer
+zh-Hans = 摇杆触控
+es = Puntero con stick
+pt-BR = Ponteiro no analógico
+fr = Stylet au stick
+de = Stick-Zeiger
+ja = スティックポインター
+it = Puntatore con stick
+vi = Con trỏ cần điều khiển
+ko = 스틱 포인터
+
+[gamemenu.auto_swap]
+note = The in-game menu of a two-screen game (Nintendo DS): automatically show the bottom screen while the touch screen is being used and go back to the chosen screen when the touch is lifted. Short, like Swap Screens.
+en = Auto Screen Swap
+zh-Hans = 自动切换屏幕
+es = Cambio automático
+pt-BR = Troca automática
+fr = Inversion auto
+de = Autom. Bildschirmwechsel
+ja = 自動画面切替
+it = Cambio schermi auto
+vi = Tự đổi màn hình
+ko = 자동 화면 전환
+
+[gamemenu.cheevos_none]
+note = The in-game Achievements row's value for a game with no achievements. Begun with a capital.
+en = None
+zh-Hans = 无
+es = Ninguno
+pt-BR = Nenhuma
+fr = Aucun
+de = Keine
+ja = なし
+it = Nessuno
+vi = Không có
+ko = 없음
+
+[gamemenu.layout_stacked]
+note = Screens' value: one screen above the other, both the same size
+en = Stacked
+zh-Hans = 上下排列
+es = Apiladas
+pt-BR = Empilhadas
+fr = Empilés
+de = Übereinander
+ja = 縦並び
+it = Impilati
+vi = Xếp chồng
+ko = 위아래
+
+[gamemenu.layout_focus]
+note = review: Screens' value: the top screen big and the other small
+en = Top Focus
+zh-Hans = 上屏放大
+es = Superior grande
+pt-BR = Superior grande
+fr = Haut agrandi
+de = Oben groß
+ja = 上画面を大きく
+it = Superiore grande
+vi = Ưu tiên trên
+ko = 위 화면 크게
+
+[gamemenu.layout_single]
+note = Screens' value: one screen at a time
+en = Single
+zh-Hans = 单屏
+es = Una sola
+pt-BR = Só uma
+fr = Un seul
+de = Einzeln
+ja = 1 画面
+it = Singolo
+vi = Từng màn hình
+ko = 한 화면
+
+# ---- display modes (MENU > Display Mode, the in-game Display) ---------------
+
+[gamemenu.dmode_stretch]
+note = a display mode: the picture fills the screen, its shape changed. Was Stretch until 1.0.6.
+en = Full Screen
+zh-Hans = 全屏
+es = Pantalla completa
+pt-BR = Tela cheia
+fr = Plein écran
+de = Vollbild
+ja = 全画面
+it = Schermo intero
+vi = Toàn màn hình
+ko = 전체 화면
+
+[gamemenu.dmode_stretch_note]
+note = Under the Display row: what Full Screen does. One short line.
+en = Fills the screen. The picture's shape changes.
+zh-Hans = 填满屏幕，画面比例会改变。
+es = Llena la pantalla. La forma cambia.
+pt-BR = Preenche a tela. O formato muda.
+fr = Remplit l'écran. La forme change.
+de = Füllt den Bildschirm. Die Form ändert sich.
+ja = 画面を埋めます。形は変わります。
+it = Riempie lo schermo. La forma cambia.
+vi = Lấp đầy màn hình. Hình bị đổi tỉ lệ.
+ko = 화면을 꽉 채웁니다. 원래 비율이 바뀝니다.
+
+[gamemenu.dmode_aspect]
+note = a display mode: as big as fits, the game's own shape kept. Was Aspect until 1.0.6.
+en = Original Shape
+zh-Hans = 原始比例
+es = Forma original
+pt-BR = Formato original
+fr = Forme d'origine
+de = Originalform
+ja = 元の形
+it = Forma originale
+vi = Tỉ lệ gốc
+ko = 원본 비율
+
+[gamemenu.dmode_aspect_note]
+note = Under the Display row: what Original Shape does. One short line.
+en = As big as fits, in the game's own shape.
+zh-Hans = 尽量放大，保持游戏原有比例。
+es = Lo más grande posible, con la forma del juego.
+pt-BR = O maior possível, no formato do jogo.
+fr = Aussi grand que possible, à la forme du jeu.
+de = So groß wie möglich, in der Form des Spiels.
+ja = 収まる最大サイズで、ゲーム本来の形。
+it = Il più grande possibile, nella forma del gioco.
+vi = To nhất có thể, giữ tỉ lệ của trò chơi.
+ko = 원래 비율을 유지하며 최대한 크게 표시합니다.
+
+[gamemenu.dmode_square]
+note = a display mode: every pixel square, whatever shape the game asks for, the picture as big as fits (RetroArch's 1:1 PAR). New in 1.1.0.
+en = Square Pixels
+zh-Hans = 方形像素
+es = Píxeles cuadrados
+pt-BR = Pixels quadrados
+fr = Pixels carrés
+de = Quadratische Pixel
+ja = 正方形ピクセル
+it = Pixel quadrati
+vi = Pixel vuông
+ko = 정사각 픽셀
+
+[gamemenu.dmode_square_note]
+note = Under the Display row: what Square Pixels does: every pixel square, the picture as big as fits (the screen's full height, or its width for a wide game). One short line.
+en = Square pixels, as big as fits.
+zh-Hans = 方形像素，尽量放大。
+es = Píxeles cuadrados, lo más grande posible.
+pt-BR = Pixels de lados iguais, o maior possível.
+fr = Pixels carrés, aussi grand que possible.
+de = Quadratische Pixel, so groß wie möglich.
+ja = 正方形のピクセルで、収まる最大サイズ。
+it = Pixel quadrati, il più grande possibile.
+vi = Pixel vuông, to nhất có thể.
+ko = 픽셀을 정사각형으로 최대한 크게 표시합니다.
+
+[gamemenu.dmode_integer]
+note = a display mode: scaled by whole numbers only, so every pixel is the same size. Was Integer until 1.0.6.
+en = Sharp Pixels
+zh-Hans = 清晰像素
+es = Píxeles nítidos
+pt-BR = Pixels nítidos
+fr = Pixels nets
+de = Scharfe Pixel
+ja = くっきりピクセル
+it = Pixel nitidi
+vi = Pixel sắc nét
+ko = 정수 배율
+
+[gamemenu.dmode_integer_note]
+note = Under the Display row: what Sharp Pixels does. One short line.
+en = Every pixel the same size. May leave borders.
+zh-Hans = 每个像素大小相同，可能留有黑边。
+es = Píxeles del mismo tamaño. Puede dejar bordes.
+pt-BR = Pixels do mesmo tamanho. Pode deixar bordas.
+fr = Pixels de même taille. Peut laisser des bords.
+de = Alle Pixel gleich groß. Ränder möglich.
+ja = ピクセルがすべて同じ大きさ。枠が残ることがあります。
+it = Pixel della stessa misura. Può lasciare bordi.
+vi = Mọi pixel cùng kích thước. Có thể còn viền.
+ko = 모든 픽셀 크기를 맞춥니다. 여백이 생길 수 있습니다.
+
+[gamemenu.dmode_integer_tall]
+note = a display mode: whole numbers up and down only, the game's shape across. Was Integer tall until 1.0.6.
+en = Sharp Pixels, Tall
+zh-Hans = 清晰像素（纵向）
+es = Píxeles nítidos, vertical
+pt-BR = Pixels nítidos, vertical
+fr = Pixels nets, vertical
+de = Scharfe Pixel, vertikal
+ja = くっきりピクセル（縦）
+it = Pixel nitidi, verticale
+vi = Pixel sắc nét, cao
+ko = 정수 배율·세로
+
+[gamemenu.dmode_integer_tall_note]
+note = Under the Display row: what Sharp Pixels, Tall does: the game's lines all the same height, the width in the game's shape. One short line.
+en = Even lines top to bottom, in the game's shape.
+zh-Hans = 上下方向清晰，横向保持游戏比例。
+es = Líneas iguales de arriba abajo, con la forma del juego.
+pt-BR = Linhas iguais de cima a baixo, no formato do jogo.
+fr = Lignes égales de haut en bas, à la forme du jeu.
+de = Gleiche Zeilen von oben nach unten, in Spielform.
+ja = 縦はくっきり、横はゲーム本来の形。
+it = Righe uguali dall'alto in basso, nella forma del gioco.
+vi = Các dòng đều nhau từ trên xuống, giữ tỉ lệ trò chơi.
+ko = 원래 비율과 균일한 세로 픽셀 간격을 유지합니다.
+
+[gamemenu.dmode_overscale]
+note = a display mode: one whole number bigger than fits, the edges cut. Was Overscale until 1.0.6.
+en = Sharp Pixels, Zoomed
+zh-Hans = 清晰像素（放大）
+es = Píxeles nítidos, zoom
+pt-BR = Pixels nítidos, zoom
+fr = Pixels nets, zoom
+de = Scharfe Pixel, Zoom
+ja = くっきりピクセル（拡大）
+it = Pixel nitidi, zoom
+vi = Pixel sắc nét, phóng to
+ko = 정수 배율·확대
+
+[gamemenu.dmode_overscale_note]
+note = Under the Display row: what Sharp Pixels, Zoomed does. One short line.
+en = One size bigger. The edges are cut.
+zh-Hans = 放大一级，边缘会被裁掉。
+es = Un tamaño más grande. Se cortan los bordes.
+pt-BR = Um tamanho maior. As bordas são cortadas.
+fr = Une taille au-dessus. Les bords sont coupés.
+de = Eine Stufe größer. Die Ränder fallen weg.
+ja = 一段大きく。端は切れます。
+it = Una misura più grande. I bordi sono tagliati.
+vi = To hơn một cỡ. Mép hình bị cắt.
+ko = 한 단계 더 확대합니다. 가장자리가 잘립니다.
+
+[gamemenu.dmode_fill]
+note = a display mode: fills the screen, its shape kept, the edges cut. Was Fill until 1.0.6.
+en = Fill, Edges Cut
+zh-Hans = 填满，裁边
+es = Llenar, bordes cortados
+pt-BR = Preencher, bordas cortadas
+fr = Remplir, bords coupés
+de = Füllen, Ränder ab
+ja = 画面いっぱい（端カット）
+it = Riempi, bordi tagliati
+vi = Lấp đầy, cắt mép
+ko = 비율 유지·채우기
+
+[gamemenu.dmode_fill_note]
+note = Under the Display row: what Fill, Edges Cut does. One short line.
+en = Fills the screen in the game's shape. Edges are cut.
+zh-Hans = 保持比例填满屏幕，边缘会被裁掉。
+es = Llena la pantalla con la forma del juego. Corta los bordes.
+pt-BR = Preenche a tela no formato do jogo. Corta as bordas.
+fr = Remplit l'écran à la forme du jeu. Bords coupés.
+de = Füllt den Bildschirm in Spielform. Ränder fallen weg.
+ja = 形を保って画面を埋めます。端は切れます。
+it = Riempie lo schermo nella forma del gioco. Bordi tagliati.
+vi = Lấp đầy màn hình, giữ tỉ lệ trò chơi. Mép hình bị cắt.
+ko = 비율을 유지해 꽉 채웁니다. 가장자리가 잘립니다.
+
+[gamemenu.dmode_native]
+note = a display mode: one pixel of the game to one of the screen. Was Native 1:1 until 1.0.6.
+en = Actual Size
+zh-Hans = 实际大小
+es = Tamaño real
+pt-BR = Tamanho real
+fr = Taille réelle
+de = Originalgröße
+ja = 実寸
+it = Dimensione reale
+vi = Kích thước thật
+ko = 실제 크기
+
+[gamemenu.dmode_native_note]
+note = Under the Display row: what Actual Size does. One short line.
+en = One game pixel to one screen pixel.
+zh-Hans = 游戏的一个像素对应屏幕的一个像素。
+es = Un píxel del juego por cada píxel de la pantalla.
+pt-BR = Um pixel do jogo para cada pixel da tela.
+fr = Un pixel du jeu pour un pixel de l'écran.
+de = Ein Spielpixel pro Bildschirmpixel.
+ja = ゲームの1ピクセルを画面の1ピクセルに。
+it = Un pixel del gioco per un pixel dello schermo.
+vi = Một pixel trò chơi bằng một pixel màn hình.
+ko = 게임 픽셀과 화면 픽셀을 1:1로 표시합니다.
+
+# ---- the shader -------------------------------------------------------------
+# How the game's picture is drawn onto the screen at its last step (src/app.h
+# SHADERS): Off, or a shader by its name. The in-game menu's row after
+# Display, the system menu's after Display Mode, and MENU's for every system.
+
+[gamemenu.border]
+note = A row in a game's Display tab and the system menu, under Display: what fills the screen around the game's picture where the display mode leaves room (black, the game's picture blurred, or a picture of your own); its value is Off, gamemenu.border_blur or gamemenu.border_own. Short
+en = Border
+zh-Hans = 边框
+es = Borde
+pt-BR = Borda
+fr = Bordure
+de = Rahmen
+ja = 枠
+it = Cornice
+vi = Viền
+ko = 테두리 배경
+
+[gamemenu.border_blur]
+note = Border's value: the game's own picture, blurred and darkened, fills the room around it. A named choice
+en = Blur
+zh-Hans = 模糊
+es = Difuminado
+pt-BR = Desfoque
+fr = Flou
+de = Unschärfe
+ja = ぼかし
+it = Sfocatura
+vi = Làm mờ
+ko = 흐림
+
+[gamemenu.border_own]
+note = Border's value: a picture of the player's own, a PNG they put in the card's Borders folder (or NextUI's Overlays folder), fills the room around the game. A named choice
+en = Your Own
+zh-Hans = 自定义
+es = Tuyo
+pt-BR = Seu
+fr = Le vôtre
+de = Eigener
+ja = 自分の画像
+it = Tuo
+vi = Của bạn
+ko = 내 이미지
+
+[gamemenu.border_off_note]
+note = What Off does, under the picture beside Border's list: the room around the game stays black, as before. Six short lines at most in a narrow column, about 70 letters
+en = Black around the game, as before.
+zh-Hans = 游戏周围保持黑色，与之前相同。
+es = Negro alrededor del juego, como antes.
+pt-BR = Preto em volta do jogo, como antes.
+fr = Du noir autour du jeu, comme avant.
+de = Schwarz um das Spiel, wie bisher.
+ja = これまでどおり、ゲームの周りは黒です。
+it = Nero intorno al gioco, come prima.
+vi = Nền đen quanh trò chơi, như trước.
+ko = 게임 주변을 검은색으로 표시합니다.
+
+[gamemenu.border_blur_note]
+note = What Blur does, under the picture beside Border's list: the game's own picture, blurred and darker, fills the room around it, and follows the game. Six short lines at most in a narrow column, about 70 letters
+en = The game's own picture, blurred and darker, around it.
+zh-Hans = 用游戏自己的画面，模糊并调暗后填满周围。
+es = La propia imagen del juego, difuminada y más oscura, a su alrededor.
+pt-BR = A própria imagem do jogo, desfocada e mais escura, em volta dele.
+fr = L'image du jeu lui-même, floue et plus sombre, autour de lui.
+de = Das Bild des Spiels selbst, unscharf und dunkler, um es herum.
+ja = ゲーム自身の画面を、ぼかして暗くして周りに表示します。
+it = L'immagine del gioco stesso, sfocata e più scura, intorno a lui.
+vi = Hình của chính trò chơi, làm mờ và tối hơn, bao quanh.
+ko = 게임 화면을 어둡고 흐리게 하여 주변에 표시합니다.
+
+[gamemenu.border_own_note]
+note = What Your Own does, under the picture beside Border's list: the picture from the card's Borders folder for this system fills the room around the game. Borders is the folder's name on the card (never translated). Six short lines at most in a narrow column, about 70 letters
+en = Your picture from Borders on the card, around the game.
+zh-Hans = 用存储卡 Borders 文件夹中你的图片填满游戏周围。
+es = Tu imagen de Borders en la tarjeta, alrededor del juego.
+pt-BR = Sua imagem de Borders no cartão, em volta do jogo.
+fr = Votre image de Borders sur la carte, autour du jeu.
+de = Dein Bild aus Borders auf der Karte, um das Spiel.
+ja = カードの Borders にある画像をゲームの周りに表示します。
+it = La tua immagine da Borders sulla scheda, intorno al gioco.
+vi = Hình của bạn từ Borders trên thẻ nhớ, quanh trò chơi.
+ko = 카드의 Borders 폴더에 넣은 이미지를 표시합니다.
+
+[gamemenu.border_handheld]
+note = Border's value: the handheld's own face (COBBui's drawing of the real Game Boy) around the game, at the game's own scale, cut where the screen ends. A named choice
+en = Handheld
+zh-Hans = 掌机
+es = Portátil
+pt-BR = Portátil
+fr = Console
+de = Handheld
+ja = 本体
+it = Console
+vi = Máy cầm tay
+ko = 게임기 모양
+
+[gamemenu.border_whole]
+note = Border's value: the same handheld's face whole, the game one step smaller so all of the screen's surround and some of the body show. A named choice: the handheld, then a word saying all of it
+en = Handheld, Whole
+zh-Hans = 掌机（完整）
+es = Portátil, entera
+pt-BR = Portátil, inteiro
+fr = Console, entière
+de = Handheld, ganz
+ja = 本体（全体）
+it = Console, intera
+vi = Máy cầm tay, trọn vẹn
+ko = 게임기 전체
+
+[gamemenu.border_handheld_note]
+note = What Handheld does, under the picture beside Border's list: the real handheld's face drawn around the game at the game's own size, cut where the screen ends; and that choosing it turns the system's Display to Sharp Pixels (gamemenu.dmode_integer's words), the size it is drawn for. Six short lines at most in a narrow column, about 90 letters
+en = The handheld's face around the game at its scale, cut at the edge. Turns on Sharp Pixels.
+zh-Hans = 掌机原本的外观围绕游戏，按原比例，超出屏幕处截断。会开启清晰像素。
+es = La portátil alrededor del juego, a escala, cortada al borde. Activa Píxeles nítidos.
+pt-BR = A face do portátil em volta do jogo, em escala, cortada na borda. Ativa Pixels nítidos.
+fr = La façade de la console autour du jeu, à l'échelle, coupée au bord. Active Pixels nets.
+de = Das Handheld ums Spiel, im Maßstab, am Rand gekappt. Stellt Scharfe Pixel ein.
+ja = 本体の表面をゲームの周りに原寸どおり表示し、画面の端で切れます。くっきりピクセルになります。
+it = Il frontale della console intorno al gioco, in scala, tagliato al bordo. Attiva Pixel nitidi.
+vi = Mặt máy quanh trò chơi theo tỉ lệ, bị cắt ở mép. Bật Pixel sắc nét.
+ko = 게임 주변에 게임기 외형을 표시합니다. 가장자리가 잘리며 정수 배율이 켜집니다.
+
+[gamemenu.border_whole_note]
+note = What Handheld, Whole does, under the picture beside Border's list: the whole face of the handheld, the whole screen glass and some body, with the game smaller (by as many steps as that takes); and that choosing it turns the system's Display to Sharp Pixels (gamemenu.dmode_integer's words). Six short lines at most in a narrow column, about 90 letters
+en = The handheld's whole face; the game smaller to fit it. Turns on Sharp Pixels.
+zh-Hans = 显示掌机的完整外观；游戏缩小以容纳。会开启清晰像素。
+es = La portátil entera; el juego más pequeño para que quepa. Activa Píxeles nítidos.
+pt-BR = A face inteira do portátil; o jogo menor para caber. Ativa Pixels nítidos.
+fr = Toute la façade de la console ; le jeu réduit pour qu'elle tienne. Active Pixels nets.
+de = Die ganze Front des Handhelds; das Spiel kleiner, damit sie passt. Schaltet Scharfe Pixel ein.
+ja = 本体の表面全体を表示し、収まるようにゲームを小さくします。くっきりピクセルになります。
+it = L'intero frontale della console; il gioco più piccolo perché ci stia. Attiva Pixel nitidi.
+vi = Toàn bộ mặt máy; trò chơi nhỏ lại cho vừa. Bật Pixel sắc nét.
+ko = 게임기 외형 전체가 보이도록 게임을 줄입니다. 정수 배율이 켜집니다.
+
+[gamemenu.border_color]
+note = A row under Border on the Game Boy Color, while Border is a Handheld frame: the color of the handheld's body drawn around the game; its value is a color's plain name (gamemenu.color_*)
+en = Handheld Color
+zh-Hans = 掌机颜色
+es = Color de la portátil
+pt-BR = Cor do portátil
+fr = Couleur de la console
+de = Handheld-Farbe
+ja = 本体の色
+it = Colore della console
+vi = Màu máy
+ko = 게임기 색상
+
+[gamemenu.color_yellow]
+note = Handheld Color's value: yellow. Plain color words, begun with a capital
+en = Yellow
+zh-Hans = 黄色
+es = Amarillo
+pt-BR = Amarelo
+fr = Jaune
+de = Gelb
+ja = イエロー
+it = Giallo
+vi = Vàng
+ko = 노랑
+
+[gamemenu.color_red]
+note = Handheld Color's value: red. Plain color words, begun with a capital
+en = Red
+zh-Hans = 红色
+es = Rojo
+pt-BR = Vermelho
+fr = Rouge
+de = Rot
+ja = レッド
+it = Rosso
+vi = Đỏ
+ko = 빨강
+
+[gamemenu.color_purple]
+note = Handheld Color's value: purple. Plain color words, begun with a capital
+en = Purple
+zh-Hans = 紫色
+es = Morado
+pt-BR = Roxo
+fr = Violet
+de = Lila
+ja = パープル
+it = Viola
+vi = Tím
+ko = 보라
+
+[gamemenu.color_green]
+note = Handheld Color's value: green. Plain color words, begun with a capital
+en = Green
+zh-Hans = 绿色
+es = Verde
+pt-BR = Verde
+fr = Vert
+de = Grün
+ja = グリーン
+it = Verde
+vi = Xanh lá
+ko = 초록
+
+[gamemenu.color_teal]
+note = Handheld Color's value: teal, a deep blue-green. Plain color words, begun with a capital
+en = Teal
+zh-Hans = 青绿色
+es = Turquesa
+pt-BR = Azul-petróleo
+fr = Bleu canard
+de = Petrol
+ja = ティール
+it = Verde acqua
+vi = Xanh ngọc
+ko = 청록
+
+[gamemenu.color_clear_purple]
+note = Handheld Color's value: purple, see-through plastic. Plain color words, begun with a capital
+en = Clear Purple
+zh-Hans = 透明紫
+es = Morado transparente
+pt-BR = Roxo transparente
+fr = Violet transparent
+de = Lila transparent
+ja = クリアパープル
+it = Viola trasparente
+vi = Tím trong
+ko = 투명 보라
+
+[gamemenu.shader]
+note = A row in the in-game menu, the system menu and MENU: the shader the game's picture is drawn with; its value is Off or a shader's name. Shader is the word players know from RetroArch, kept in the Latin languages.
+en = Shader
+zh-Hans = 着色器
+es = Shader
+pt-BR = Shader
+fr = Shader
+de = Shader
+ja = シェーダー
+it = Shader
+vi = Shader
+ko = 셰이더
+
+[gamemenu.shader_shimmerless]
+note = The Shader row's value: the Sharp-Shimmerless shader, by its author's name for it, never translated. Pixels stay sharp and even while the picture scrolls.
+en = Sharp-Shimmerless
+zh-Hans = Sharp-Shimmerless
+es = Sharp-Shimmerless
+pt-BR = Sharp-Shimmerless
+fr = Sharp-Shimmerless
+de = Sharp-Shimmerless
+ja = Sharp-Shimmerless
+it = Sharp-Shimmerless
+vi = Sharp-Shimmerless
+ko = Sharp-Shimmerless
+
+[gamemenu.shader_crt]
+note = The Shader row's value: an old tube TV's look, its scanlines and the colored dots of its screen. CRT is the word players use; the Pixel 2 only.
+en = CRT
+zh-Hans = CRT
+es = CRT
+pt-BR = CRT
+fr = CRT
+de = CRT
+ja = CRT
+it = CRT
+vi = CRT
+ko = CRT
+
+[gamemenu.shader_crt_curved]
+note = The Shader row's value: the same CRT look with its glass curved and its corners round. A named choice: Title Case in English, sentence case in the Latin languages.
+en = CRT Curved
+zh-Hans = CRT 曲面
+es = CRT curva
+pt-BR = CRT curva
+fr = CRT incurvé
+de = CRT gewölbt
+ja = CRT 曲面
+it = CRT curvo
+vi = CRT cong
+ko = CRT Curved
+
+[gamemenu.shader_crt_glow]
+note = The Shader row's value: COBBui's CRT whose pixels blend and glow into their neighbours, like bright phosphor on an old tube TV. A named choice: Title Case in English, sentence case in the Latin languages.
+en = CRT Glow
+zh-Hans = CRT 辉光
+es = CRT con brillo
+pt-BR = CRT com brilho
+fr = CRT lumineux
+de = CRT mit Glanz
+ja = CRT グロー
+it = CRT luminoso
+vi = CRT phát sáng
+ko = CRT 글로우
+
+[gamemenu.shader_scanlines]
+note = The Shader row's value: dark lines between the picture's lines, as on an old TV, and nothing more
+en = Scanlines
+zh-Hans = 扫描线
+es = Líneas de escaneo
+pt-BR = Linhas de varredura
+fr = Lignes de balayage
+de = Scanlines
+ja = 走査線
+it = Scanline
+vi = Đường quét
+ko = Scanlines
+
+[gamemenu.shader_lcd]
+note = The Shader row's value: the thin dark grid between the pixels of a handheld's LCD (Game Boy, Game Gear, Game Boy Advance)
+en = LCD Grid
+zh-Hans = LCD 网格
+es = Rejilla LCD
+pt-BR = Grade LCD
+fr = Grille LCD
+de = LCD-Raster
+ja = LCD グリッド
+it = Griglia LCD
+vi = Lưới LCD
+ko = LCD Grid
+
+[gamemenu.shader_lcd_unlit]
+note = The Shader row's value, on the Game Boy, Game Boy Color and Game Boy Advance only: their LCD grid as the screen looked with no light behind it (no backlight), so white shows the screen's own dull grey instead of glowing. Short, like LCD Grid's.
+en = LCD No Backlight
+zh-Hans = LCD 无背光
+es = LCD sin luz
+pt-BR = LCD sem luz
+fr = LCD sans éclairage
+de = LCD unbeleuchtet
+ja = 反射型 LCD
+it = LCD senza luce
+vi = LCD không đèn nền
+ko = LCD No Backlight
+
+[gamemenu.shader_gbc_accurate]
+note = The Shader row's value, on the Game Boy Color only: the colors of the Game Boy Color's own LCD, with its reflective dot grid. A named choice: Title Case in English, sentence case in the Latin languages.
+en = GBC Accurate
+zh-Hans = GBC 原色
+es = GBC fiel
+pt-BR = GBC fiel
+fr = GBC fidèle
+de = GBC originalgetreu
+ja = GBC 実機色
+it = GBC fedele
+vi = GBC chuẩn màu
+ko = GBC 원색
+
+[gamemenu.shader_gba_accurate]
+note = The Shader row's value, on the Game Boy Advance only: the colors of the Game Boy Advance's own backlit LCD, with its finer dot grid. A named choice: Title Case in English, sentence case in the Latin languages.
+en = GBA Accurate
+zh-Hans = GBA 原色
+es = GBA fiel
+pt-BR = GBA fiel
+fr = GBA fidèle
+de = GBA originalgetreu
+ja = GBA 実機色
+it = GBA fedele
+vi = GBA chuẩn màu
+ko = GBA 원색
+
+[gamemenu.shader_off_note]
+note = Under the Shader list's picture: what Off does to a game's pixels at a size the screen cannot divide evenly. One short line.
+en = Sharp pixels, some a little wider than others.
+zh-Hans = 像素锐利，有些会略宽一些。
+es = Píxeles nítidos, algunos un poco más anchos.
+pt-BR = Pixels nítidos, alguns um pouco mais largos.
+fr = Pixels nets, certains un peu plus larges.
+de = Scharfe Pixel, manche etwas breiter.
+ja = くっきりした画素。一部が少し太くなります。
+it = Pixel nitidi, alcuni un po' più larghi.
+vi = Pixel sắc nét, vài pixel rộng hơn một chút.
+ko = 선명한 픽셀을 표시합니다. 일부 픽셀 폭이 다를 수 있습니다.
+
+[gamemenu.shader_shimmerless_note]
+note = Under the Shader list's picture: what Sharp-Shimmerless does. One short line.
+en = Sharp pixels all one size, so nothing shimmers.
+zh-Hans = 像素锐利且大小一致，画面不闪烁。
+es = Píxeles nítidos del mismo tamaño, sin parpadeo.
+pt-BR = Pixels nítidos do mesmo tamanho, sem cintilar.
+fr = Pixels nets, tous de la même taille, sans scintillement.
+de = Scharfe, gleich große Pixel, nichts flimmert.
+ja = くっきりした同じ大きさの画素。ちらつきません。
+it = Pixel nitidi tutti uguali, senza sfarfallio.
+vi = Pixel sắc nét, cùng một cỡ, nên không bị nhấp nháy.
+ko = 픽셀 크기를 균일하게 하여 흔들림을 줄입니다.
+
+[gamemenu.shader_crt_note]
+note = Under the Shader list's picture: what CRT looks like, an old tube TV. One short line.
+en = A tube TV: its lines and glowing colored dots.
+zh-Hans = 显像管电视：扫描线和发光的彩色点。
+es = Un televisor de tubo: sus líneas y puntos de color.
+pt-BR = Uma TV de tubo: as linhas e os pontos coloridos.
+fr = Une télé à tube : ses lignes et ses points de couleur.
+de = Ein Röhren-TV: Zeilen und leuchtende Farbpunkte.
+ja = ブラウン管テレビ。走査線と光る色の点。
+it = Una TV a tubo: le righe e i punti colorati.
+vi = TV đèn hình: đường quét và chấm màu phát sáng.
+ko = 브라운관 TV의 주사선과 빛나는 색 점을 표현합니다.
+
+[gamemenu.shader_crt_curved_note]
+note = Under the Shader list's picture: CRT Curved, the same tube TV with its glass curved and its corners round. One short line.
+en = The same tube TV, with its curved glass.
+zh-Hans = 同样的显像管电视，带弧形玻璃。
+es = El mismo televisor de tubo, con su cristal curvo.
+pt-BR = A mesma TV de tubo, com o vidro curvo.
+fr = La même télé à tube, avec sa vitre bombée.
+de = Derselbe Röhren-TV, mit gewölbtem Glas.
+ja = 同じブラウン管テレビに、丸みのあるガラス。
+it = La stessa TV a tubo, con il vetro curvo.
+vi = Vẫn TV đèn hình đó, với mặt kính cong.
+ko = 브라운관 TV의 곡면 유리까지 표현합니다.
+
+[gamemenu.shader_crt_glow_note]
+note = Under the Shader list's picture: what CRT Glow looks like, an old tube TV whose bright pixels blend and glow into their neighbours. One short line.
+en = A tube TV: bright pixels blend and glow together.
+zh-Hans = 显像管电视：明亮的像素融合发光。
+es = Un televisor de tubo: los píxeles brillantes se funden y brillan.
+pt-BR = Uma TV de tubo: pixels brilhantes se misturam e brilham.
+fr = Une télé à tube : les pixels lumineux se fondent et rayonnent.
+de = Ein Röhren-TV: helle Pixel verschmelzen und leuchten.
+ja = ブラウン管テレビ。明るい画素が溶け合って光る。
+it = Una TV a tubo: i pixel luminosi si fondono e brillano.
+vi = TV đèn hình: các pixel sáng hòa quyện và phát sáng.
+ko = 브라운관 TV의 밝은 픽셀이 섞이며 빛납니다.
+
+[gamemenu.shader_scanlines_note]
+note = Under the Shader list's picture: what Scanlines does. One short line.
+en = Dark lines between the game's rows.
+zh-Hans = 游戏画面的行与行之间有暗线。
+es = Líneas oscuras entre las filas del juego.
+pt-BR = Faixas escuras entre as linhas do jogo.
+fr = Des lignes sombres entre les rangées du jeu.
+de = Dunkle Linien zwischen den Zeilen des Spiels.
+ja = ゲームの行と行の間に暗い線。
+it = Linee scure tra le righe del gioco.
+vi = Đường tối giữa các dòng của trò chơi.
+ko = 게임 화면의 줄 사이에 어두운 선을 넣습니다.
+
+[gamemenu.shader_lcd_note]
+note = Under the Shader list's picture: what LCD Grid looks like, a handheld's screen. One short line.
+en = A handheld's screen: a grid around every pixel.
+zh-Hans = 掌机屏幕：每个像素周围都有网格。
+es = La pantalla de una portátil: una rejilla en cada píxel.
+pt-BR = A tela de um portátil: uma grade em cada pixel.
+fr = L'écran d'une console portable : une grille autour de chaque pixel.
+de = Wie ein Handheld: ein Raster um jedes Pixel.
+ja = 携帯機の画面。画素ごとに格子。
+it = Lo schermo di una portatile: una griglia attorno a ogni pixel.
+vi = Màn hình máy cầm tay: lưới quanh mỗi pixel.
+ko = 휴대용 게임기처럼 픽셀마다 격자를 표시합니다.
+
+[gamemenu.shader_lcd_unlit_note]
+note = Under the Shader list's picture: what LCD No Backlight looks like, the Game Boy's screen with no light behind it, where a white pixel shows the screen itself. One short line.
+en = No light behind it: white pixels show the screen.
+zh-Hans = 屏幕背后没有光：白色像素露出屏幕本身。
+es = Sin luz detrás: los píxeles blancos dejan ver la pantalla.
+pt-BR = Sem luz atrás: os pixels brancos mostram a própria tela.
+fr = Sans lumière derrière\u00a0: les pixels blancs montrent l'écran.
+de = Kein Licht dahinter: weiße Pixel zeigen den Bildschirm.
+ja = 背面の光なし。白い画素は画面そのもの。
+it = Senza luce dietro: i pixel bianchi mostrano lo schermo.
+vi = Không có đèn phía sau: pixel trắng để lộ màn hình.
+ko = 백라이트 없이 흰 픽셀로 바탕이 비치는 화면입니다.
+
+[gamemenu.shader_gbc_accurate_note]
+note = Under the Shader list's picture: what GBC Accurate looks like, the colors of the real Game Boy Color's LCD. One short line.
+en = The Game Boy Color's own LCD colors and dot grid.
+zh-Hans = Game Boy Color 实机的 LCD 色彩与点阵。
+es = Los colores y la rejilla de la pantalla del Game Boy Color.
+pt-BR = As cores e a grade da tela do Game Boy Color.
+fr = Les couleurs et la grille de l'écran du Game Boy Color.
+de = Die LCD-Farben und das Raster des Game Boy Color.
+ja = 実機 Game Boy Color の LCD の色とドット格子。
+it = I colori e la griglia del display del Game Boy Color.
+vi = Màu LCD và lưới chấm của Game Boy Color thực tế.
+ko = 실기 Game Boy Color LCD의 색상과 격자입니다.
+
+[gamemenu.shader_gba_accurate_note]
+note = Under the Shader list's picture: what GBA Accurate looks like, the colors of the real Game Boy Advance's backlit LCD. One short line.
+en = The Game Boy Advance's own LCD colors and dot grid.
+zh-Hans = Game Boy Advance 实机的 LCD 色彩与点阵。
+es = Los colores y la rejilla de la pantalla del Game Boy Advance.
+pt-BR = As cores e a grade da tela do Game Boy Advance.
+fr = Les couleurs et la grille de l'écran du Game Boy Advance.
+de = Die LCD-Farben und das Raster des Game Boy Advance.
+ja = 実機 Game Boy Advance の LCD の色とドット格子。
+it = I colori e la griglia del display del Game Boy Advance.
+vi = Màu LCD và lưới chấm của Game Boy Advance thực tế.
+ko = 실기 Game Boy Advance LCD의 색상과 격자입니다.
+
+[gamemenu.shader_screens_note]
+note = Under MENU's Shader list, the same for every choice: that row is for COBBui's own screens (the home, the shelves, the menus) while no game is on; each system chooses its games' shader in its own menu. The choice under the cursor shows on the whole screen. Two short lines at most.
+en = For the home and the menus. Each system has its own.
+zh-Hans = 用于主屏幕和菜单。
+es = Para el inicio y los menús. Cada sistema elige el suyo.
+pt-BR = Para o início e os menus. Cada sistema escolhe o seu.
+fr = Pour l'accueil et les menus. Chaque système choisit le sien.
+de = Für Start und Menüs. Jedes System wählt seinen eigenen.
+ja = ホームとメニュー用です。
+it = Per la Home e i menu. Ogni sistema sceglie il suo.
+vi = Cho màn hình chính và menu. Mỗi hệ máy có riêng.
+ko = 홈과 메뉴에 적용합니다. 게임 시스템은 따로 설정합니다.
+
+[gamemenu.strength_note]
+note = Under the Strength list's picture, the same for every step: what the percentage sets. One short line.
+en = How strong the lines and dots are.
+zh-Hans = 线条和色点的强度。
+es = Qué tan fuertes son las líneas y los puntos.
+pt-BR = A força das linhas e dos pontos.
+fr = L'intensité des lignes et des points.
+de = Wie stark Linien und Punkte sind.
+ja = 線と点の強さ。
+it = Quanto sono marcate le linee e i punti.
+vi = Độ đậm của đường quét và chấm màu.
+ko = 선과 점의 강도를 조절합니다.
+
+[gamemenu.strength]
+note = A row right under Shader in the in-game menu, the system menu and MENU, shown while the shader is CRT, CRT Curved, Scanlines or LCD Grid: how strongly its lines and grid are drawn over the picture, 10% to 100%. Its value is a percentage, or "per system" in MENU.
+en = Strength
+zh-Hans = 强度
+es = Intensidad
+pt-BR = Intensidade
+fr = Intensité
+de = Stärke
+ja = 強さ
+it = Intensità
+vi = Cường độ
+ko = 강도
+
+[gamemenu.hud]
+note = The last row of the in-game menu's Display tab, and the heading and first row of the page it opens: a small line in a corner of the screen, over the game, of what the player picked to see ("59.7 fps · 0.96x · 52°C": the frames a second, the speed against the game's own, the chip's temperature, and more). Its value is On or Off (menu.on_title, menu.off_title), and it holds for every game.
+en = On-Screen Stats
+zh-Hans = 屏幕信息
+es = Datos en pantalla
+pt-BR = Estatísticas na tela
+fr = Statistiques à l'écran
+de = Werte im Bild
+ja = 画面に情報を表示
+it = Statistiche a schermo
+vi = Thông số trên màn hình
+ko = 상태 정보 표시
+
+[gamemenu.hud_shows]
+note = A row of the On-Screen Stats page: which items the line shows. Its value names them (gamemenu.hud_items when there are more than two), and A opens their list, each On or Off
+en = Shows
+zh-Hans = 显示内容
+es = Muestra
+pt-BR = Mostra
+fr = Affiche
+de = Zeigt
+ja = 表示する項目
+it = Mostra
+vi = Hiển thị
+ko = 표시 항목
+
+[gamemenu.hud_fps]
+note = An item of On-Screen Stats: the frames the game draws a second
+en = FPS
+zh-Hans = 帧率
+es = FPS
+pt-BR = FPS
+fr = FPS
+de = FPS
+ja = FPS
+it = FPS
+vi = FPS
+ko = FPS
+
+[gamemenu.hud_speed]
+note = An item of On-Screen Stats: how fast the game runs against its own speed ("0.5x")
+en = Speed
+zh-Hans = 速度
+es = Velocidad
+pt-BR = Velocidade
+fr = Vitesse
+de = Geschwindigkeit
+ja = 速度
+it = Velocità
+vi = Tốc độ
+ko = 속도
+
+[gamemenu.hud_temp]
+note = An item of On-Screen Stats: how warm the handheld's chip is ("52°C")
+en = CPU Temperature
+zh-Hans = CPU 温度
+es = Temperatura CPU
+pt-BR = Temperatura da CPU
+fr = Température du CPU
+de = CPU-Temperatur
+ja = CPU温度
+it = Temperatura CPU
+vi = Nhiệt độ CPU
+ko = CPU 온도
+
+[gamemenu.hud_cpu]
+note = An item of On-Screen Stats: how busy the chip is ("CPU 34%")
+en = CPU Load
+zh-Hans = CPU 占用
+es = Uso de CPU
+pt-BR = Uso da CPU
+fr = Charge du CPU
+de = CPU-Auslastung
+ja = CPU使用率
+it = Carico CPU
+vi = Tải CPU
+ko = CPU 사용률
+
+[gamemenu.hud_clock]
+note = An item of On-Screen Stats: the chip's clock speed now ("1.3 GHz")
+en = CPU Clock
+zh-Hans = CPU 频率
+es = Frecuencia CPU
+pt-BR = Frequência da CPU
+fr = Fréquence du CPU
+de = CPU-Takt
+ja = CPUクロック
+it = Frequenza CPU
+vi = Xung nhịp CPU
+ko = CPU 클럭
+
+[gamemenu.hud_battery]
+note = An item of On-Screen Stats: the battery's charge ("87%")
+en = Battery
+zh-Hans = 电池
+es = Batería
+pt-BR = Bateria
+fr = Batterie
+de = Akku
+ja = バッテリー
+it = Batteria
+vi = Pin
+ko = 배터리
+
+[gamemenu.hud_time]
+note = An item of On-Screen Stats: the time of day
+en = Time
+zh-Hans = 时间
+es = Hora
+pt-BR = Hora
+fr = Heure
+de = Uhrzeit
+ja = 時刻
+it = Ora
+vi = Giờ
+ko = 시간
+
+[gamemenu.hud_items]
+note = The Shows row's value when more than two items are on: how many
+en.one = %d Item
+en.other = %d Items
+zh-Hans = %d 项
+es.one = %d elemento
+es.other = %d elementos
+pt-BR.one = %d item
+pt-BR.other = %d itens
+fr.one = %d élément
+fr.other = %d éléments
+de.one = %d Wert
+de.other = %d Werte
+ja = %d 項目
+it.one = %d elemento
+it.other = %d elementi
+vi = %d mục
+ko = %d개 항목
+
+[gamemenu.hud_corner]
+note = A row of the On-Screen Stats page: which corner of the screen the stats line is in
+en = Corner
+zh-Hans = 位置
+es = Esquina
+pt-BR = Canto
+fr = Coin
+de = Ecke
+ja = 位置
+it = Angolo
+vi = Góc
+ko = 위치
+
+[gamemenu.hud_top_left]
+note = Corner's value
+en = Top Left
+zh-Hans = 左上
+es = Arriba a la izquierda
+pt-BR = Superior esquerdo
+fr = En haut à gauche
+de = Oben links
+ja = 左上
+it = In alto a sinistra
+vi = Trên trái
+ko = 왼쪽 위
+
+[gamemenu.hud_top_right]
+note = Corner's value
+en = Top Right
+zh-Hans = 右上
+es = Arriba a la derecha
+pt-BR = Superior direito
+fr = En haut à droite
+de = Oben rechts
+ja = 右上
+it = In alto a destra
+vi = Trên phải
+ko = 오른쪽 위
+
+[gamemenu.hud_bottom_left]
+note = Corner's value
+en = Bottom Left
+zh-Hans = 左下
+es = Abajo a la izquierda
+pt-BR = Inferior esquerdo
+fr = En bas à gauche
+de = Unten links
+ja = 左下
+it = In basso a sinistra
+vi = Dưới trái
+ko = 왼쪽 아래
+
+[gamemenu.hud_bottom_right]
+note = Corner's value
+en = Bottom Right
+zh-Hans = 右下
+es = Abajo a la derecha
+pt-BR = Inferior direito
+fr = En bas à droite
+de = Unten rechts
+ja = 右下
+it = In basso a destra
+vi = Dưới phải
+ko = 오른쪽 아래
+
+[gamemenu.hud_edge]
+note = A row of the On-Screen Stats page: how far the stats line is from the screen's edges
+en = Edge Distance
+zh-Hans = 边距
+es = Distancia al borde
+pt-BR = Distância da borda
+fr = Distance au bord
+de = Randabstand
+ja = 端からの距離
+it = Distanza dal bordo
+vi = Cách mép
+ko = 가장자리 여백
+
+[gamemenu.hud_close]
+note = Edge Distance's value: near the edges
+en = Close
+zh-Hans = 近
+es = Cerca
+pt-BR = Perto
+fr = Proche
+de = Nah
+ja = 近い
+it = Vicina
+vi = Gần
+ko = 좁게
+
+[gamemenu.hud_normal]
+note = Edge Distance's and Size's value: as it ships
+en = Normal
+zh-Hans = 标准
+es = Normal
+pt-BR = Normal
+fr = Normale
+de = Normal
+ja = 標準
+it = Normale
+vi = Bình thường
+ko = 보통
+
+[gamemenu.hud_far]
+note = Edge Distance's value: further in from the edges
+en = Far
+zh-Hans = 远
+es = Lejos
+pt-BR = Longe
+fr = Loin
+de = Weit
+ja = 遠い
+it = Lontana
+vi = Xa
+ko = 넓게
+
+[gamemenu.hud_background]
+note = A row of the On-Screen Stats page: what is behind the stats line's text
+en = Background
+zh-Hans = 背景
+es = Fondo
+pt-BR = Fundo
+fr = Fond
+de = Hintergrund
+ja = 背景
+it = Sfondo
+vi = Nền
+ko = 배경
+
+[gamemenu.hud_pill]
+note = Background's value: a rounded box in the theme's colors (the other is Shadow)
+en = Pill
+zh-Hans = 胶囊
+es = Píldora
+pt-BR = Pílula
+fr = Pastille
+de = Kapsel
+ja = カプセル
+it = Pillola
+vi = Khung bo tròn
+ko = 둥근 배경
+
+[gamemenu.hud_shadow]
+note = Background's value: a shadow around the text alone
+en = Shadow
+zh-Hans = 阴影
+es = Sombra
+pt-BR = Sombra
+fr = Ombre
+de = Schatten
+ja = 影
+it = Ombra
+vi = Bóng đổ
+ko = 그림자
+
+[gamemenu.hud_opacity]
+note = A row of the On-Screen Stats page: how see-through the stats line is, 100%, 75% or 50%
+en = Opacity
+zh-Hans = 不透明度
+es = Opacidad
+pt-BR = Opacidade
+fr = Opacité
+de = Deckkraft
+ja = 不透明度
+it = Opacità
+vi = Độ đậm
+ko = 불투명도
+
+[gamemenu.hud_color]
+note = A row of the On-Screen Stats page: the color of the stats line's text. Its values are Theme, White, Green and Yellow (look.accent_green, look.accent_yellow)
+en = Text Color
+zh-Hans = 文字颜色
+es = Color del texto
+pt-BR = Cor do texto
+fr = Couleur du texte
+de = Textfarbe
+ja = 文字の色
+it = Colore del testo
+vi = Màu chữ
+ko = 글자색
+
+[gamemenu.hud_theme]
+note = Text Color's value: the theme's own text color (as MENU's Theme row, sysmenu.theme)
+en = Theme
+zh-Hans = 主题
+es = Tema
+pt-BR = Tema
+fr = Thème
+de = Design
+ja = テーマ
+it = Tema
+vi = Chủ đề
+ko = 테마
+
+[gamemenu.hud_white]
+note = Text Color's value
+en = White
+zh-Hans = 白色
+es = Blanco
+pt-BR = Branco
+fr = Blanc
+de = Weiß
+ja = ホワイト
+it = Bianco
+vi = Trắng
+ko = 흰색
+
+[gamemenu.hud_size]
+note = A row of the On-Screen Stats page: the size of the stats line's text
+en = Size
+zh-Hans = 大小
+es = Tamaño
+pt-BR = Tamanho
+fr = Taille
+de = Größe
+ja = サイズ
+it = Dimensione
+vi = Cỡ chữ
+ko = 크기
+
+[gamemenu.hud_small]
+note = Size's value: smaller than Normal
+en = Small
+zh-Hans = 小
+es = Pequeño
+pt-BR = Pequeno
+fr = Petite
+de = Klein
+ja = 小
+it = Piccola
+vi = Nhỏ
+ko = 작게
+
+[gamemenu.core_shelf]
+note = The value of a game's Core row on its details page (X on a game) when the game has no core of its own and runs on its shelf's (MENU > the shelf's Core row): %s is the core's name ("mgba"), never translated. Left, Right or A on the row gives the game a core of its own (2026-11-27). Short: a row's value.
+en = %s (Shelf's)
+zh-Hans = %s（游戏架）
+es = %s (del estante)
+pt-BR = %s (da estante)
+fr = %s (de l'étagère)
+de = %s (des Regals)
+ja = %s（棚の設定）
+it = %s (dello scaffale)
+vi = %s (theo danh sách)
+ko = %s (목록 설정)

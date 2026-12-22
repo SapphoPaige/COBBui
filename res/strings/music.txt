@@ -1,0 +1,171 @@
+# MENU > Menu Music (src/bgm_menu.c): its rows, their values and its notes.
+# The heading is sysmenu.menu_music; On and Off are menu.on_title and
+# menu.off_title. Menu Music is a folder on the card: %s, never translated.
+
+[music.music]
+note = Menu Music's first row: the music on or off
+en = Music
+zh-Hans = 音乐
+es = Música
+pt-BR = Música
+fr = Musique
+de = Musik
+ja = 音楽
+it = Musica
+vi = Nhạc
+ko = 음악
+
+[music.volume]
+note = Menu Music's row: how loud, under the system's volume
+en = Volume
+zh-Hans = 音量
+es = Volumen
+pt-BR = Volume
+fr = Volume
+de = Lautstärke
+ja = 音量
+it = Volume
+vi = Âm lượng
+ko = 음량
+
+[music.builtin]
+note = Menu Music's row: whether COBBui's own tracks play along with yours. On or Off.
+en = COBBui Tracks
+zh-Hans = COBBui 曲目
+es = Pistas de COBBui
+pt-BR = Faixas do COBBui
+fr = Pistes COBBui
+de = COBBui-Titel
+ja = COBBui の曲
+it = Tracce di COBBui
+vi = Nhạc COBBui
+ko = COBBui 음악
+
+[music.track]
+note = Menu Music's row: Shuffle, or one track over and over
+en = Track
+zh-Hans = 曲目
+es = Pista
+pt-BR = Faixa
+fr = Piste
+de = Titel
+ja = 曲
+it = Traccia
+vi = Bài nhạc
+ko = 트랙
+
+[music.popup]
+note = review: Menu Music's row: whether Cobb says each new song's name on the shelf
+en = Song Pop-up
+zh-Hans = 歌曲提示
+es = Aviso de canción
+pt-BR = Aviso de música
+fr = Titre du morceau
+de = Titelanzeige
+ja = 曲名ポップアップ
+it = Avviso brano
+vi = Thông báo bài hát
+ko = 곡 알림
+
+[music.playing]
+note = Menu Music's row: what plays now; A on it is the next track
+en = Playing
+zh-Hans = 正在播放
+es = Sonando
+pt-BR = Tocando
+fr = En cours
+de = Jetzt läuft
+ja = 再生中
+it = In riproduzione
+vi = Đang phát
+ko = 재생 중
+
+[music.shuffle]
+note = Track's value: every track, in a random order
+en = Shuffle
+zh-Hans = 随机播放
+es = Aleatorio
+pt-BR = Aleatório
+fr = Aléatoire
+de = Zufall
+ja = シャッフル
+it = Casuale
+vi = Ngẫu nhiên
+ko = 무작위 재생
+
+[music.nothing]
+note = Playing's value when nothing plays. Begun with a capital.
+en = Nothing
+zh-Hans = 无
+es = Nada
+pt-BR = Nada
+fr = Rien
+de = Nichts
+ja = なし
+it = Niente
+vi = Không có gì
+ko = 없음
+
+[music.no_tracks]
+note = MENU > Menu Music's value when the folder has no tracks. Begun with a capital.
+en = No tracks
+zh-Hans = 没有曲目
+es = Sin pistas
+pt-BR = Sem faixas
+fr = Aucune piste
+de = Keine Titel
+ja = 曲なし
+it = Nessuna traccia
+vi = Chưa có bài
+ko = 곡 없음
+
+[music.mine_and_builtin]
+note = A note under the rows: how many of the card's own tracks play (those in its Menu Music folder), then how many of COBBui's. Plural by the first number.
+en.one = %d of yours, %d COBBui
+en.other = %d of yours, %d COBBui
+zh-Hans = 你的 %d 首，COBBui %d 首
+es.one = %d tuya, %d de COBBui
+es.other = %d tuyas, %d de COBBui
+pt-BR.one = %d sua, %d do COBBui
+pt-BR.other = %d suas, %d do COBBui
+fr.one = %d des vôtres, %d de COBBui
+fr.other = %d des vôtres, %d de COBBui
+de.one = %d eigener, %d von COBBui
+de.other = %d eigene, %d von COBBui
+ja = 自分の曲 %d 曲、COBBui %d 曲
+it.one = %d tua, %d di COBBui
+it.other = %d tue, %d di COBBui
+vi = %d bài của bạn, %d của COBBui
+ko = 내 음악 %d · COBBui %d
+
+[music.mine_count]
+note = A note under the rows: how many of the card's own tracks play, COBBui's left out
+en.one = %d track of yours
+en.other = %d tracks of yours
+zh-Hans = 你的 %d 首曲目
+es.one = %d pista tuya
+es.other = %d pistas tuyas
+pt-BR.one = %d faixa sua
+pt-BR.other = %d faixas suas
+fr.one = %d piste à vous
+fr.other = %d pistes à vous
+de.one = %d eigener Titel
+de.other = %d eigene Titel
+ja = 自分の曲 %d 曲
+it.one = %d traccia tua
+it.other = %d tracce tue
+vi = %d bài của bạn
+ko = 내 음악 %d곡
+
+[music.put_files]
+note = The note under the rows while none of the card's own tracks play: what to put where. %s is Menu Music, the folder at the top of the card: its name on the card, never translated. Short: the note sits in one line of the panel.
+en = Add MP3 or OGG to %s
+zh-Hans = MP3、OGG 放入 %s
+es = Agrega MP3 u OGG a %s
+pt-BR = Ponha MP3 ou OGG em %s
+fr = MP3 ou OGG dans %s
+de = MP3 oder OGG nach %s
+ja = MP3 か OGG を %s へ
+it = Metti MP3 o OGG in %s
+vi = Thêm MP3/OGG vào %s
+ko = %s에 MP3·OGG 추가

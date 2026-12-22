@@ -1,0 +1,288 @@
+# The boot screen's line on a first start (DESIGN.md 11.20): drawn into
+# pictures by design/tools/genfirststart.py, one set a language, which plastron's
+# splash lays over the boot animation while COBBui is copied onto the card.
+# Not read by the launcher.
+
+[boot.setup]
+note = Under the boot animation while a new card gets its COBBui, about a minute. One line, centered, at most 560 of the panel's 640 pixels.
+en = Setting up COBBui on this card
+zh-Hans = 正在为此存储卡设置 COBBui
+es = Preparando COBBui en esta tarjeta
+pt-BR = Preparando o COBBui neste cartão
+fr = Installation de COBBui sur cette carte
+de = COBBui wird auf dieser Karte eingerichtet
+ja = このカードに COBBui をセットアップ中
+it = Installazione di COBBui su questa scheda
+vi = Đang cài COBBui lên thẻ nhớ này
+ko = 카드에 COBBui 설정 중
+
+[boot.update]
+note = The same, after a system update, while the newer COBBui is copied onto the card
+en = Updating COBBui on this card
+zh-Hans = 正在更新此存储卡上的 COBBui
+es = Actualizando COBBui en esta tarjeta
+pt-BR = Atualizando o COBBui neste cartão
+fr = Mise à jour de COBBui sur cette carte
+de = COBBui wird auf dieser Karte aktualisiert
+ja = このカードの COBBui を更新中
+it = Aggiornamento di COBBui su questa scheda
+vi = Đang cập nhật COBBui trên thẻ nhớ này
+ko = 카드의 COBBui 업데이트 중
+
+# The TrimUI Brick's start when its closed files are missing from the card
+# (the PowerVR driver and the XR829 firmware, the player's own copy, which
+# the COBBui Installer puts in the boot partition's closed/): drawn into
+# pictures by design/tools/genclosed.py, which the Brick's splash shows instead of
+# starting COBBui. Two lines on the boot screen's ground, centered.
+
+[boot.closed_missing]
+note = The heading: the Brick can't start, as files the installer adds are not on its card. At most 900 of the Brick's 1024 pixels.
+en = This card is missing the Brick's graphics and Wi-Fi files
+zh-Hans = 此存储卡缺少 Brick 的图形和 Wi-Fi 文件
+es = A esta tarjeta le faltan los archivos de gráficos y Wi-Fi del Brick
+pt-BR = Faltam neste cartão os arquivos de gráficos e Wi-Fi do Brick
+fr = Il manque sur cette carte les fichiers graphiques et Wi-Fi du Brick
+de = Auf dieser Karte fehlen die Grafik- und WLAN-Dateien des Brick
+ja = このカードには Brick のグラフィックと Wi-Fi のファイルがありません
+it = In questa scheda mancano i file grafici e Wi-Fi del Brick
+vi = Thẻ nhớ này thiếu tệp đồ họa và Wi-Fi của Brick
+ko = Brick의 그래픽·Wi-Fi 파일이 없습니다
+
+[boot.closed_missing_do]
+note = Under the heading: what to do. POWER is the button. At most 900 of the Brick's 1024 pixels.
+en = Run the COBBui Installer's Update on a computer. POWER turns the Brick off.
+zh-Hans = 请在电脑上运行 COBBui 安装程序的“更新”。按 POWER 关闭 Brick。
+es = Ejecuta Actualizar del Instalador de COBBui en un ordenador. POWER apaga el Brick.
+pt-BR = Use Atualizar do Instalador do COBBui em um computador. POWER desliga o Brick.
+fr = Lancez la mise à jour de l'Installateur COBBui sur un ordinateur. POWER éteint le Brick.
+de = Führe das Update im COBBui-Installer an einem Computer aus. POWER schaltet den Brick aus.
+ja = パソコンで COBBui インストーラーの「アップデート」を実行してください。POWER で Brick の電源が切れます。
+it = Esegui Aggiorna dell'Installer di COBBui su un computer. POWER spegne il Brick.
+vi = Hãy chạy Cập nhật trong COBBui Installer trên máy tính. Nhấn POWER để tắt Brick.
+ko = PC에서 COBBui Installer로 업데이트하세요. POWER를 누르면 Brick이 꺼집니다.
+
+
+# The same on the TrimUI Smart Pro, whose start is the Brick's and needs the
+# same closed files: its own name in both lines (design/tools/genclosed.py, the
+# package's smartpro/), drawn on its 1368-unit canvas
+[boot.closed_missing_smartpro]
+note = The heading on the Smart Pro: as boot.closed_missing, with its name. At most 900 of the canvas's 1368 units.
+en = This card is missing the Smart Pro's graphics and Wi-Fi files
+zh-Hans = 此存储卡缺少 Smart Pro 的图形和 Wi-Fi 文件
+es = A esta tarjeta le faltan los archivos de gráficos y Wi-Fi del Smart Pro
+pt-BR = Faltam neste cartão os arquivos de gráficos e Wi-Fi do Smart Pro
+fr = Il manque sur cette carte les fichiers graphiques et Wi-Fi du Smart Pro
+de = Auf dieser Karte fehlen die Grafik- und WLAN-Dateien des Smart Pro
+ja = このカードには Smart Pro のグラフィックと Wi-Fi のファイルがありません
+it = In questa scheda mancano i file grafici e Wi-Fi dello Smart Pro
+vi = Thẻ nhớ này thiếu tệp đồ họa và Wi-Fi của Smart Pro
+ko = Smart Pro의 그래픽·Wi-Fi 파일이 없습니다
+
+[boot.closed_missing_smartpro_do]
+note = Under the heading on the Smart Pro: what to do, as boot.closed_missing_do, with its name. POWER is the button.
+en = Run the COBBui Installer's Update on a computer. POWER turns the Smart Pro off.
+zh-Hans = 请在电脑上运行 COBBui 安装程序的“更新”。按 POWER 关闭 Smart Pro。
+es = Ejecuta Actualizar del Instalador de COBBui en un ordenador. POWER apaga el Smart Pro.
+pt-BR = Use Atualizar do Instalador do COBBui em um computador. POWER desliga o Smart Pro.
+fr = Lancez la mise à jour de l'Installateur COBBui sur un ordinateur. POWER éteint le Smart Pro.
+de = Führe das Update im COBBui-Installer an einem Computer aus. POWER schaltet den Smart Pro aus.
+ja = パソコンで COBBui インストーラーの「アップデート」を実行してください。POWER で Smart Pro の電源が切れます。
+it = Esegui Aggiorna dell'Installer di COBBui su un computer. POWER spegne lo Smart Pro.
+vi = Hãy chạy Cập nhật trong COBBui Installer trên máy tính. Nhấn POWER để tắt Smart Pro.
+ko = PC에서 COBBui Installer로 업데이트하세요. POWER를 누르면 Smart Pro가 꺼집니다.
+
+# A start that is taking longer than it should (DESIGN.md 11.20, "Slower than
+# usual"): drawn into pictures by design/tools/genbootslow.py, one set a language and
+# a handheld, which plastron's splash lays over the boot animation. From 5 s
+# the step under way at the foot, with its code (" · C3", not translated);
+# from 20 s the first line over Cobb and what to do under the step. Each one
+# line, at most 896 of the launcher's 1024 units (64 in from each edge).
+
+[boot.slow]
+note = Over Cobb at the top of the boot screen, 20 s into a start that is normally done in 2 s. Calm: a fact, not an alarm. At most 896 units at label size (55).
+en = Taking longer than usual
+zh-Hans = 比平时慢一些
+es = Está tardando más de lo normal
+pt-BR = Demorando mais que o normal
+fr = Plus long que d'habitude
+de = Dauert länger als sonst
+ja = いつもより時間がかかっています
+it = Ci vuole più del solito
+vi = Lâu hơn thường lệ
+ko = 평소보다 오래 걸리고 있습니다
+
+[boot.stage_mount]
+note = The step under way at the foot of the boot screen, from 5 s: the card's games partition is being opened (mounted). A short status, no full stop. At most about 800 units at meta size (37), its code follows it.
+en = Opening the card
+zh-Hans = 正在打开存储卡
+es = Abriendo la tarjeta
+pt-BR = Abrindo o cartão
+fr = Ouverture de la carte
+de = Karte wird geöffnet
+ja = カードを開いています
+it = Apertura della scheda
+vi = Đang mở thẻ nhớ
+ko = 카드 여는 중
+
+[boot.stage_format]
+note = The same: a new card's games partition is being made and formatted (its first start, before COBBui is copied).
+en = Preparing the card
+zh-Hans = 正在准备存储卡
+es = Preparando la tarjeta
+pt-BR = Preparando o cartão
+fr = Préparation de la carte
+de = Karte wird vorbereitet
+ja = カードを準備しています
+it = Preparazione della scheda
+vi = Đang chuẩn bị thẻ nhớ
+ko = 카드 준비 중
+
+[boot.stage_check]
+note = The same: the card is being checked and repaired after a power-off that was not clean (a flat battery). Can take a while on a full card.
+en = Checking the card
+zh-Hans = 正在检查存储卡
+es = Revisando la tarjeta
+pt-BR = Verificando o cartão
+fr = Vérification de la carte
+de = Karte wird geprüft
+ja = カードを確認しています
+it = Controllo della scheda
+vi = Đang kiểm tra thẻ nhớ
+ko = 카드 검사 중
+
+[boot.stage_switch]
+note = The same: a system update downloaded earlier is being put in place (or one that did not start is being put back).
+en = Switching to the new version
+zh-Hans = 正在切换到新版本
+es = Cambiando a la nueva versión
+pt-BR = Mudando para a nova versão
+fr = Passage à la nouvelle version
+de = Wechsel zur neuen Version
+ja = 新しいバージョンに切り替えています
+it = Passaggio alla nuova versione
+vi = Đang chuyển sang phiên bản mới
+ko = 새 버전으로 전환 중
+
+[boot.stage_launch]
+note = The same: COBBui itself is starting, the last step before the home.
+en = Starting COBBui
+zh-Hans = 正在启动 COBBui
+es = Iniciando COBBui
+pt-BR = Iniciando o COBBui
+fr = Démarrage de COBBui
+de = COBBui wird gestartet
+ja = COBBui を起動しています
+it = Avvio di COBBui
+vi = Đang khởi động COBBui
+ko = COBBui 시작 중
+
+[boot.stuck]
+note = Under the step, from 20 s, and in place of the first start's line when its bar has not moved for a minute: what to do if the start never ends. POWER is the button. The tutorial's "Frozen screen? Hold POWER for 10 s." in other words. At most 896 units at meta size (37).
+en = Stuck? Hold POWER for 10 s, then turn it on.
+zh-Hans = 卡住了？按住 POWER 10 秒，再开机。
+es = ¿Se atascó? Mantén POWER 10 s y enciende.
+pt-BR = Travou? Segure POWER por 10 s e ligue.
+fr = Bloqué ? Maintenez POWER 10 s, puis rallumez.
+de = Hängt es? Halte POWER 10 s, dann einschalten.
+ja = 止まったら POWER を 10 秒長押しして再起動。
+it = Bloccata? Tieni POWER per 10 s, poi riaccendi.
+vi = Bị treo? Giữ POWER 10 giây, rồi bật lại.
+ko = 멈췄다면 POWER를 10초 눌러 끈 뒤 켜세요.
+
+# The card's check (C3) after a power-off that was not clean, which on a full
+# card takes minutes: from 5 s, over Cobb, the time it has taken (label) and
+# under it the time left or a note (meta), with a bar under the step (DESIGN.md
+# 11.20, "Checking the card"). Templates: design/tools/genbootslow.py draws the words
+# and each digit as pictures, and the splash puts the numbers in. %d is a
+# whole number; keep each one, in the order the line needs.
+
+[boot.check_s]
+note = Over Cobb while the card is checked: how long the check has taken so far, under a minute. %d is the seconds. A duration as a clock shows it, no words around it; the line under it says what it is for.
+en = %d s
+zh-Hans = %d 秒
+es = %d s
+pt-BR = %d s
+fr = %d s
+de = %d s
+ja = %d 秒
+it = %d s
+vi = %d giây
+ko = %d초
+
+[boot.check_min_s]
+note = The same, from a minute: the minutes, then the seconds
+en = %d min %d s
+zh-Hans = %d 分 %d 秒
+es = %d min %d s
+pt-BR = %d min %d s
+fr = %d min %d s
+de = %d min %d s
+ja = %d 分 %d 秒
+it = %d min %d s
+vi = %d phút %d giây
+ko = %d분 %d초
+
+[boot.check_h_min]
+note = The same, from an hour: the hours, then the minutes
+en = %d h %d min
+zh-Hans = %d 小时 %d 分钟
+es = %d h %d min
+pt-BR = %d h %d min
+fr = %d h %d min
+de = %d h %d min
+ja = %d 時間 %d 分
+it = %d h %d min
+vi = %d giờ %d phút
+ko = %d시간 %d분
+
+[boot.check_left_s]
+note = Under the time it has taken: about how long the check still needs, under a minute, from what the card's last check read. %d is the seconds, in tens (20, 30, 40). At most 896 units at meta size (37).
+en = About %d s left
+zh-Hans = 大约还需 %d 秒
+es = Quedan unos %d s
+pt-BR = Faltam cerca de %d s
+fr = Environ %d s restantes
+de = Noch etwa %d s
+ja = 残り約 %d 秒
+it = Mancano circa %d s
+vi = Còn khoảng %d giây
+ko = 약 %d초 남음
+
+[boot.check_left_min]
+note = The same in minutes, rounded up: %d is the minutes
+en = About %d min left
+zh-Hans = 大约还需 %d 分钟
+es = Quedan unos %d min
+pt-BR = Faltam cerca de %d min
+fr = Environ %d min restantes
+de = Noch etwa %d min
+ja = 残り約 %d 分
+it = Mancano circa %d min
+vi = Còn khoảng %d phút
+ko = 약 %d분 남음
+
+[boot.check_almost]
+note = The same, with less than 15 seconds left
+en = Almost done
+zh-Hans = 快完成了
+es = Casi listo
+pt-BR = Quase pronto
+fr = Presque terminé
+de = Fast fertig
+ja = まもなく完了します
+it = Quasi finito
+vi = Sắp xong
+ko = 곧 완료됩니다
+
+[boot.check_long]
+note = In place of the time left when there is no fair estimate: the card's first check, or a card that holds more than at its last check. Calm: why it is slow, not an alarm. At most 896 units at meta size (37).
+en = This can take a few minutes on a full card
+zh-Hans = 存储卡较满时可能需要几分钟
+es = En una tarjeta llena puede tardar unos minutos
+pt-BR = Num cartão cheio, pode levar alguns minutos
+fr = Une carte pleine peut prendre quelques minutes
+de = Bei voller Karte kann es einige Minuten dauern
+ja = カードがいっぱいだと数分かかることがあります
+it = Con la scheda piena può volerci qualche minuto
+vi = Có thể mất vài phút nếu thẻ nhớ đầy
+ko = 카드가 가득 차면 몇 분 걸릴 수 있습니다

@@ -1,0 +1,258 @@
+#!/bin/sh
+# The card's third partition, for games, saves and music: exFAT, so a Mac or
+# PC can read and write it. The card image only has boot and root, so on the
+# first boot this adds the partition over the rest of the card, whatever its
+# size, and formats it. Every boot after that just mounts it.
+#
+# Run by init straight after the basic mounts (see /etc/inittab), not by rcS
+# with the other startup scripts: ZyperOS needs this and nothing else from
+# them, and starts the moment it is done. `stop` unmounts it at shutdown.
+#
+# The label comes from /etc/default/datapart (DATA_LABEL=...), if there is one,
+# and so does the card, where it isn't the SD card (CARD=/dev/vda: QEMU's
+# virtio disk, plastron's qemu_defconfig), and the two settings of the repair
+# below: CHECK_CPU_MAX and CHECK_LOG.
+
+CARD=/dev/mmcblk0
+MOUNT=/mnt/SDCARD
+DATA_LABEL=PIXEL2
+# The CPU's ceiling while the repair runs, in kHz; none by default
+CHECK_CPU_MAX=
+# Where on the mounted partition the repair's report goes
+CHECK_LOG=.plastron/card-check.txt
+# What fsck.exfat prints, until report puts it in CHECK_LOG
+CHECK_OUT=/tmp/datapart-check
+# What tells the boot screen how far the repair is, where the image has a
+# splash to show it (its package's cardcheck.sh): read on that path only
+CARDCHECK=/usr/share/splash/cardcheck.sh
+[ -r /etc/default/datapart ] && . /etc/default/datapart
+# A disk whose name ends in a digit numbers its partitions after a p
+# (mmcblk0p3), any other straight after its name (vda3)
+case $CARD in
+*[0-9]) PART=${CARD}p ;;
+*) PART=$CARD ;;
+esac
+DATA=${PART}3
+DISK=/sys/block/${CARD#/dev/}
+
+# The kernel's panic for a task stuck 60 s, which the kernel's line sets for
+# the start (boot-prelude.cmd), off for a long write to the card: a fresh
+# card's format
+hung_panic_off() {
+	[ -w /proc/sys/kernel/hung_task_panic ] && echo 0 > /proc/sys/kernel/hung_task_panic
+}
+
+# The step this start is on, for the boot screen, which says it when a start
+# is slower than usual (the splash's slowline.h; ZyperOS's DESIGN.md 11.20),
+# and for the kernel's log, whose end crashlog reports after a restart:
+# C1 the games partition mounting, C2 it made, C3 its check. Builtins only:
+# C1 is every start's.
+stage() {
+	echo "$1" 2> /dev/null > ${SPLASH_STAGE:-/tmp/splash-stage}
+	echo "zyboot: stage=$1" 2> /dev/null > ${KMSG:-/dev/kmsg}
+}
+
+create() {
+	hung_panic_off
+	echo "datapart: first boot, adding $DATA over the rest of the card" > /dev/kmsg
+	# Right after the system, on a 4 MiB boundary (the card's erase blocks):
+	# after root, or after root B (partition 4) on a card with two system
+	# slots, which comes after root A (ZyperOS's docs/updates.md). The start
+	# has to be given: left to itself, sfdisk takes the first free gap,
+	# which is the bootloader's, between sector 64 and boot at 16 MiB. Type
+	# 7 is exFAT in an MBR table; the size is the rest of the card. -N 3: the
+	# third entry, which a card with slots leaves free for it.
+	start=0
+	for n in 2 4; do
+		p=$DISK/${PART#/dev/}$n
+		[ -f $p/start ] || continue
+		end=$(( $(cat $p/start) + $(cat $p/size) ))
+		[ $end -gt $start ] && start=$end
+	done
+	start=$(( (start + 8191) / 8192 * 8192 ))
+	echo "start=$start, type=7" | sfdisk --quiet -N 3 --no-reread $CARD || return 1
+	# Root is mounted, so the kernel won't re-read the whole table; add the
+	# one partition instead
+	partx --add --nr 3 $CARD || return 1
+	# 32 KB clusters, as on the Brick: Linux reads a folder a whole cluster at
+	# a time, and mkfs.exfat's own choice, 128 KB on a card this size, made
+	# every folder ZyperOS reads at boot cost 128 KB of card
+	mkfs.exfat -c 32K -L "$DATA_LABEL" $DATA > /dev/null || return 1
+	echo "datapart: $DATA formatted as exFAT, label $DATA_LABEL" > /dev/kmsg
+}
+
+# A partition that was not unmounted cleanly (a flat battery, a pulled cable)
+# is checked and repaired before it is mounted. Linux will not do it, and will
+# not forget it either: a volume that is dirty when mounted stays dirty for
+# good, however cleanly it is unmounted after (fs/exfat keeps the flag as
+# persistent), so one bad power-off had every later boot warning that the
+# card needed fsck - seen 2026-10-02 after shutdowns that unmounted fine. The
+# flag is bit 1 of VolumeFlags, byte 106 of the boot sector: one od, so a
+# clean boot pays for reading one byte.
+#
+# The CPU under CHECK_CPU_MAX while it runs, where the image sets one (the
+# GKD Pixel 2's, at 1008 MHz, as for ZyperOS's first copy: its
+# /etc/default/zyperos says why). This runs before rcS, on the kernel's
+# performance governor, so it would otherwise run at the CPU's top clock,
+# with the card and the DDR at their busiest: the copy that hung one Pixel 2
+# at that clock was the same work (2026-11-13), and a freeze here leaves the
+# card dirty again for the next boot to check (2026-11-15). Put back after.
+#
+# What fsck.exfat said and did goes into CHECK_LOG once the partition is
+# mounted (report, below): it is what tells which file a repair took away.
+#
+# `repair refused`: the same repair for a partition the kernel would not
+# mount (mount_data, below), whatever its flag says.
+#
+# On a full card it takes minutes (141,000 files took a player's 237 s) and
+# prints nothing as it goes, so the boot screen shows how far it is: the
+# splash's cardcheck.sh tells the splash its process and how much the card's
+# last check read, which it keeps on the boot partition (partition 1). The
+# check is run in the background and waited for, only so its process is
+# known; it is the same check.
+repair() {
+	local cpu_max=/sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq cpu_was= t0 t1 rest rc pid cc=
+	if [ "$1" = refused ]; then
+		why="the kernel would not mount it"
+	else
+		flags=$(od -An -tu1 -j106 -N1 $DATA)
+		[ $(( flags & 2 )) -eq 0 ] && return
+		why="the card was not shut down cleanly"
+	fi
+	stage C3
+	echo "datapart: $DATA: $why; checking it" > ${KMSG:-/dev/kmsg}
+	[ -r $CARDCHECK ] && . $CARDCHECK && cardcheck_begin $DATA ${PART}1 && cc=1
+	if [ -n "$CHECK_CPU_MAX" ] && [ -w $cpu_max ] && read -r cpu_was < $cpu_max; then
+		echo "$CHECK_CPU_MAX" > $cpu_max
+	fi
+	read -r t0 rest < /proc/uptime
+	fsck.exfat -p $DATA > $CHECK_OUT 2>&1 &
+	pid=$!
+	[ -n "$cc" ] && cardcheck_ask $pid $t0
+	wait $pid
+	rc=$?
+	[ -n "$cpu_was" ] && echo "$cpu_was" > $cpu_max
+	read -r t1 rest < /proc/uptime
+	echo "datapart: fsck.exfat finished with status $rc" > ${KMSG:-/dev/kmsg}
+	echo "status $rc, from ${t0}s to ${t1}s after the kernel started" >> $CHECK_OUT
+	[ -n "$cc" ] && cardcheck_end $rc $t0 $t1
+}
+
+# The repair's report on the partition, where a computer or the logs a
+# player sends read it: its date, then what fsck.exfat printed, after the
+# reports before it, of which the file keeps its last 400 lines. Nothing on
+# a clean boot. A status above 0 means it found something: 1 that it fixed
+# it, 4 that some was left as it was.
+report() {
+	local log=$MOUNT/$CHECK_LOG
+	[ -f $CHECK_OUT ] || return 0
+	mkdir -p "${log%/*}"
+	{
+		[ -f "$log" ] && tail -n 400 "$log"
+		echo "--- $(date '+%Y-%m-%d %H:%M:%S') $why; fsck.exfat -p:"
+		cat $CHECK_OUT
+	} > "$log.new" && mv "$log.new" "$log"
+	rm -f $CHECK_OUT
+}
+
+# The games partition mounted. One the kernel refuses though nothing marked
+# it as not unmounted cleanly is damaged in its own records: a computer that
+# wrote on clusters its bitmap called free (a second card's, an R36S's stock
+# card after a Mac indexed it, 2026-12-17: "failed to load alloc-bitmap",
+# EIO), or a fault the flag never saw. It is repaired as a dirty one is,
+# then mounted; what the repair could not mend stays unmounted, as before.
+# ZyperOS cannot start without this partition, and it is ZyperOS's own, so
+# this is not asked, as a second card's repair is (Storage, cardslot).
+# ROCKNIX's automount does the same for its games card (fsck, then mount).
+mount_data() {
+	mount -t exfat -o noatime $DATA $MOUNT && return 0
+	echo "datapart: $DATA would not mount" > ${KMSG:-/dev/kmsg}
+	repair refused
+	mount -t exfat -o noatime $DATA $MOUNT
+}
+
+start() {
+	# The DDR at its top rate and held there, before the card's first work:
+	# the first boot's partition and copy (ZyperOS's, a minute or more), or
+	# the repair after a bad power-off. The DMC driver starts on
+	# simple_ondemand, which moves it between 194, 328 and 1056 MHz as often
+	# as every 50 ms, and on a first boot that went on for the whole copy,
+	# since S01governor, which held it at 1056 from then on, runs only after
+	# it. 194 MHz is a rate the GKD Pixel 2's own firmware uses only asleep
+	# (its auto-min-freq is 328 MHz), and ZyperOS never once the boot is
+	# done (the launcher's idle ceiling is 328). One Pixel 2 hung the whole
+	# system at random points of that copy, every card, every version
+	# (2026-11-13); this way the copy runs on the DDR as every later boot
+	# does. Nothing to do on a device with no DMC (QEMU). The driver now
+	# starts on performance itself, at the rate U-Boot left the DDR at
+	# (9-px2-px30-dmc-boot-rate.patch): its simple_ondemand had moved the
+	# DDR to 328 MHz before this ran, where some Pixel 2s crashed on cold
+	# starts (2026-11-21 to 26). Kept here for a kernel that does not.
+	echo performance > /sys/class/devfreq/dmc/governor 2> /dev/null
+	# The card read ahead 2 MB at a time rather than 128 KB, before anything
+	# after this reads it, as on the Brick (its /etc/init.d/brick), where it
+	# took 40-90 ms off ZyperOS's start. A built-in, so no process for it
+	echo 2048 > $DISK/queue/read_ahead_kb
+	new=
+	if [ ! -b $DATA ]; then
+		stage C2
+		create || {
+			echo "datapart: couldn't create $DATA" > /dev/kmsg
+			return 1
+		}
+		new=1
+	else
+		repair
+	fi
+	mkdir -p $MOUNT
+	stage C1
+	mount_data || return 1
+	report
+	# The kernel's random numbers ready at once: last boot's seed from the
+	# card, and a fresh one written for the next. The read-only root can't
+	# keep it where Linux usually does, so it lives on the writable partition,
+	# as ROCKNIX keeps its own. Here, before ZyperOS starts: Mesa asks for
+	# random numbers as ZyperOS sets up its video, and with no seed that
+	# waited until the kernel had gathered its own, 4.0 s into the boot
+	# (2026-10-23). The seed the kernel counts is the one stop saves at
+	# shutdown; a new card's first boot, or one after a power loss, waits once.
+	# In the background: seedrng credits the seed at once, then writes the
+	# next and forces it onto the card, which on an SD card can take a few
+	# hundred milliseconds, and ZyperOS needn't wait for that
+	mkdir -p $MOUNT/.plastron/seedrng
+	seedrng -d $MOUNT/.plastron/seedrng > /dev/null 2>&1 &
+	# Keeps a Mac from building a Spotlight index of the whole card
+	if [ -n "$new" ]; then
+		touch $MOUNT/.metadata_never_index
+	fi
+}
+
+# At shutdown, after init's SIGTERM, as soon as nothing is using it. The
+# programs that run from the card take a moment to go: Diatom took 280 ms,
+# measured 2026-10-02, and the 200 ms init waited before its umount -a was
+# too short every time - the umount failed, the read-only remount it falls
+# back to leaves an exFAT volume dirty, and the next boot had to repair it.
+# Tried every 50 ms, so it waits only as long as they need, up to 3 s; past
+# that it is left to the repair at the next boot.
+stop() {
+	grep -q " $MOUNT " /proc/mounts || return 0
+	# A fresh seed for the next boot, now that the kernel's random numbers are
+	# long ready: only a seed made then is one the kernel can count on. The
+	# one written at boot counts only if the seed it found did, so without
+	# this a new card, or a boot after a power loss, would never recover
+	seedrng -d $MOUNT/.plastron/seedrng > /dev/null 2>&1
+	n=0
+	until umount $MOUNT 2>/dev/null; do
+		n=$((n + 1))
+		if [ $n -ge 60 ]; then
+			echo "datapart: $MOUNT still in use after 3 s, left for the next boot to check" > /dev/kmsg
+			return 1
+		fi
+		usleep 50000
+	done
+}
+
+case "$1" in
+start) start ;;
+stop) stop ;;
+esac

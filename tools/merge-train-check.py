@@ -1,0 +1,416 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-only
+"""tools/merge-train.py's merges, in a scratch repository of its own (no
+GitHub, no network):
+
+- two branches that each add a check to the Makefile's .PHONY and CHECKS
+  lists and a row to docs/building.md's table, side by side as every such
+  PR does, merge one after the other with both checks in both lists and
+  both rows kept, each list's other names as they were
+- a name added in the middle of a list, and one at a list's start
+- a row added by one PR next to a row the other rewrote: both, the row as
+  rewritten (the merge base says which side changed it)
+- refused, the train stopped and the file named: a conflict in a rule's
+  body made of plain words (not a list, though it looks like one), the same
+  row written two ways, prose beside the rows, and a conflict in any other
+  file
+- after the merges, the table written again by tools/building-doc.py (a
+  stand-in here that puts the rows in the names' order), in a commit of
+  its own
+- --merge's step on GitHub, played here: the second branch merged onto a
+  main that has the first, as GitHub merges, would not land the train's
+  tree; main merged into the branch with the train's tree does, and a
+  difference outside the lists is refused
+- the flake register: the checks a gate's logs say failed, each with its
+  log's first FAIL line (a time limit's own words for one stopped there),
+  from the preflight's, make check's and the Linux half's logs and the
+  device compile; each put in the register with the train and the date;
+  a check that failed before within 14 days said "SEEN BEFORE: root-fix
+  required" with the earlier dates, one from longer ago or another check
+  not
+- a check slot waited for: who holds both said while waiting, and the train
+  stopped at the wait's end, saying who held them; a free slot taken at once
+- a failed train, PR by PR: the failed check run again on main alone and on
+  main with each PR alone (a stand-in for the check here: a word in a file);
+  the PR whose tree fails it named and left out; one main fails too, or one
+  no PR fails alone, leaves out nothing
+
+make check-mergetrain.
+"""
+import importlib.util
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parent.parent
+fails = []
+
+
+def check(ok, what):
+    print(('ok   ' if ok else 'FAIL ') + what)
+    if not ok:
+        fails.append(what)
+
+
+spec = importlib.util.spec_from_file_location('merge_train', ROOT / 'tools' / 'merge-train.py')
+mt = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(mt)
+
+MAKEFILE = """.PHONY: all clean check check-one check-two \\
+        check-three check-four
+
+# The lists are far apart in the real Makefile: so they are here, or git
+# makes one hunk of both, which (holding a rule) is not joined
+all: check
+
+clean:
+\t@true
+
+CHECKS = check-one check-two \\
+         check-three check-four
+
+check-one:
+\t@true
+check-two:
+\t@echo two
+"""
+
+DOC = """# Building
+
+| | |
+|---|---|
+| `check-one` | the first |
+| `check-two` | the second |
+| `check-three` | the third |
+| `check-four` | the fourth |
+
+Prose after the table.
+"""
+
+
+# tools/building-doc.py's part here: the rows in the names' order
+BUILDING_DOC = """import re
+p = 'docs/building.md'
+lines = open(p).read().split('\\n')
+idx = [i for i, l in enumerate(lines) if l.startswith('| `')]
+rows = sorted(lines[i] for i in idx)
+for i, r in zip(idx, rows):
+    lines[i] = r
+open(p, 'w').write('\\n'.join(lines))
+"""
+
+
+def sh(cwd, *args):
+    r = subprocess.run(args, cwd=cwd, text=True, capture_output=True)
+    if r.returncode:
+        raise SystemExit('%s: %s' % (' '.join(args), r.stderr))
+    return r.stdout.strip()
+
+
+def repo(tmp):
+    d = tmp / 'repo'
+    d.mkdir()
+    sh(d, 'git', 'init', '-q', '-b', 'main')
+    sh(d, 'git', 'config', 'user.name', 'train')
+    sh(d, 'git', 'config', 'user.email', 'train@localhost')
+    (d / 'docs').mkdir()
+    (d / 'src').mkdir()
+    (d / 'Makefile').write_text(MAKEFILE)
+    (d / 'docs/building.md').write_text(DOC)
+    (d / 'src/a.c').write_text('int a = 1;\n')
+    (d / 'tools').mkdir()
+    (d / 'tools/building-doc.py').write_text(BUILDING_DOC)
+    sh(d, 'git', 'add', '-A')
+    sh(d, 'git', 'commit', '-qm', 'base')
+    return d
+
+
+def branch(d, name, edits, base='main'):
+    sh(d, 'git', 'checkout', '-q', '-b', name, base)
+    for path, (old, new) in edits:
+        p = d / path
+        text = p.read_text()
+        assert old in text, (path, old)
+        p.write_text(text.replace(old, new, 1))
+    sh(d, 'git', 'commit', '-qam', name)
+    sh(d, 'git', 'checkout', '-q', 'main')
+    return sh(d, 'git', 'rev-parse', name)
+
+
+def adds(name, row, after):
+    # Its rule beside another's, as a PR puts one: only the lists are side
+    # by side (a rule at the same place in both is a hand's)
+    return [
+        ('Makefile', ('check-three check-four\n\n# The', 'check-three check-four %s\n\n# The' % name)),
+        ('Makefile', ('         check-three check-four\n\n', '         check-three check-four %s\n\n' % name)),
+        ('Makefile', (after, after + '%s:\n\t@true\n' % name)),
+        ('docs/building.md', ('| `check-four` | the fourth |\n', '| `check-four` | the fourth |\n| `%s` | %s |\n'
+                              % (name, row))),
+    ]
+
+
+def pr(n, ref):
+    return {'number': n, 'title': 'pr %d' % n, 'headRefName': 'b%d' % n, 'headRefOid': ref,
+            'headRepositoryOwner': {'login': 'me'}}
+
+
+def train(d, tmp, refs, name):
+    tree = tmp / name
+    sh(d, 'git', 'worktree', 'add', '-q', '-b', name, str(tree), 'main')
+    prs = [pr(k + 1, r) for k, r in enumerate(refs)]
+    try:
+        after, notes = mt.integrate(tree, prs, refs)
+        return tree, after, None
+    except mt.Stop as e:
+        return tree, None, str(e)
+
+
+def lists(text):
+    return mt.make_lists(text)
+
+
+LOG = """check-run: preflight: the 3 checks under 60 s; 1 left to make check: check-slow
+ok   check-good              1.0 s
+FAIL check-bad               0.4 s
+FAIL check-hung            120.0 s  (waited 3 s for a slot)  (timed out after 120 s (usual 2 s))
+FAIL check-quiet             0.1 s
+
+=== check-bad (/tmp/t/build-native/check-logs/check-bad.log) ===
+building...
+ok   one part
+FAIL: port/design.h is not src/design.h past its SPDX line and note:
+FAIL: another
+
+=== check-hung (/tmp/t/build-native/check-logs/check-hung.log) ===
+the hang began
+
+=== check-quiet (/tmp/t/build-native/check-logs/check-quiet.log) ===
+make: *** [check-quiet] Error 2
+
+4 checks in 120.4 s with 16 at a time; slowest: check-hung 120.0 s
+3 preflight failures, each with its log:
+"""
+
+
+def flakes(tmp):
+    log = tmp / 'preflight.log'
+    log.write_text(LOG)
+    got = mt.failures(log)
+    check(list(got) == ['check-bad', 'check-hung', 'check-quiet'], f'failures: the failed checks in order ({list(got)})')
+    check(got.get('check-bad') == 'FAIL: port/design.h is not src/design.h past its SPDX line and note:',
+          'failures: its log\'s first FAIL line')
+    check(got.get('check-hung') == 'timed out after 120 s (usual 2 s)', 'failures: a time limit\'s own words')
+    check(got.get('check-quiet') == 'make: *** [check-quiet] Error 2', 'failures: no FAIL line, its last line')
+    old = mt.KEPT, mt.FAILURES
+    mt.KEPT, mt.FAILURES = tmp / 'kept', tmp / 'kept' / 'failures.tsv'
+    try:
+        linux = tmp / 'linux.log'
+        linux.write_text('FAIL check-bad   2.0 s\n\n=== check-bad (x) ===\nFAIL: on Linux too\n\n'
+                         'src/device/x.c:3:1: error: expected\n')
+        parts = [('make preflight (macOS): 4 checks', False, 120.0, log),
+                 ('check-linux in Ubuntu 24.04: make check', False, 9.0, linux),
+                 ('devices in Ubuntu 24.04: make check-device-compile', False, 1.0, linux)]
+        said = mt.register('train-1-2', parts, when='2026-12-01T10:00Z')
+        rows = [l.split('\t') for l in mt.FAILURES.read_text().splitlines()]
+        check(rows[0][0].startswith('#') and len(rows) == 6, f'register: a header and a row a failure ({len(rows)})')
+        check(rows[1] == ['check-bad', '2026-12-01T10:00Z', 'train-1-2', 'macOS preflight',
+                          'FAIL: port/design.h is not src/design.h past its SPDX line and note:'],
+              f'register: check, date, train, where, its first FAIL line ({rows[1]})')
+        check(['check-bad', 'Linux'] == [rows[4][0], rows[4][3]] and rows[5][0] == 'check-device-compile'
+              and 'error: expected' in rows[5][4], 'register: the Linux half\'s and the device compile\'s too')
+        check(said == [], f'register: a first failure is said as nothing more ({said})')
+        said = mt.register('train-3', [('make check (macOS)', False, 1.0, log)], when='2026-12-10T08:00Z')
+        bad = [l for l in said if ' check-bad ' in l]
+        check(bad and bad[0].startswith('SEEN BEFORE: root-fix required') and '2026-12-01T10:00Z (train-1-2)' in bad[0],
+              f'register: the second within 14 days SEEN BEFORE, with the first\'s date and train ({said[:1]})')
+        said = mt.register('train-4', [('make check (macOS)', False, 1.0, log)], when='2026-12-20T08:00Z')
+        hung = [l for l in said if ' check-hung ' in l]
+        check(hung and '2026-12-10T08:00Z (train-3)' in hung[0] and '2026-12-01' not in hung[0],
+              f'register: only the failures of the 14 days before count ({hung})')
+        said = mt.register('train-5', [('make check (macOS)', False, 1.0, log)], when='2027-01-30T08:00Z')
+        check(said == [], f'register: none of them within 14 days, nothing said ({said})')
+    finally:
+        mt.KEPT, mt.FAILURES = old
+
+
+def slot_wait(tmp):
+    import contextlib
+    import io
+    old = mt.SLOTS, mt.SLOT_WAIT, mt.SAY_EVERY, mt.POLL
+    mt.SLOTS = [tmp / 'slot-1', tmp / 'slot-2']
+    for k, slot in enumerate(mt.SLOTS):
+        slot.mkdir()
+        (slot / 'owner').write_text('a check that hangs %d\n' % k)
+    mt.SLOT_WAIT, mt.SAY_EVERY, mt.POLL = 0.3, 0.1, 0.05
+    out = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(out):
+            mt.take_slot('train-x', 'make check')
+        check(False, 'a slot wait: the train stops at its end')
+    except mt.Stop as e:
+        check('a check that hangs 0' in str(e) and 'a check that hangs 1' in str(e),
+              f'a slot wait: the train stops at its end, saying who holds both ({e})')
+    finally:
+        mt.SLOT_WAIT, mt.SAY_EVERY, mt.POLL = old[1:]
+    check('waiting for a check slot' in out.getvalue() and 'a check that hangs 1' in out.getvalue(),
+          'a slot wait: who holds them said while it waits')
+    subprocess.call(['rm', '-rf', str(mt.SLOTS[1])])
+    with contextlib.redirect_stdout(io.StringIO()):
+        got = mt.take_slot('train-x', 'make check')
+    check(got == mt.SLOTS[1], f'a slot wait: a free one taken at once ({got})')
+    mt.give_slot(got)
+    mt.SLOTS = old[0]
+
+
+def bisect(tmp):
+    d = tmp / 'bisect'
+    d.mkdir()
+    d = repo(d)
+    one = branch(d, 'one', [('src/a.c', ('int a = 1;', 'int a = 2;'))])
+    two = branch(d, 'two', [('docs/building.md', ('Prose after the table.', 'Prose after the table. BAD'))])
+    base = sh(d, 'git', 'rev-parse', 'main')
+    prs = [pr(1, one), pr(2, two)]
+    for n, ref in ((1, one), (2, two)):
+        sh(d, 'git', 'update-ref', 'refs/train/t/%d' % n, ref)
+    log = tmp / 'bisect.log'
+    log.write_text('FAIL check-x               1.0 s\n\n=== check-x (x.log) ===\nFAIL: a word\n')
+    parts = [('make check (macOS): 2 checks', False, 1.0, log)]
+    old = mt.ROOT, mt.run_checks
+    mt.ROOT = d
+    try:
+        # The check, stood in: it fails where the word is, and on main too
+        # when main_fails
+        main_fails = [False]
+        mt.run_checks = lambda tree, tmp_, checks, where: (
+            {c: main_fails[0] or 'BAD' in (tree / 'docs/building.md').read_text() for c in checks}, None)
+        said, bad = mt.culprits(base, prs, 't', tmp, parts)
+        check(bad == [2] and any('check-x (macOS) fails with #2 alone' in l for l in said),
+              f'bisect: the PR whose tree fails the check named ({said})')
+        check(not [w for w in sh(d, 'git', 'worktree', 'list').splitlines() if 'alone-' in w],
+              'bisect: its trees gone after')
+        main_fails[0] = True
+        said, bad = mt.culprits(base, prs, 't', tmp, parts)
+        check(bad == [] and any('fails on main alone too' in l for l in said),
+              f'bisect: a check main fails too leaves out nothing ({said})')
+        main_fails[0] = False
+        mt.run_checks = lambda tree, tmp_, checks, where: ({c: False for c in checks}, None)
+        said, bad = mt.culprits(base, prs, 't', tmp, parts)
+        check(bad == [] and any('a flake, or two PRs together' in l for l in said),
+              f'bisect: a check no PR fails alone leaves out nothing ({said})')
+    finally:
+        mt.ROOT, mt.run_checks = old
+
+
+def main():
+    tmp = Path(tempfile.mkdtemp(prefix='zyperos-mergetrain-'))
+    try:
+        flakes(tmp)
+        slot_wait(tmp)
+        bisect(tmp)
+        d = repo(tmp)
+        a = branch(d, 'alpha', adds('check-alpha', 'alpha\'s row', 'check-one:\n\t@true\n'))
+        b = branch(d, 'beta', adds('check-beta', 'beta\'s row', 'check-two:\n\t@echo two\n'))
+        tree, after, err = train(d, tmp, [a, b], 'train-ab')
+        check(err is None, f'two PRs that each add a check merge: {err}')
+        if err is None:
+            mk = (tree / 'Makefile').read_text()
+            got = lists(mk)
+            want = {'check-one', 'check-two', 'check-three', 'check-four', 'check-alpha', 'check-beta'}
+            check(got['checks'] == want, f'CHECKS has both, and the rest: {sorted(got["checks"])}')
+            check(got['phony'] == want | {'all', 'clean', 'check'}, f'.PHONY has both, and the rest')
+            check('check-alpha:\n' in mk and 'check-beta:\n' in mk, 'both rules are there')
+            check('<<<<<<<' not in mk and '>>>>>>>' not in mk, 'no conflict marker left in the Makefile')
+            doc = (tree / 'docs/building.md').read_text()
+            check('| `check-alpha` | alpha\'s row |' in doc and '| `check-beta` | beta\'s row |' in doc,
+                  'docs/building.md keeps both rows')
+            check(doc.count('| `check-four` |') == 1 and 'Prose after the table.' in doc and '<<<<<<<' not in doc,
+                  'and every other line once')
+            names = re.findall(r'^\| `([\w-]+)`', doc, re.M)
+            check(names == sorted(names), f'and the rows in the names\' order after the merges ({names})')
+            log = sh(tree, 'git', 'log', '--format=%s', '-3').splitlines()
+            check(log[0].startswith('Write the generated files again') and log[1].startswith('Merge pull request #2')
+                  and log[2].startswith('Merge pull request #1'),
+                  f'each PR a merge commit of its own, the table written again in one after them ({log})')
+
+            # GitHub's half of --merge: main with alpha merged, then beta
+            sh(d, 'git', 'checkout', '-q', 'main')
+            sh(d, 'git', 'merge', '-q', '--no-ff', '-m', 'Merge pull request #1', a)
+            main1 = sh(d, 'git', 'rev-parse', 'main')
+            t1 = sh(d, 'git', 'rev-parse', after[0] + '^{tree}')
+            check(sh(d, 'git', 'rev-parse', 'main^{tree}') == t1, 'the first PR merged on main is the train\'s tree')
+            target = sh(d, 'git', 'rev-parse', after[1] + '^{tree}')
+            differ = mt.plan_update(main1, b, target, cwd=d)
+            check(differ == ['Makefile', 'docs/building.md'],
+                  f'the second, merged as it is, would not land the train\'s tree: {differ}')
+            u = mt.update_commit(main1, b, target, 'beta', differ, cwd=d)
+            check(sh(d, 'git', 'rev-parse', u + '^1') == b and sh(d, 'git', 'rev-parse', u + '^2') == main1,
+                  'main merged into the branch: its head first, then main')
+            check(mt.plan_update(main1, u, target, cwd=d) is None,
+                  'with main merged into it, it lands the train\'s tree')
+            stray = branch(d, 'stray', [('src/a.c', ('int a = 1;', 'int a = 2;'))])
+            try:
+                mt.plan_update(main1, stray, target, cwd=d)
+                check(False, 'a difference outside the lists is refused')
+            except mt.Stop as e:
+                check('src/a.c' in str(e), f'a difference outside the lists is refused ({e})')
+
+        # The rest from the first commit again
+        sh(d, 'git', 'checkout', '-q', 'main')
+        sh(d, 'git', 'reset', '-q', '--hard', sh(d, 'git', 'rev-list', '--max-parents=0', 'main'))
+
+        # A name in the middle and one at the start of a list
+        mid = branch(d, 'mid', [('Makefile', ('CHECKS = check-one check-two', 'CHECKS = check-one check-mid check-two'))],
+                     base=sh(d, 'git', 'rev-list', '--max-parents=0', 'main'))
+        first = branch(d, 'first', [('Makefile', ('CHECKS = check-one', 'CHECKS = check-first check-one'))],
+                       base=sh(d, 'git', 'rev-list', '--max-parents=0', 'main'))
+        tree, _, err = train(d, tmp, [mid, first], 'train-mf')
+        got = lists((tree / 'Makefile').read_text())['checks'] if err is None else set()
+        check(err is None and got == {'check-mid', 'check-first', 'check-one', 'check-two', 'check-three', 'check-four'},
+              f'a name in the middle and one at the start: both kept ({err or sorted(got)})')
+
+        # A row added beside one the other PR rewrote (#426 and #430,
+        # 2026-11-21: check-pico8-quit's row before check-pico8-mp4's, whose
+        # words #430 changed)
+        root = sh(d, 'git', 'rev-list', '--max-parents=0', 'main')
+        added = branch(d, 'added', [('docs/building.md', ('| `check-two` |', '| `check-new` | a new one |\n| `check-two` |'))],
+                       base=root)
+        edited = branch(d, 'edited', [('docs/building.md', ('the second |', 'the second, said better |'))], base=root)
+        tree, _, err = train(d, tmp, [added, edited], 'train-ae')
+        doc = (tree / 'docs/building.md').read_text() if err is None else ''
+        check(err is None and '| `check-new` | a new one |' in doc and '| `check-two` | the second, said better |' in doc
+              and 'the second |' not in doc,
+              f'a row added beside one the other rewrote: both, the row as rewritten ({err})')
+
+        # Refused
+        cases = [
+            ('a rule\'s body of plain words', 'Makefile',
+             [('Makefile', ('\t@true\ncheck-two', '\ttrue one\ncheck-two'))],
+             [('Makefile', ('\t@true\ncheck-two', '\ttrue two\ncheck-two'))]),
+            ('the same row written two ways', 'docs/building.md',
+             [('docs/building.md', ('the second |', 'the second, one way |'))],
+             [('docs/building.md', ('the second |', 'the second, another |'))]),
+            ('prose beside the rows', 'docs/building.md',
+             [('docs/building.md', ('Prose after the table.', 'Prose, one way.'))],
+             [('docs/building.md', ('Prose after the table.', 'Prose, another.'))]),
+            ('any other file', 'src/a.c',
+             [('src/a.c', ('int a = 1;', 'int a = 3;'))],
+             [('src/a.c', ('int a = 1;', 'int a = 4;'))]),
+        ]
+        for k, (what, path, one, two) in enumerate(cases):
+            x = branch(d, 'x%d' % k, one, base=root)
+            y = branch(d, 'y%d' % k, two, base=root)
+            tree, _, err = train(d, tmp, [x, y], 'train-x%d' % k)
+            check(err is not None and path in err and '#2' in err,
+                  f'refused: {what}, the train stopped at the second PR, {path} named ({err})')
+            status = sh(tree, 'git', 'status', '--porcelain')
+            check(status == '', f'and the train left as it was before that PR ({status!r})')
+    finally:
+        subprocess.call(['rm', '-rf', str(tmp)])
+    print(f'check-mergetrain: {"all passed" if not fails else f"{len(fails)} FAILED"}')
+    return 1 if fails else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

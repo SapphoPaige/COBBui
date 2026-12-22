@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unknown_filename">Nom de fichier inconnu</string>
+    <string name="write_finished">Écriture terminée</string>
+    <string name="success_notif_content_text">%1$s a été écrit sur %2$s avec succès</string>
+    <string name="write_failed">Échec de l\'écriture</string>
+    <string name="notif_channel_job_result_desc" comment="Notification channel description">Utilisé pour afficher le résultat d’une tâche terminée</string>
+    <string name="notif_channel_job_result_name">Résultat de la tâche</string>
+    <string name="notif_channel_job_progress_name">Progression de la tâche</string>
+    <string name="notif_channel_job_progress_desc" comment="Notification channel description">Utilisé pour afficher la progression de la tâche courante</string>
+    <string name="action_required">Action requise</string>
+    <string name="notification_write_progress_title">Écriture de l\'image…</string>
+    <string name="notification_verify_progress_title">Vérification de l\'image…</string>
+    <string name="notification_write_tap_for_progress_text">Tapez pour progresser - Écrire %1$s à %2$s</string>
+    <string name="notification_verify_progress_content">%1$s contre %2$s</string>
+    <string name="about">A propos de</string>
+    <string name="permission_denied_for_usb_device">Permission refusée pour le périphérique USB %1$s</string>
+    <string name="writing_image">Image en cours d\'écriture</string>
+    <string name="no_thanks">Non, merci</string>
+    <string name="perhaps_your_usb_port_is_dirty">Le port USB est peut-être sale, l\'adaptateur est défectueux ou l\'appareil ne fournit pas suffisamment d\'énergie électrique. Envisagez d\'essayer un autre adaptateur ou un autre appareil.</string>
+    <string name="usb_drives_are_unreliable">Les clés USB ne sont pas fiables et Android n\'accorde pas suffisamment d\'autorisations pour permettre une récupération automatique. Il faut faire avec ce que l\'on a !</string>
+    <string name="representation_of_the_required_steps">Représentation des étapes nécessaires : débrancher, reconnecter, accorder l\'autorisation</string>
+    <string name="plug_in_the_same_usb">Branchez la même clé USB que précédemment !</string>
+    <string name="usb_device_reconnected_resuming">Périphérique USB reconnecté, reprise</string>
+    <string name="the_device_is_not_responding">L\'appareil ne répond pas</string>
+    <string name="the_image_is_is_larger_than_the_device">L\'image (%1$s) est plus grande que le périphérique (%2$s)</string>
+    <string name="the_usb_drive_is_too_large">Le lecteur USB est trop grand et COBBui Installer ne le supporte pas.</string>
+    <string name="the_usb_drive_was_unplugged">La clé USB a été débranchée</string>
+    <string name="notification_write_no_notifications_text">Activer les notifications de progression - Écriture de %1$s à %2$s</string>
+    <string name="notification_write_progress_content">%1$s à %2$s</string>
+    <string name="i_did_not_unplug_it">Je ne l\'ai pas débranché !</string>
+    <string name="how_did_this_happen">Comment cela s\'est-il produit ?</string>
+    <string name="this_is_unexpected_it_s_probably_a_bug_please_report_it">C\'est inattendu, il s\'agit probablement d\'un bogue. Veuillez le signaler !</string>
+    <string name="to_recover_unplug">Pour récupérer votre clé USB, débranchez-la, rebranchez-la et accordez-lui à nouveau l\'autorisation d\'y accéder.</string>
+    <string name="could_not_open_the_source_file">Impossible d\'ouvrir le fichier source</string>
+    <string name="an_unknown_error_occurred">Une erreur inconnue s\'est produite : %1$s</string>
+    <string name="missing_permission_to_access_the_usb_device">Absence d\'autorisation d\'accès au périphérique USB</string>
+    <string name="the_usb_drive_stopped_responding">La clé USB ne répond plus</string>
+    <string name="service_timeout_message">Le processus de rédaction semble s\'être bloqué. Veuillez réessayer.</string>
+    <string name="the_usb_device_content_does_not_match_the_image">Le contenu du périphérique USB ne correspond pas à l\'image</string>
+    <string name="worker_null_device_error" comment="Error message displayed when users get a mysterious NullPointerException while starting a new write. The original translation tries to give the user a general idea of the issue without being too technical.">Une tentative d\'écriture a été lancée, mais certaines informations se sont malheureusement perdues en cours de route. Veuillez réessayer.</string>
+</resources>
